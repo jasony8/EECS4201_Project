@@ -55,16 +55,16 @@ module alu #(
         if (opcode_i == `B_TYPE) begin
             case (funct3_i)
                 /* LH6: Complete the branch control logic to determine brtaken_o */
-                `F3_BEQ: brtaken_o =    /* LH6??? */;
-                `F3_BNE: brtaken_o =  /* LH6??? */;
-                `F3_BLT: brtaken_o =   /* LH6??? */;
-                `F3_BLTU: brtaken_o =  /* LH6??? */;
-                `F3_BGE: brtaken_o =  /* LH6??? */;
-                `F3_BGEU: brtaken_o =  /* LH6??? */;
+                `F3_BEQ: brtaken_o = (rs1_i == rs2_i)/* LH6??? */ ;
+                `F3_BNE: brtaken_o = (rs1_i != rs2_i) /* LH6??? */;
+                `F3_BLT: brtaken_o = ($signed(rs1_i) < $signed(rs2_i))/* LH6??? */;
+                `F3_BLTU:brtaken_o = (rs1_i < rs2_i)/* LH6??? */;
+                `F3_BGE: brtaken_o = ($signed(rs1_i) >= $signed(rs2_i))/* LH6??? */;
+                `F3_BGEU:brtaken_o = (rs1_i >= rs2_i); /* LH6??? */
+                default: brtaken_o = 1'b0; //no branch taken
             endcase
         end
         /* LH6??? */
-        
     end
 
     /*
@@ -73,17 +73,17 @@ module alu #(
     always_comb begin
         case (alusel_i)
             // For branch, jal, and jalr instructions calculate new PC
-            `ALU_ADD: res_o = /* LH6??? */
-            `ALU_SUB: res_o = /* LH6??? */
-            `ALU_AND: res_o = /* LH6??? */
-            `ALU_OR:  res_o = /* LH6??? */
-            `ALU_XOR: res_o = /* LH6??? */
-            `ALU_SLL: res_o = /* LH6??? */
-            `ALU_SRL: res_o = /* LH6??? */
-            `ALU_SRA: res_o = /* LH6??? */
-            `ALU_SLT: /* LH6??? */
-            `ALU_SLTU: /* LH6??? */
-            default:  /* LH6??? */
+            `ALU_ADD: res_o =  (rs1_i + rs2_i); /* LH6??? */
+            `ALU_SUB: res_o = (rs1_i - rs2_i); /* LH6??? */
+            `ALU_AND: res_o = (rs1_i & rs2_i);/* LH6??? */
+            `ALU_OR:  res_o = (rs1_i | rs2_i);/* LH6??? */
+            `ALU_XOR: res_o = (rs1_i ^ rs2_i);/* LH6??? */
+            `ALU_SLL: res_o = (rs1_i << rs2_i);/* LH6??? */
+            `ALU_SRL: res_o = (rs1_i >> rs2_i);/* LH6??? */
+            `ALU_SRA: res_o =  ($signed(rs1_i) >>> rs2_i);/* LH6??? */
+            `ALU_SLT: res_o = ($signed(rs1_i) < $signed(rs2_i)) ? 32'd1 : 32'd0; /* LH6??? */
+            `ALU_SLTU:res_o = (rs1_i < rs2_i) ? 32'd1 : 32'd0; /* LH6??? */
+            default: res_o = 32'hxxxxxxxx; /* LH6??? */ //no ALU used.
         endcase
     end
 endmodule : alu
