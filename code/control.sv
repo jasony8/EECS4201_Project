@@ -57,17 +57,131 @@ assign immsel_o = !(opcode_i == `R_TYPE);
 
 logic is_jump;
 assign is_jump = (opcode_i == `J_TYPE) || (opcode_i == `I_TYPE_JALR);
-/* LH4??? */
+assign pcsel_o = is_jump;
 
-  always_comb begin
-    case (opcode_i)
-      /* LH4??? */
-      default: begin
-        wbsel_o = `WB_ALU;
-        alusel_o = `ALU_NOP;
-      end
-    endcase
-  end
+always_comb begin
+  regwren_o = 1'b0;
+  rs1sel_o = 1'b0;
+  // rs2sel_o = 1'b0;
+  wbsel_o = `WB_ALU;
+  alusel_o = `ALU_NOP;
+
+  case (opcode_i)
+    `R_TYPE: begin
+      regwren_o = 1'b1;
+      // rs2sel_o = 1'b0;
+      wbsel_o = `WB_ALU;
+
+      case (funct3_i)
+        `F3_ADD: begin
+          alusel_o = (funct7_i == `F7_SUB) ? `ALU_SUB : `ALU_ADD;
+        end
+        `F3_XOR: begin
+          alusel_o = `ALU_XOR;
+        end
+        `F3_OR: begin
+          alusel_o = `ALU_OR;
+        end
+        `F3_AND: begin
+          alusel_o = `ALU_AND;
+        end
+        `F3_SLEFT: begin
+          alusel_o = `ALU_SLL;
+        end
+        `F3_SRIGHT: begin
+          alusel_o = (funct7_i == `F7_SRA) ? `ALU_SRA : `ALU_SRL;
+        end
+        `F3_SLT: begin
+          alusel_o = `ALU_SLT;
+        end
+        `F3_SLTU: begin
+          alusel_o = `ALU_SLTU;
+        end
+        default: begin
+          alusel_o = `ALU_NOP;
+        end
+      endcase
+    end
+
+    `I_TYPE_L: begin
+      regwren_o = 1'b1;
+      wbsel_o = `WB_MEM;
+      alusel_o = `ALU_ADD;
+    end
+
+    `I_TYPE_JALR: begin
+      regwren_o = 1'b1;
+      wbsel_o = `WB_PC4;
+      alusel_o = `ALU_ADD;
+    end
+
+    `I_TYPE: begin
+      regwren_o = 1'b1;
+
+      case (funct3_i)
+        `F3_ADD: begin
+          alusel_o = `ALU_ADD;
+        end
+        `F3_XOR: begin
+          alusel_o = `ALU_XOR;
+        end
+        `F3_OR: begin
+          alusel_o = `ALU_OR;
+        end
+        `F3_AND: begin
+          alusel_o = `ALU_AND;
+        end
+        `F3_SLEFT: begin
+          alusel_o = `ALU_SLL;
+        end
+        `F3_SRIGHT: begin
+          alusel_o = (funct7_i == `F7_SRA) ? `ALU_SRA : `ALU_SRL;
+        end
+        `F3_SLT: begin
+          alusel_o = `ALU_SLT;
+        end
+        `F3_SLTU: begin
+          alusel_o = `ALU_SLTU;
+        end
+        default: begin
+          alusel_o = `ALU_NOP;
+        end
+      endcase
+    end
+
+    `S_TYPE: begin
+      regwren_o = 1'b0;
+      alusel_o = `ALU_ADD;
+    end
+
+    `B_TYPE: begin
+      alusel_o = `ALU_ADD;
+    end
+
+    `U_TYPE_LUI: begin
+      regwren_o = 1'b1;
+      wbsel_o = `WB_IMM;
+    end
+
+    `U_TYPE_AUIPC: begin
+      regwren_o = 1'b1;
+      rs1sel_o = 1'b1;
+      wbsel_o = `WB_ALU;
+      alusel_o = `ALU_ADD;
+    end
+
+    `J_TYPE: begin
+      regwren_o = 1'b1;
+      wbsel_o = `WB_PC4;
+      alusel_o = `ALU_ADD;
+    end
+
+    default: begin
+      wbsel_o = `WB_ALU;
+      alusel_o = `ALU_NOP;
+    end
+  endcase
+end
 
 endmodule : control
 
