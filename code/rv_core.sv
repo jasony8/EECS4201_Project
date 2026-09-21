@@ -146,9 +146,28 @@ module rv_core #(
     // Logic hole 5 (LH5): Complete the logic to determine the inputs to the ALU
     //                     alu_A, mux_B, alu_B
 
-    assign alu_A = /* LH5??? */
-    assign mux_B = /* LH5??? */
-    assign alu_B = /* LH5??? */
+    always @(*) begin
+      if (c_rs1sel) begin
+        alu_A = d_pc;
+      end else begin
+        alu_A = r_rs1data;
+      end
+
+      mux_B = r_rs2data;
+
+      if(c_immsel) begin
+        alu_B = d_imm;
+      end else begin
+        alu_B = mux_B;
+      end
+
+    end
+
+    // // assign alu_A = /* LH5??? */
+    // assign mux_B = r_rs2data;
+    // // assign alu_B = /* LH5??? */
+
+
 
     // Logic hole 6 (LH6): Please see execute.sv for details on LH6
     // Execute instantiation
