@@ -25,9 +25,11 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop_tb___024root final {
     CData/*0:0*/ top_tb__DOT__hut__DOT__c_regwren;
     CData/*0:0*/ top_tb__DOT__hut__DOT__c_rs1sel;
     CData/*0:0*/ top_tb__DOT__hut__DOT__c_rs2sel;
-    CData/*0:0*/ top_tb__DOT__hut__DOT__e_brtaken;
+    CData/*3:0*/ top_tb__DOT__hut__DOT__memory1__DOT__con_to_mem_bytelane;
     CData/*4:0*/ top_tb__DOT__hut__DOT__decode1__DOT__rd_o;
-    CData/*5:0*/ __VdfgRegularize_h6e95ff9d_0_0;
+    CData/*4:0*/ top_tb__DOT__hut__DOT__decode1__DOT__rs2_o;
+    CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_0;
+    CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_1;
     CData/*0:0*/ __VstlFirstIteration;
     CData/*0:0*/ __VstlPhaseResult;
     CData/*0:0*/ __Vtrigprevexpr___TOP__top_tb__DOT__clk__0;
@@ -47,7 +49,10 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop_tb___024root final {
     IData/*31:0*/ top_tb__DOT__hut__DOT__igen_imm;
     IData/*31:0*/ top_tb__DOT__hut__DOT__m_data_o;
     IData/*31:0*/ top_tb__DOT__hut__DOT__memory1__DOT__mem_to_con_data;
+    IData/*31:0*/ top_tb__DOT__hut__DOT__memory1__DOT__con_to_mem_data;
     IData/*31:0*/ top_tb__DOT__hut__DOT__memory1__DOT__mem_con__DOT__shifted_data;
+    IData/*31:0*/ top_tb__DOT__hut__DOT__e_alu1__DOT__bc__DOT__rs1_i;
+    IData/*31:0*/ top_tb__DOT__hut__DOT__e_alu1__DOT__bc__DOT__rs2_i;
     IData/*31:0*/ top_tb__DOT__hut__DOT__decode1__DOT__pc_i;
     IData/*31:0*/ top_tb__DOT__hut__DOT__fetch1__DOT__insn_o;
     IData/*31:0*/ top_tb__DOT__hut__DOT__fetch1__DOT__pc;

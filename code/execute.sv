@@ -52,6 +52,7 @@ module alu #(
 
     // Combinational procedural block for branch control
     always_comb begin
+        brtaken_o = 1'b0; //no branch taken
         if (opcode_i == `B_TYPE) begin
             case (funct3_i)
                 /* LH6: Complete the branch control logic to determine brtaken_o */
@@ -63,7 +64,7 @@ module alu #(
                 `F3_BGEU:brtaken_o = (rs1_i >= rs2_i); /* LH6??? */
                 default: brtaken_o = 1'b0; //no branch taken
             endcase
-        end
+        end 
         /* LH6??? */
     end
 
@@ -85,5 +86,6 @@ module alu #(
             `ALU_SLTU:res_o = (rs1_i < rs2_i) ? 32'd1 : 32'd0; /* LH6??? */
             default: res_o = 32'hxxxxxxxx; /* LH6??? */ //no ALU used.
         endcase
+
     end
 endmodule : alu
