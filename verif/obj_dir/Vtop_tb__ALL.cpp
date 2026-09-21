@@ -3,7 +3,6 @@
 #include "Vtop_tb.cpp"
 #include "Vtop_tb___024root__0.cpp"
 #include "Vtop_tb__Trace__0.cpp"
-#include "Vtop_tb__ConstPool__0__Slow.cpp"
 #include "Vtop_tb___024root__Slow.cpp"
 #include "Vtop_tb___024root__0__Slow.cpp"
 #include "Vtop_tb___024unit__Slow.cpp"

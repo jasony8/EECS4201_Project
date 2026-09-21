@@ -41,7 +41,7 @@ module igen #(
       `J_TYPE: begin
       imm_o = {{11{insn_i[31]}}, `JTYPE_IMM, 1'b0};
       end
-      default: begin
+      default: 
         imm_o = '0;
     endcase
   end
