@@ -26,7 +26,7 @@ module rv_official_tb;
    ) hut (
       .clk(clk),
       .reset(rst),
-      .busy() //connect busy connection to prevent warning
+      .busy(busy) //connect busy connection to prevent warning
    );
 
    

@@ -2,7 +2,7 @@
 # DESCRIPTION: Verilator output: Makefile for building Verilated archive or executable
 #
 # Execute this makefile from the object directory:
-#    make -f Vrv_official_tb.mk
+#    make -f Vtop_tb.mk
 
 default: Vtop_tb
 
@@ -32,12 +32,12 @@ VM_SC_TARGET_ARCH = linux
 
 ### Vars...
 # Design prefix (from --prefix)
-VM_PREFIX = Vrv_official_tb
+VM_PREFIX = Vtop_tb
 # Module prefix (from --prefix)
-VM_MODPREFIX = Vrv_official_tb
+VM_MODPREFIX = Vtop_tb
 # User CFLAGS (from -CFLAGS on Verilator command line)
 VM_USER_CFLAGS = \
-  -DVM_PREFIX=Vrv_official_tb -DVL_TOP=Vrv_official_tb \
+  -DVM_PREFIX=Vtop_tb -DVL_TOP=Vtop_tb \
 
 # User LDLIBS (from -LDFLAGS on Verilator command line)
 VM_USER_LDLIBS = \
@@ -52,7 +52,7 @@ VM_USER_DIR = \
 
 ### Default rules...
 # Include list of all generated classes
-include Vrv_official_tb_classes.mk
+include Vtop_tb_classes.mk
 # Include global rules
 include $(VERILATOR_ROOT)/include/verilated.mk
 

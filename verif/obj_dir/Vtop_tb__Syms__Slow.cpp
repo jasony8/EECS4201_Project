@@ -1,9 +1,9 @@
 // Verilated -*- C++ -*-
 // DESCRIPTION: Verilator output: Symbol table implementation internals
 
-#include "Vrv_official_tb__pch.h"
+#include "Vtop_tb__pch.h"
 
-Vrv_official_tb__Syms::Vrv_official_tb__Syms(VerilatedContext* contextp, const char* namep, Vrv_official_tb* modelp)
+Vtop_tb__Syms::Vtop_tb__Syms(VerilatedContext* contextp, const char* namep, Vtop_tb* modelp)
     : VerilatedSyms{contextp}
     // Setup internal state of the Syms class
     , __Vm_modelp{modelp}
@@ -22,18 +22,18 @@ Vrv_official_tb__Syms::Vrv_official_tb__Syms(VerilatedContext* contextp, const c
     // Setup scopes
 }
 
-Vrv_official_tb__Syms::~Vrv_official_tb__Syms() {
+Vtop_tb__Syms::~Vtop_tb__Syms() {
     if (__Vm_dumping) _traceDumpClose();
     // Tear down scopes
     // Tear down sub module instances
 }
 
-void Vrv_official_tb__Syms::_traceDump() {
+void Vtop_tb__Syms::_traceDump() {
     const VerilatedLockGuard lock{__Vm_dumperMutex};
     __Vm_dumperp->dump(VL_TIME_Q());
 }
 
-void Vrv_official_tb__Syms::_traceDumpOpen() {
+void Vtop_tb__Syms::_traceDumpOpen() {
     const VerilatedLockGuard lock{__Vm_dumperMutex};
     if (VL_UNLIKELY(!__Vm_dumperp)) {
         __Vm_dumperp = new VerilatedVcdC();
@@ -44,7 +44,7 @@ void Vrv_official_tb__Syms::_traceDumpOpen() {
     }
 }
 
-void Vrv_official_tb__Syms::_traceDumpClose() {
+void Vtop_tb__Syms::_traceDumpClose() {
     const VerilatedLockGuard lock{__Vm_dumperMutex};
     __Vm_dumping = false;
     VL_DO_CLEAR(delete __Vm_dumperp, __Vm_dumperp = nullptr);

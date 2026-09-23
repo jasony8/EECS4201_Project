@@ -5,20 +5,20 @@
 // The class here is then constructed to instantiate the design.
 // See the Verilator manual for examples.
 
-#ifndef VERILATED_VRV_OFFICIAL_TB_H_
-#define VERILATED_VRV_OFFICIAL_TB_H_  // guard
+#ifndef VERILATED_VTOP_TB_H_
+#define VERILATED_VTOP_TB_H_  // guard
 
 #include "verilated.h"
 
-class Vrv_official_tb__Syms;
-class Vrv_official_tb___024root;
+class Vtop_tb__Syms;
+class Vtop_tb___024root;
 class VerilatedVcdC;
 
 // This class is the main interface to the Verilated model
-class alignas(VL_CACHE_LINE_BYTES) Vrv_official_tb VL_NOT_FINAL : public VerilatedModel {
+class alignas(VL_CACHE_LINE_BYTES) Vtop_tb VL_NOT_FINAL : public VerilatedModel {
   private:
     // Symbol table holding complete model state (owned by this class)
-    Vrv_official_tb__Syms* const vlSymsp;
+    Vtop_tb__Syms* const vlSymsp;
 
   public:
 
@@ -36,19 +36,19 @@ class alignas(VL_CACHE_LINE_BYTES) Vrv_official_tb VL_NOT_FINAL : public Verilat
 
     // Root instance pointer to allow access to model internals,
     // including inlined /* verilator public_flat_* */ items.
-    Vrv_official_tb___024root* const rootp;
+    Vtop_tb___024root* const rootp;
 
     // CONSTRUCTORS
     /// Construct the model; called by application code
     /// If contextp is null, then the model will use the default global context
     /// If name is "", then makes a wrapper with a
     /// single model invisible with respect to DPI scope names.
-    explicit Vrv_official_tb(VerilatedContext* contextp, const char* name = "TOP");
-    explicit Vrv_official_tb(const char* name = "TOP");
+    explicit Vtop_tb(VerilatedContext* contextp, const char* name = "TOP");
+    explicit Vtop_tb(const char* name = "TOP");
     /// Destroy the model; called (often implicitly) by application code
-    virtual ~Vrv_official_tb();
+    virtual ~Vtop_tb();
   private:
-    VL_UNCOPYABLE(Vrv_official_tb);  ///< Copying not allowed
+    VL_UNCOPYABLE(Vtop_tb);  ///< Copying not allowed
 
   public:
     // API METHODS
