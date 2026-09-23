@@ -36,6 +36,9 @@ module rv_core #(
     assign jump_branch = (d_opcode == `J_TYPE) ||
                          (d_opcode == `I_TYPE_JALR) ||
                          ((d_opcode == `B_TYPE) && e_brtaken);
+                         
+    //Selects the next fetch stage uses to calculate the next pc.
+    assign f_pc = jump_branch ? e_res : pc;
 
     // stall and flush logic instantiation
     // For stage 1, you do not need to modify this

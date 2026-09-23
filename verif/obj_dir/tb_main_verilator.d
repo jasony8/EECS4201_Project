@@ -7,4 +7,4 @@ tb_main_verilator.o: \
  /eecs/local/share/verilator/include/verilated_funcs.h \
  /eecs/local/share/verilator/include/verilated_vcd_c.h \
  /eecs/local/share/verilator/include/verilated.h \
- /eecs/local/share/verilator/include/verilated_trace.h Vtop_tb.h
+ /eecs/local/share/verilator/include/verilated_trace.h Vrv_official_tb.h
