@@ -17,6 +17,7 @@ class alignas(VL_CACHE_LINE_BYTES) Vtop_tb___024root final {
     // DESIGN SPECIFIC STATE
     CData/*0:0*/ top_tb__DOT__clk;
     CData/*0:0*/ top_tb__DOT__rst;
+    CData/*0:0*/ top_tb__DOT__busy;
     CData/*0:0*/ top_tb__DOT__is_program;
     CData/*0:0*/ top_tb__DOT__hut__DOT__pc_en;
     CData/*0:0*/ top_tb__DOT__hut__DOT__stall;

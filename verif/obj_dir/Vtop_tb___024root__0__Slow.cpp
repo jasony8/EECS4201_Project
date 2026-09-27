@@ -757,6 +757,7 @@ VL_ATTR_COLD void Vtop_tb___024root___ctor_var_reset(Vtop_tb___024root* vlSelf) 
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
     const uint64_t __VscopeHash = VL_MURMUR64_HASH(vlSelf->vlNamep);
+    vlSelf->top_tb__DOT__busy = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 6253945804214403796ull);
     vlSelf->top_tb__DOT__hut__DOT__f_insn = VL_SCOPED_RAND_RESET_I(32, __VscopeHash, 13542611203290200054ull);
     vlSelf->top_tb__DOT__hut__DOT__pc_en = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 12839372786232784835ull);
     vlSelf->top_tb__DOT__hut__DOT__stall = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 9536733866580906414ull);

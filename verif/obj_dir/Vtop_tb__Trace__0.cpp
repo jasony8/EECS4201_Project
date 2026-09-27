@@ -25,13 +25,13 @@ void Vtop_tb___024root__trace_chg_0_sub_0(Vtop_tb___024root* vlSelf, VerilatedVc
     // Body
     uint32_t* const oldp VL_ATTR_UNUSED = bufp->oldp(vlSymsp->__Vm_baseCode + 0);
     if (VL_UNLIKELY((vlSelfRef.__Vm_traceActivity[1U]))) {
-        bufp->chgBit(oldp+0,(((IData)(vlSelfRef.top_tb__DOT__hut__DOT__c_regwren) 
+        bufp->chgIData(oldp+0,(vlSelfRef.top_tb__DOT__hut__DOT__register_file1__DOT__x[1U]),32);
+        bufp->chgIData(oldp+1,(vlSelfRef.top_tb__DOT__hut__DOT__register_file1__DOT__x[15U]),32);
+        bufp->chgBit(oldp+2,(((IData)(vlSelfRef.top_tb__DOT__hut__DOT__c_regwren) 
                               | ((3U == (0x0000007fU 
                                          & vlSelfRef.top_tb__DOT__hut__DOT__f_insn)) 
                                  | (0x23U == (0x0000007fU 
                                               & vlSelfRef.top_tb__DOT__hut__DOT__f_insn))))));
-        bufp->chgIData(oldp+1,(vlSelfRef.top_tb__DOT__hut__DOT__register_file1__DOT__x[1U]),32);
-        bufp->chgIData(oldp+2,(vlSelfRef.top_tb__DOT__hut__DOT__register_file1__DOT__x[15U]),32);
         bufp->chgIData(oldp+3,(vlSelfRef.top_tb__DOT__hut__DOT__fetch1__DOT__next_pc_i),32);
         bufp->chgIData(oldp+4,(vlSelfRef.top_tb__DOT__hut__DOT__decode1__DOT__pc_i),32);
         bufp->chgIData(oldp+5,(vlSelfRef.top_tb__DOT__hut__DOT__f_insn),32);

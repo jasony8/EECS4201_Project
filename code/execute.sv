@@ -74,7 +74,7 @@ module alu #(
     always_comb begin
         if (opcode_i == `B_TYPE) begin
             // Branch destination
-            res_o = pc_i + imm_i;
+           res_o = pc_i + imm_i;
         end else begin
             case(alusel_i)
                 // For branch, jal, and jalr instructions calculate new PC

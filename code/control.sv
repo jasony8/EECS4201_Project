@@ -174,7 +174,7 @@ always_comb begin
 
     `J_TYPE: begin
       regwren_o = 1'b1;
-      rs1sel_o = 1'b1;  //added for 
+      rs1sel_o = 1'b1;  //address is PC for JAL
       wbsel_o = `WB_PC4;
       alusel_o = `ALU_ADD;
     end
