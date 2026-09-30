@@ -40,10 +40,13 @@ module rv_core #(
     //Selects the next fetch stage uses to calculate the next pc.
     assign f_pc = jump_branch ? e_res : pc;
 
+
+    
+
     // stall and flush logic instantiation
     // For stage 1, you do not need to modify this
     stall_flush_logic stall_flush (
-        .hazard_i(1'b0),
+        .hazard_i(1'b0),         //hazard detection logic WIP
         .br_jump_i(jump_branch),
         .pc_en_o(pc_en),
         .stall_o(stall),
@@ -59,7 +62,7 @@ module rv_core #(
         .clk(clk),
         .rst(reset),
         .next_pc_i(f_pc),
-        .pc_en_i(1'b1),
+        .pc_en_i(pc_en), //connecting fetch PC to enable stall logic. (originally 1'b1)
         .jump_branch_i(jump_branch), //change this to the correct signal for jump/branch
         .pc_o(pc),
         .insn_o()
@@ -78,8 +81,20 @@ module rv_core #(
     logic [DWIDTH-1:0] d_insn;
     logic [AWIDTH-1:0] d_pc;
 
-    assign d_insn = f_insn;
-    assign d_pc = pc;
+    // F/D register: asynchronous reset or synchronous flush inserts a NOP;
+    // stall holds the instruction and its matching PC.
+    always_ff @(posedge clk or posedge reset) begin : fd_register
+        if (reset) begin
+            d_insn <= `NOP;
+            d_pc   <= '0;
+        end else if (flush) begin
+            d_insn <= `NOP;
+            d_pc   <= '0;
+        end else if (!stall) begin
+            d_insn <= f_insn;
+            d_pc   <= pc;
+        end
+    end
 
     // Logic hole 2 (LH2): Please see decode.sv for details on LH2
     // decode instantiation

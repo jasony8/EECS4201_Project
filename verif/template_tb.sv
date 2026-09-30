@@ -20,14 +20,18 @@ module template_tb;
    localparam int DWIDTH = 32;
    localparam int AWIDTH = 32;
 
+
+
    /* 
     * Instantiate your DUT/HUT (device/hardware under test)
     * This could be the whole design (top module), or a stage/module/sub-module of your design.
     * To help isolate functionality issues, instantiate and test each module separately.
     */
-    
-
-
+    rv_core dut (
+        .clk(clk),
+        .reset(rst),
+        .busy()
+    );
 
     /*
      * In the following sequential block include logic to test parts of or the whole device.
@@ -66,6 +70,7 @@ module template_tb;
 
     int number_of_tests = 10;
     int test_counter = 0; 
+    logic alu_done;         //indicate the ALU test is done, to avoid printing the message multiple times.
     
     always_ff @(posedge clk) begin
         if (rst) begin
@@ -73,6 +78,7 @@ module template_tb;
             rs1 <= '0;
             rs2 <= '0;
             test_counter <= 0;
+            alu_done <= 1'b0;
         end
         else if (test_counter < number_of_tests) begin
             alusel <= 4'($urandom_range(9, 0));
@@ -80,11 +86,11 @@ module template_tb;
             rs2 <= $urandom();
             test_counter <= test_counter + 1;
         end
-        else begin
+        else if (!alu_done)begin
             $display("=========================================");
             $display("Completed %0d Tests. Simulation Complete!", number_of_tests);
             $display("=========================================");
-            $finish;
+            alu_done <= 1'b1;
         end
     end
 
@@ -123,4 +129,67 @@ module template_tb;
      * Learning to do this is a skill that requires practice that will go a long way to help you with this project (especially as your design becomes more complex).
      */
 
+     /*
+      * F/D Testbench
+      */
+
+    //logic parameters for the F/D testbench
+    localparam logic [31:0] FD_BASE = 32'h0100_0000;
+    localparam logic [31:0] FD_ADDI = 32'h0070_0093; // addi x1, x0, 7
+    localparam logic [31:0] FD_NEXT = 32'h0090_0113; // addi x2, x0, 9
+    localparam logic [31:0] FD_BEQ  = 32'h0000_0463; // beq x0, x0, 8
+    localparam logic [31:0] FD_STORE = 32'h0010_2023; // sw x1, 0(x0)
+
+    initial begin
+        //TEST 1: Reset should leave a NOP in F/D
+        wait (rst == 1'b0);
+        #0.1;
+        if (dut.d_pc !== 32'h0 || dut.d_insn !== `NOP)
+            $fatal(1, "FAIL: Reset");
+        
+        // Test 2: Capture an instruction and its matching PC.
+        force dut.pc = FD_BASE;
+        force dut.f_insn = FD_ADDI;
+
+        @(posedge clk);
+        #0.1;
+        if (dut.d_pc !== FD_BASE || dut.d_insn !== FD_ADDI)
+            $fatal(1, "FAIL: Capture instruction and PC");
+        
+        // Test 3: Hold the old pair even when fetch presents new values.
+        force dut.pc = FD_BASE + 32'd4;
+        force dut.f_insn = FD_NEXT;
+        force dut.stall = 1'b1;
+            repeat (2) begin
+                @(posedge clk);
+                #0.1;
+                if (dut.d_pc !== FD_BASE || dut.d_insn !== FD_ADDI)
+                    $fatal(1, "FAIL: Hold old pair on stall");
+            end
+        // Test 4: Capture the new pair when the stall ends.
+        release dut.stall;
+        @(posedge clk);
+        #0.1;
+        if (dut.d_pc !== FD_BASE + 32'd4 || dut.d_insn !== FD_NEXT)
+            $fatal(1, "FAIL: Stall recovery");
+
+        // Test 5: Flush should insert a NOP.
+        force dut.flush = 1'b1;
+        @(posedge clk);
+        #0.1;
+        if (dut.d_pc !== '0 || dut.d_insn !== `NOP)
+            $fatal(1, "FAIL: flush");
+        release dut.flush;
+
+        release dut.pc;
+        release dut.f_insn;
+        $display("PASS: basic F/D tests");
+        wait (alu_done);
+        $finish;
+
+    end
+
+
 endmodule : template_tb
+
+
