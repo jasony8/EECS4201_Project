@@ -140,6 +140,13 @@ module template_tb;
     localparam logic [31:0] FD_BEQ  = 32'h0000_0463; // beq x0, x0, 8
     localparam logic [31:0] FD_STORE = 32'h0010_2023; // sw x1, 0(x0)
 
+    localparam logic [31:0] FD_SEQ [0:3] = '{
+                                    32'h00a0_0093, // addi x1, x0, 10
+                                    32'h0140_0113, // addi x2, x0, 20
+                                    32'h01e0_0193, // addi x3, x0, 30
+                                    32'h0280_0213  // addi x4, x0, 40
+                        };
+
     initial begin
         //TEST 1: Reset should leave a NOP in F/D
         wait (rst == 1'b0);
@@ -147,6 +154,23 @@ module template_tb;
         if (dut.d_pc !== 32'h0 || dut.d_insn !== `NOP)
             $fatal(1, "FAIL: Reset");
         
+        // Four real memory fetches, with no forced PC or instruction.
+        for (int i = 0; i < 4; i++) begin
+            @(negedge clk);
+            if (dut.pc !== FD_BASE + (i * 32'd4) ||
+                dut.f_insn !== FD_SEQ[i])
+                $fatal(1, "FAIL: fetch at instruction %0d", i);
+
+            @(posedge clk);
+            #0.1;
+            if (dut.d_pc !== FD_BASE + (i * 32'd4) ||
+                dut.d_insn !== FD_SEQ[i])
+                $fatal(1, "FAIL: F/D capture at instruction %0d", i);
+        end
+
+
+
+
         // Test 2: Capture an instruction and its matching PC.
         force dut.pc = FD_BASE;
         force dut.f_insn = FD_ADDI;
@@ -188,6 +212,13 @@ module template_tb;
         $finish;
 
     end
+
+    /* run it in bash
+     * 
+     * fd_build_dir=$(mktemp -d /tmp/fd_tb.XXXXXX)
+CCACHE_DISABLE=1 verilator --binary -sv --timing --trace --top-module template_tb -Icode -y code +librescan -DMEM_DEPTH=4096 -Wno-fatal verif/template_tb.sv --Mdir "$fd_build_dir" -o Vtemplate_tb
+"$fd_build_dir/Vtemplate_tb" "+MEM_PATH=$PWD/verif/tests/pipeline_tests/5-stage-pipeline.x"
+     */
 
 
 endmodule : template_tb

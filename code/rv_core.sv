@@ -30,7 +30,7 @@ module rv_core #(
     logic stall, flush;
 
     //logic for jump_branch signal
-    //
+    
     logic jump_branch;
     //reads as JAL instruction OR JALR instruction OR (branch taken AND if the cond is true) 
     assign jump_branch = (d_opcode == `J_TYPE) ||
@@ -46,7 +46,7 @@ module rv_core #(
     // stall and flush logic instantiation
     // For stage 1, you do not need to modify this
     stall_flush_logic stall_flush (
-        .hazard_i(1'b0),         //hazard detection logic WIP
+        .hazard_i(load_hazard),         //load hazard signal (originally 1'b0)
         .br_jump_i(jump_branch),
         .pc_en_o(pc_en),
         .stall_o(stall),
@@ -84,10 +84,7 @@ module rv_core #(
     // F/D register: asynchronous reset or synchronous flush inserts a NOP;
     // stall holds the instruction and its matching PC.
     always_ff @(posedge clk or posedge reset) begin : fd_register
-        if (reset) begin
-            d_insn <= `NOP;
-            d_pc   <= '0;
-        end else if (flush) begin
+        if (reset || flush) begin
             d_insn <= `NOP;
             d_pc   <= '0;
         end else if (!stall) begin
@@ -122,6 +119,7 @@ module rv_core #(
     logic [DWIDTH - 1:0] igen_imm;
     assign d_imm = igen_imm;
     assign d_shamt = igen_imm[4:0];
+
 
     // Logic hole 3 (LH3): Please see igen.sv for details on LH3
     // immediate generator instantiation
@@ -163,6 +161,61 @@ module rv_core #(
         .wbsel_o(c_wbsel),
         .alusel_o(c_alusel)
     );
+
+    //D/X Stage: asynchronous reset or synchronous flush inserts a NOP;
+    //stall holds the instruction and its matching PC.
+    logic [DWIDTH - 1:0] dx_insn;
+    logic [AWIDTH - 1:0] dx_pc;
+    logic [DWIDTH - 1:0] dx_imm;
+    logic [6:0] dx_opcode;
+    logic [4:0] dx_rs1;
+    logic [4:0] dx_rs2;
+    logic [4:0] dx_rd;
+    logic [6:0] dx_funct7;
+    logic [2:0] dx_funct3;
+
+    //control signals
+    logic dx_memren;
+    logic dx_memwren;
+    logic dx_regwren;
+    logic [1:0] dx_wbsel;
+    logic [3:0] dx_alusel;
+    logic dx_rs1sel;
+    logic dx_rs2sel;
+    logic dx_immsel;
+    logic dx_pcsel;
+
+    //For load use hazard detection, we need to know if the instruction in the D/X register is a load instruction.
+    logic load_hazard;
+
+
+    always_ff @(posedge clk or posedge reset) begin : dx_register
+        if (reset || flush || stall) begin
+            dx_insn <= `NOP;
+            dx_pc  <= '0;
+        end else begin
+            dx_insn <= d_insn;
+            dx_pc  <= d_pc;
+        end
+    end
+
+  //Stall logic for load-use hazard detection
+  //Stall = (D/X.insn.Operation == LOAD) &&
+  //((F/D.insn.rs1 == D/X.insn.rd) || ((F/D.insn.rs2 == D/X.insn.rd))
+  assign load_hazard = (dx_memren && ((d_rs1 == dx_rd) || (d_rs2 == dx_rd)));
+
+    //dx_memren process
+    //Will be used to pipeline the D/X register for load-use hazard detection in the next stage
+    //so that the instruction will know its a load.
+    always_ff @(posedge clk or posedge reset) begin : dx_memren_register
+        if (reset || flush || stall) begin
+            dx_memren <= 1'b0;
+        end else begin
+            dx_memren <= c_memren;
+        end
+    end
+
+
 
     // ---------- EXECUTE STAGE --------- //
     // execute signals
