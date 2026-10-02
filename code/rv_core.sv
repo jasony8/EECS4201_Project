@@ -33,9 +33,14 @@ module rv_core #(
     
     logic jump_branch;
     //reads as JAL instruction OR JALR instruction OR (branch taken AND if the cond is true) 
+    /*
     assign jump_branch = (d_opcode == `J_TYPE) ||
                          (d_opcode == `I_TYPE_JALR) ||
                          ((d_opcode == `B_TYPE) && e_brtaken);
+    */
+    assign jump_branch = (dx_opcode == `J_TYPE) ||
+                     (dx_opcode == `I_TYPE_JALR) ||
+                     ((dx_opcode == `B_TYPE) && e_brtaken);
                          
     //Selects the next fetch stage uses to calculate the next pc.
     assign f_pc = jump_branch ? e_res : pc;
@@ -164,9 +169,11 @@ module rv_core #(
 
     //D/X Stage: asynchronous reset or synchronous flush inserts a NOP;
     //stall holds the instruction and its matching PC.
+    logic [DWIDTH-1:0] dx_rs1data, dx_rs2data;
     logic [DWIDTH - 1:0] dx_insn;
     logic [AWIDTH - 1:0] dx_pc;
     logic [DWIDTH - 1:0] dx_imm;
+    logic [4:0] dx_shamt;
     logic [6:0] dx_opcode;
     logic [4:0] dx_rs1;
     logic [4:0] dx_rs2;
@@ -189,31 +196,125 @@ module rv_core #(
     logic load_hazard;
 
 
+  //D/X register: asynchronous reset or synchronous flush inserts a NOP;
     always_ff @(posedge clk or posedge reset) begin : dx_register
-        if (reset || flush || stall) begin
+        if (reset) begin
             dx_insn <= `NOP;
-            dx_pc  <= '0;
+            dx_pc   <= '0;
         end else begin
-            dx_insn <= d_insn;
-            dx_pc  <= d_pc;
+            dx_insn <= (flush || stall) ? `NOP : d_insn;
+            dx_pc   <= (flush || stall) ? '0 : d_pc;
+        end
+    end
+
+    always_ff @(posedge clk or posedge reset) begin : dx_imm_register
+        if (reset) dx_imm <= '0;
+        else dx_imm <= (flush || stall) ? '0 : d_imm;
+    end
+
+    //rs1 and rs2 registers
+    always_ff @(posedge clk or posedge reset) begin : dx_source_ids
+        if (reset) begin
+            dx_rs1 <= '0;
+            dx_rs2 <= '0;
+        end else begin
+            dx_rs1 <= (flush || stall) ? '0 : d_rs1;
+            dx_rs2 <= (flush || stall) ? '0 : d_rs2;
+        end
+    end
+
+    always_ff @(posedge clk or posedge reset) begin : dx_shamt_register
+        if (reset) dx_shamt <= '0;
+        else dx_shamt <= (flush || stall) ? '0 : d_shamt;
+    end
+
+    always_ff @(posedge clk or posedge reset) begin : dx_rd_register
+        if (reset) dx_rd <= '0;
+        else dx_rd <= (flush || stall) ? '0 : d_rd;
+    end
+
+    always_ff @(posedge clk or posedge reset) begin : dx_opcode_register
+        if (reset) dx_opcode <= '0;
+        else dx_opcode <= (flush || stall) ? '0 : d_opcode;
+    end
+
+    always_ff @(posedge clk or posedge reset) begin : dx_funct_register
+        if (reset) begin
+            dx_funct7 <= '0;
+            dx_funct3 <= '0;
+        end else begin
+            dx_funct7 <= (flush || stall) ? '0 : d_funct7;
+            dx_funct3 <= (flush || stall) ? '0 : d_funct3;
+        end
+    end
+
+      //Control signals registers
+    always_ff @(posedge clk or posedge reset) begin : dx_writeback_controls
+        if (reset) begin
+            dx_regwren <= 1'b0;
+            dx_wbsel   <= '0;
+        end else begin
+            dx_regwren <= (flush || stall) ? 1'b0 : c_regwren;
+            dx_wbsel   <= (flush || stall) ? '0 : c_wbsel;
+        end
+    end
+
+    always_ff @(posedge clk or posedge reset) begin : dx_alu_controls
+      if (reset) begin
+          dx_alusel <= '0;
+          dx_immsel <= 1'b0;
+      end else begin
+          dx_alusel <= (flush || stall) ? '0 : c_alusel;
+          dx_immsel <= (flush || stall) ? 1'b0 : c_immsel;
+      end
+    end
+
+    always_ff @(posedge clk or posedge reset) begin : dx_rsel_controls
+        if (reset) begin
+            dx_rs1sel <= 1'b0;
+            dx_rs2sel <= 1'b0;
+        end else begin
+            dx_rs1sel <= (flush || stall) ? 1'b0 : c_rs1sel;
+            dx_rs2sel <= (flush || stall) ? 1'b0 : c_rs2sel;
+        end
+    end
+
+    always_ff @(posedge clk or posedge reset) begin : dx_pcsel_controls
+        if (reset) dx_pcsel <= 1'b0;
+        else dx_pcsel <= (flush || stall) ? 1'b0 : c_pcsel;
+    end
+
+    always_ff @(posedge clk or posedge reset) begin : dx_operands
+        if (reset) begin
+            dx_rs1data <= '0;
+            dx_rs2data <= '0;
+        end else begin
+            dx_rs1data <= (flush || stall) ? '0 : r_rs1data;
+            dx_rs2data <= (flush || stall) ? '0 : r_rs2data;
+        end
+    end
+
+     //dx_memren process
+    //Will be used to pipeline the D/X register for load-use hazard detection in the next stage
+    //so that the instruction will know its a load.
+    always_ff @(posedge clk or posedge reset) begin : dx_memory_controls
+        if (reset) begin
+            dx_memren  <= 1'b0;
+            dx_memwren <= 1'b0;
+        end else begin
+            dx_memren  <= (flush || stall) ? 1'b0 : c_memren;
+            dx_memwren <= (flush || stall) ? 1'b0 : c_memwren;
         end
     end
 
   //Stall logic for load-use hazard detection
   //Stall = (D/X.insn.Operation == LOAD) &&
   //((F/D.insn.rs1 == D/X.insn.rd) || ((F/D.insn.rs2 == D/X.insn.rd))
-  assign load_hazard = (dx_memren && ((d_rs1 == dx_rd) || (d_rs2 == dx_rd)));
+  assign load_hazard = dx_memren && (dx_rd != 5'd0) && ((d_rs1 == dx_rd) || (d_rs2 == dx_rd));
 
-    //dx_memren process
-    //Will be used to pipeline the D/X register for load-use hazard detection in the next stage
-    //so that the instruction will know its a load.
-    always_ff @(posedge clk or posedge reset) begin : dx_memren_register
-        if (reset || flush || stall) begin
-            dx_memren <= 1'b0;
-        end else begin
-            dx_memren <= c_memren;
-        end
-    end
+
+
+
 
 
 
@@ -225,6 +326,7 @@ module rv_core #(
     // Logic hole 5 (LH5): Complete the logic to determine the inputs to the ALU
     //                     alu_A, mux_B, alu_B
 
+/*
     always @(*) begin
       if (c_rs1sel) begin
         alu_A = d_pc;
@@ -240,6 +342,14 @@ module rv_core #(
         alu_B = mux_B;
       end
     end
+    */
+
+    always_comb begin
+        alu_A = dx_rs1sel ? dx_pc : dx_rs1data;
+        mux_B = dx_rs2data;
+        alu_B = dx_immsel ? dx_imm : mux_B;
+    end
+
 
     // Logic hole 6 (LH6): Please see execute.sv for details on LH6
     // Execute instantiation
@@ -247,14 +357,14 @@ module rv_core #(
       .DWIDTH(DWIDTH),
       .AWIDTH(AWIDTH)
     ) e_alu1 (
-      .pc_i(d_pc),
-      .rs1_i(alu_A),
+      .pc_i(dx_pc),           //d_pc
+      .rs1_i(alu_A),            
       .rs2_i(alu_B),
-      .funct3_i(d_funct3),
-      .funct7_i(d_funct7),
-      .opcode_i(d_opcode),
-      .imm_i(d_imm),
-      .alusel_i(c_alusel),
+      .funct3_i(dx_funct3),    //d_funct3
+      .funct7_i(dx_funct7),    //d_funct7
+      .opcode_i(dx_opcode),    //d_opcode
+      .imm_i(dx_imm),         //d_imm
+      .alusel_i(dx_alusel),  //c_alusel
       .res_o(e_res),
       .brtaken_o(e_brtaken)
     );
@@ -280,9 +390,9 @@ module rv_core #(
         .pc_i(pc),
         .addr_i(e_res),
         .data_i(mem_data),
-        .funct3_i(d_funct3),
-        .memren_i(c_memren),
-        .memwren_i(c_memwren),
+        .funct3_i(dx_funct3),
+        .memren_i(dx_memren),
+        .memwren_i(dx_memwren),
         .insnen_i(insn_en),
         .insn_o(f_insn),
         .data_o(m_data_o)
@@ -297,11 +407,11 @@ module rv_core #(
       .DWIDTH(DWIDTH),
       .AWIDTH(AWIDTH)
     ) wb_wb1 (
-      .pc_i(d_pc),
+      .pc_i(dx_pc),
       .alu_res_i(e_res),
       .memory_data_i(m_data_o),
-      .wbsel_i(c_wbsel),
-      .imm_i(d_imm),
+      .wbsel_i(dx_wbsel),         //c_wbsel
+      .imm_i(dx_imm),             //d_imm
       .writeback_data_o(wb_data)
     );
 
@@ -316,9 +426,9 @@ module rv_core #(
       .rst(reset),
       .rs1_i(d_rs1),
       .rs2_i(d_rs2),
-      .rd_i(d_rd),
+      .rd_i(dx_rd),
       .datawb_i(wb_data),
-      .regwren_i(c_regwren),
+      .regwren_i(dx_regwren),
       .rs1data_o(r_rs1data),
       .rs2data_o(r_rs2data)
     );

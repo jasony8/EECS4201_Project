@@ -151,8 +151,10 @@ module template_tb;
         //TEST 1: Reset should leave a NOP in F/D
         wait (rst == 1'b0);
         #0.1;
-        if (dut.d_pc !== 32'h0 || dut.d_insn !== `NOP)
-            $fatal(1, "FAIL: Reset");
+        if (dut.d_pc !== '0 || dut.d_insn !== `NOP ||
+            dut.dx_pc !== '0 || dut.dx_insn !== `NOP)
+            $fatal(1, "FAIL : reset");
+
         
         // Four real memory fetches, with no forced PC or instruction.
         for (int i = 0; i < 4; i++) begin
@@ -165,20 +167,50 @@ module template_tb;
             #0.1;
             if (dut.d_pc !== FD_BASE + (i * 32'd4) ||
                 dut.d_insn !== FD_SEQ[i])
-                $fatal(1, "FAIL: F/D capture at instruction %0d", i);
-        end
-
-
-
+                $fatal(1, "FAIL: F/D capture at instruction %0d", i); 
+            
+            if (i == 0) begin
+                if (dut.dx_pc !== '0 || dut.dx_insn !== `NOP)
+                    $fatal(1, "FAIL: initial D/X bubble");
+            end else if (dut.dx_pc !== FD_BASE + ((i - 1) * 32'd4) ||
+                        dut.dx_insn !== FD_SEQ[i - 1]) begin
+                $fatal(1, "FAIL: D/X instruction %0d", i - 1);
+            end
+    end
 
         // Test 2: Capture an instruction and its matching PC.
         force dut.pc = FD_BASE;
         force dut.f_insn = FD_ADDI;
-
+        
         @(posedge clk);
         #0.1;
-        if (dut.d_pc !== FD_BASE || dut.d_insn !== FD_ADDI)
-            $fatal(1, "FAIL: Capture instruction and PC");
+        if (dut.d_pc !== FD_BASE || dut.d_insn !== FD_ADDI ||
+            dut.dx_pc !== FD_BASE + 32'd12 || dut.dx_insn !== FD_SEQ[3])
+            $fatal(1, "FAIL: fourth D/X capture");
+
+
+        // Stall holds F/D and inserts a D/X bubble.
+        force dut.pc = FD_BASE + 32'd4;
+        force dut.f_insn = FD_NEXT;
+        force dut.stall = 1'b1;
+        repeat (2) begin
+            @(posedge clk);
+            #0.1;
+            if (dut.d_pc !== FD_BASE || dut.d_insn !== FD_ADDI)
+                $fatal(1, "FAIL: F/D stall hold");
+            if (dut.dx_pc !== '0 || dut.dx_insn !== `NOP ||
+                dut.dx_regwren !== 1'b0 || dut.dx_memwren !== 1'b0)
+                $fatal(1, "FAIL: D/X stall bubble");
+        end
+
+        release dut.stall;
+        @(posedge clk);
+        #0.1;
+        if (dut.d_pc !== FD_BASE + 32'd4 || dut.d_insn !== FD_NEXT ||
+            dut.dx_pc !== FD_BASE || dut.dx_insn !== FD_ADDI)
+            $fatal(1, "FAIL: stall recovery");
+/*
+        force dut.flush = 1'b1;
         
         // Test 3: Hold the old pair even when fetch presents new values.
         force dut.pc = FD_BASE + 32'd4;
@@ -196,6 +228,12 @@ module template_tb;
         #0.1;
         if (dut.d_pc !== FD_BASE + 32'd4 || dut.d_insn !== FD_NEXT)
             $fatal(1, "FAIL: Stall recovery");
+        
+        @(posedge clk);
+        #0.1;
+        if (dut.d_pc !== FD_BASE + 32'd4 || dut.d_insn !== FD_NEXT ||
+            dut.dx_pc !== FD_BASE || dut.dx_insn !== FD_ADDI)
+            $fatal(1, "FAIL 2: stall recovery");
 
         // Test 5: Flush should insert a NOP.
         force dut.flush = 1'b1;
@@ -205,9 +243,29 @@ module template_tb;
             $fatal(1, "FAIL: flush");
         release dut.flush;
 
+        @(posedge clk);
+        #0.1;
+        if (dut.d_pc !== '0 || dut.d_insn !== `NOP ||
+            dut.dx_pc !== '0 || dut.dx_insn !== `NOP ||
+            dut.dx_regwren !== 1'b0 || dut.dx_memwren !== 1'b0)
+            $fatal(1, "FAIL 2: flush");
+        release dut.flush;
+        */
+
+        // Flush inserts a bubble into both pipeline registers.
+        force dut.flush = 1'b1;
+        @(posedge clk);
+        #0.1;
+        if (dut.d_pc !== '0 || dut.d_insn !== `NOP ||
+            dut.dx_pc !== '0 || dut.dx_insn !== `NOP ||
+            dut.dx_regwren !== 1'b0 || dut.dx_memwren !== 1'b0)
+            $fatal(1, "FAIL: flush");
+        release dut.flush;
+
+
         release dut.pc;
         release dut.f_insn;
-        $display("PASS: basic F/D tests");
+        $display("PASS: basic F/D and D/X tests");
         wait (alu_done);
         $finish;
 

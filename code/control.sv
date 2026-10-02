@@ -63,14 +63,14 @@ assign pcsel_o = is_jump;
 always_comb begin
   regwren_o = 1'b0;
   rs1sel_o = 1'b0;
-  // rs2sel_o = 1'b0;
+  rs2sel_o = 1'b0;
   wbsel_o = `WB_ALU;
   alusel_o = `ALU_NOP;
 
   case (opcode_i)
     `R_TYPE: begin
       regwren_o = 1'b1;
-      // rs2sel_o = 1'b0;
+      rs2sel_o = 1'b0;
       wbsel_o = `WB_ALU;
 
       case (funct3_i)
