@@ -32,15 +32,9 @@ module rv_core #(
     //logic for jump_branch signal
     
     logic jump_branch;
+
     //reads as JAL instruction OR JALR instruction OR (branch taken AND if the cond is true) 
-    /*
-    assign jump_branch = (d_opcode == `J_TYPE) ||
-                         (d_opcode == `I_TYPE_JALR) ||
-                         ((d_opcode == `B_TYPE) && e_brtaken);
-    */
-    assign jump_branch = (dx_opcode == `J_TYPE) ||
-                     (dx_opcode == `I_TYPE_JALR) ||
-                     ((dx_opcode == `B_TYPE) && e_brtaken);
+    assign jump_branch = dx_pcsel || ((dx_opcode == `B_TYPE) && e_brtaken);
                          
     //Selects the next fetch stage uses to calculate the next pc.
     assign f_pc = jump_branch ? e_res : pc;
@@ -180,6 +174,9 @@ module rv_core #(
     logic [6:0] dx_funct7;
     logic [2:0] dx_funct3;
 
+    logic [DWIDTH - 1:0] dx_rs1data;
+    logic [DWIDTH - 1:0] dx_rs2data;
+
     //control signals
     logic dx_memren;
     logic dx_memwren;
@@ -195,7 +192,6 @@ module rv_core #(
     //we need to know if the instruction in the D/X register 
     //is a load instruction.
     logic load_hazard;
-
 
     dx_reg #(
         .DWIDTH(DWIDTH),
@@ -246,9 +242,13 @@ module rv_core #(
         .dx_immsel_o(dx_immsel),
         .dx_pcsel_o(dx_pcsel),
         .dx_rs1data_o(dx_rs1data),
-        .dx_rs2data_o(dx_rs2data),
-        .load_hazard_o(load_hazard)
+        .dx_rs2data_o(dx_rs2data)
     );
+
+    //Stall logic for load-use hazard detection 
+    //Stall = (D/X.insn.Operation == LOAD) &&
+    //((F/D.insn.rs1 == D/X.insn.rd) || ((F/D.insn.rs2 == D/X.insn.rd))
+    assign load_hazard = dx_memren && (dx_rd != 5'd0) && ((d_rs1 == dx_rd) || (d_rs2 == dx_rd));
 
     // ---------- EXECUTE STAGE --------- //
     // execute signals
@@ -258,23 +258,6 @@ module rv_core #(
     // Logic hole 5 (LH5): Complete the logic to determine the inputs to the ALU
     //                     alu_A, mux_B, alu_B
 
-/*
-    always @(*) begin
-      if (c_rs1sel) begin
-        alu_A = d_pc;
-      end else begin
-        alu_A = r_rs1data;
-      end
-
-      mux_B = r_rs2data;
-
-      if (c_immsel) begin
-        alu_B = d_imm;
-      end else begin
-        alu_B = mux_B;
-      end
-    end
-    */
 
     always_comb begin
         alu_A = dx_rs1sel ? dx_pc : dx_rs1data;
@@ -303,6 +286,19 @@ module rv_core #(
 
     // ---------- X/M REGISTER ----------- //
 
+    logic [AWIDTH - 1:0] xm_pc;
+    logic [DWIDTH - 1:0] xm_alu_res;
+    logic [DWIDTH - 1:0] xm_imm;
+    logic [DWIDTH - 1:0] xm_rs2data;
+
+    logic [4:0] xm_rd;
+    logic [2:0] xm_funct3;
+    logic xm_regwren;
+    logic xm_memren;
+    logic xm_memwren;
+
+    logic [1:0] xm_wbsel;
+
     xm_reg #(
         .DWIDTH(DWIDTH),
         .AWIDTH(AWIDTH)
@@ -319,22 +315,17 @@ module rv_core #(
         .x_memren_i(dx_memren),
         .x_memwen_i(dx_memwren),
         .x_wbsel_i(dx_wbsel),
-        .m_pc_o(),
-        .m_alu_res_o(),
-        .m_imm_o(),
-        .m_rs2_o(),
-        .m_rd_o(),
-        .m_funct3_o(),
-        .m_regwen_o(),
-        .m_memren_o(),
-        .m_memwen_o(),
-        .m_wbsel_o()
+        .m_pc_o(xm_pc),
+        .m_alu_res_o(xm_alu_res),       //e_res output
+        .m_imm_o(xm_imm),
+        .m_rs2_o(xm_rs2data),
+        .m_rd_o(xm_rd),
+        .m_funct3_o(xm_funct3),
+        .m_regwen_o(xm_regwren),
+        .m_memren_o(xm_memren),
+        .m_memwen_o(xm_memwren),
+        .m_wbsel_o(xm_wbsel)
     );
-
-
-
-
-    
 
     // ---------- MEMORY STAGE ---------- //
     logic insn_en;
@@ -343,7 +334,7 @@ module rv_core #(
 
     // Read instruction from memory only if no reset.
     assign insn_en = 1'b1;
-    assign mem_data = mux_B;
+    assign mem_data = xm_rs2data;
 
     // Memory instantiation
     memory #(
@@ -354,16 +345,50 @@ module rv_core #(
         ) memory1 (
         .clk(clk),
         .rst(reset),
-        .pc_i(pc),
-        .addr_i(e_res),
+        .pc_i(pc),                   //
+        .addr_i(xm_alu_res),         //e_res
         .data_i(mem_data),
-        .funct3_i(dx_funct3),
-        .memren_i(dx_memren),
-        .memwren_i(dx_memwren),
+        .funct3_i(xm_funct3),
+        .memren_i(xm_memren),
+        .memwren_i(xm_memwren),
         .insnen_i(insn_en),
         .insn_o(f_insn),
         .data_o(m_data_o)
     );
+
+    // ---------- M/WB STAGE ------- //
+    logic [AWIDTH-1:0] mw_pc;
+    logic [DWIDTH-1:0] mw_alu_res;
+    logic [DWIDTH-1:0] mw_data;
+    logic [DWIDTH-1:0] mw_imm;
+    logic [1:0] mw_wbsel;
+    logic [4:0] mw_rd;
+    logic mw_regwren;
+     
+    
+
+    mwb_reg #(
+        .DWIDTH(DWIDTH),  
+        .AWIDTH(AWIDTH)
+    ) mwb_reg1 (
+        .clk(clk),
+        .rst(reset),
+        .m_pc_i(xm_pc),
+        .m_alu_res_i(xm_alu_res),
+        .m_data_i(m_data_o),
+        .m_wbsel_i(xm_wbsel),
+        .m_imm_i(xm_imm),
+        .m_rd_i(xm_rd),
+        .m_regwen_i(xm_regwren),
+        .w_pc_o(mw_pc),
+        .w_alu_res_o(mw_alu_res),
+        .w_data_o(mw_data),
+        .w_wbsel_o(mw_wbsel),
+        .w_imm_o(mw_imm),
+        .w_rd_o(mw_rd),
+        .w_regwen_o(mw_regwren)
+    );
+
 
     // ---------- WRITEBACK STAGE ------- //
     // Logic hole 7 (LH7): Please see writeback.sv for details on LH7
@@ -374,13 +399,20 @@ module rv_core #(
       .DWIDTH(DWIDTH),
       .AWIDTH(AWIDTH)
     ) wb_wb1 (
-      .pc_i(dx_pc),
-      .alu_res_i(e_res),
-      .memory_data_i(m_data_o),
-      .wbsel_i(dx_wbsel),         //c_wbsel
-      .imm_i(dx_imm),             //d_imm
+      .pc_i(mw_pc),
+      .alu_res_i(mw_alu_res),
+      .memory_data_i(mw_data),
+      .wbsel_i(mw_wbsel),
+      .imm_i(mw_imm),
       .writeback_data_o(wb_data)
     );
+
+
+
+
+
+
+
 
     // ---------- REGISTER FILE ------- //
     // register file signals
@@ -393,12 +425,15 @@ module rv_core #(
       .rst(reset),
       .rs1_i(d_rs1),
       .rs2_i(d_rs2),
-      .rd_i(dx_rd),
+      .rd_i(mw_rd),
       .datawb_i(wb_data),
-      .regwren_i(dx_regwren),
+      .regwren_i(mw_regwren),
       .rs1data_o(r_rs1data),
       .rs2data_o(r_rs2data)
     );
+
+
+
 
     // This is to get yosys to synthesize the design
     assign busy = (c_regwren || c_memren || c_memwren);

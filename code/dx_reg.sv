@@ -61,10 +61,7 @@ module dx_reg #(
 
     //output register file operand
     output logic [DWIDTH-1:0] dx_rs1data_o,
-    output logic [DWIDTH-1:0] dx_rs2data_o,
-
-    // Load-use hazard between the current decode inputs and registered execute outputs
-    output logic load_hazard_o
+    output logic [DWIDTH-1:0] dx_rs2data_o
 );
 
     // Asynchronous reset or synchronous flush/stall inserts a NOP bubble.
@@ -177,10 +174,5 @@ module dx_reg #(
             dx_memwen_o <= (flush || stall) ? 1'b0 : d_memwren_i;
         end
     end
-
-  //Stall logic for load-use hazard detection
-  //Stall = (D/X.insn.Operation == LOAD) &&
-  //((F/D.insn.rs1 == D/X.insn.rd) || ((F/D.insn.rs2 == D/X.insn.rd))
-  assign load_hazard_o = dx_memren_o && (dx_rd_o != 5'd0) && ((dx_rs1_i == dx_rd_o) || (dx_rs2_i == dx_rd_o));
 
 endmodule : dx_reg
