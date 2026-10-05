@@ -8,6 +8,7 @@ verilog_defaults -add -Icode/
 read_slang -Icode \
     code/branch_control.sv \
     code/decode.sv \
+    code/dx_reg.sv \
     code/execute.sv \
     code/fetch.sv \
     code/igen.sv \

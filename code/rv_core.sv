@@ -167,9 +167,8 @@ module rv_core #(
         .alusel_o(c_alusel)
     );
 
-    //D/X Stage: asynchronous reset or synchronous flush inserts a NOP;
-    //stall holds the instruction and its matching PC.
-    logic [DWIDTH-1:0] dx_rs1data, dx_rs2data;
+    // ---------- D/X STAGE ----------- //
+
     logic [DWIDTH - 1:0] dx_insn;
     logic [AWIDTH - 1:0] dx_pc;
     logic [DWIDTH - 1:0] dx_imm;
@@ -192,131 +191,64 @@ module rv_core #(
     logic dx_immsel;
     logic dx_pcsel;
 
-    //For load use hazard detection, we need to know if the instruction in the D/X register is a load instruction.
+    //For load use hazard detection, 
+    //we need to know if the instruction in the D/X register 
+    //is a load instruction.
     logic load_hazard;
 
 
-  //D/X register: asynchronous reset or synchronous flush inserts a NOP;
-    always_ff @(posedge clk or posedge reset) begin : dx_register
-        if (reset) begin
-            dx_insn <= `NOP;
-            dx_pc   <= '0;
-        end else begin
-            dx_insn <= (flush || stall) ? `NOP : d_insn;
-            dx_pc   <= (flush || stall) ? '0 : d_pc;
-        end
-    end
-
-    always_ff @(posedge clk or posedge reset) begin : dx_imm_register
-        if (reset) dx_imm <= '0;
-        else dx_imm <= (flush || stall) ? '0 : d_imm;
-    end
-
-    //rs1 and rs2 registers
-    always_ff @(posedge clk or posedge reset) begin : dx_source_ids
-        if (reset) begin
-            dx_rs1 <= '0;
-            dx_rs2 <= '0;
-        end else begin
-            dx_rs1 <= (flush || stall) ? '0 : d_rs1;
-            dx_rs2 <= (flush || stall) ? '0 : d_rs2;
-        end
-    end
-
-    always_ff @(posedge clk or posedge reset) begin : dx_shamt_register
-        if (reset) dx_shamt <= '0;
-        else dx_shamt <= (flush || stall) ? '0 : d_shamt;
-    end
-
-    always_ff @(posedge clk or posedge reset) begin : dx_rd_register
-        if (reset) dx_rd <= '0;
-        else dx_rd <= (flush || stall) ? '0 : d_rd;
-    end
-
-    always_ff @(posedge clk or posedge reset) begin : dx_opcode_register
-        if (reset) dx_opcode <= '0;
-        else dx_opcode <= (flush || stall) ? '0 : d_opcode;
-    end
-
-    always_ff @(posedge clk or posedge reset) begin : dx_funct_register
-        if (reset) begin
-            dx_funct7 <= '0;
-            dx_funct3 <= '0;
-        end else begin
-            dx_funct7 <= (flush || stall) ? '0 : d_funct7;
-            dx_funct3 <= (flush || stall) ? '0 : d_funct3;
-        end
-    end
-
-      //Control signals registers
-    always_ff @(posedge clk or posedge reset) begin : dx_writeback_controls
-        if (reset) begin
-            dx_regwren <= 1'b0;
-            dx_wbsel   <= '0;
-        end else begin
-            dx_regwren <= (flush || stall) ? 1'b0 : c_regwren;
-            dx_wbsel   <= (flush || stall) ? '0 : c_wbsel;
-        end
-    end
-
-    always_ff @(posedge clk or posedge reset) begin : dx_alu_controls
-      if (reset) begin
-          dx_alusel <= '0;
-          dx_immsel <= 1'b0;
-      end else begin
-          dx_alusel <= (flush || stall) ? '0 : c_alusel;
-          dx_immsel <= (flush || stall) ? 1'b0 : c_immsel;
-      end
-    end
-
-    always_ff @(posedge clk or posedge reset) begin : dx_rsel_controls
-        if (reset) begin
-            dx_rs1sel <= 1'b0;
-            dx_rs2sel <= 1'b0;
-        end else begin
-            dx_rs1sel <= (flush || stall) ? 1'b0 : c_rs1sel;
-            dx_rs2sel <= (flush || stall) ? 1'b0 : c_rs2sel;
-        end
-    end
-
-    always_ff @(posedge clk or posedge reset) begin : dx_pcsel_controls
-        if (reset) dx_pcsel <= 1'b0;
-        else dx_pcsel <= (flush || stall) ? 1'b0 : c_pcsel;
-    end
-
-    always_ff @(posedge clk or posedge reset) begin : dx_operands
-        if (reset) begin
-            dx_rs1data <= '0;
-            dx_rs2data <= '0;
-        end else begin
-            dx_rs1data <= (flush || stall) ? '0 : r_rs1data;
-            dx_rs2data <= (flush || stall) ? '0 : r_rs2data;
-        end
-    end
-
-     //dx_memren process
-    //Will be used to pipeline the D/X register for load-use hazard detection in the next stage
-    //so that the instruction will know its a load.
-    always_ff @(posedge clk or posedge reset) begin : dx_memory_controls
-        if (reset) begin
-            dx_memren  <= 1'b0;
-            dx_memwren <= 1'b0;
-        end else begin
-            dx_memren  <= (flush || stall) ? 1'b0 : c_memren;
-            dx_memwren <= (flush || stall) ? 1'b0 : c_memwren;
-        end
-    end
-
-  //Stall logic for load-use hazard detection
-  //Stall = (D/X.insn.Operation == LOAD) &&
-  //((F/D.insn.rs1 == D/X.insn.rd) || ((F/D.insn.rs2 == D/X.insn.rd))
-  assign load_hazard = dx_memren && (dx_rd != 5'd0) && ((d_rs1 == dx_rd) || (d_rs2 == dx_rd));
-
-
-
-
-
-
+    dx_reg #(
+        .DWIDTH(DWIDTH),
+        .AWIDTH(AWIDTH)
+    ) dx_reg1 (
+        .clk(clk),
+        .reset(reset),
+        .stall(stall),
+        .flush(flush),
+        .dx_pc_i(d_pc),
+        .dx_imm_i(d_imm),
+        .dx_insn_i(d_insn),
+        .dx_opcode_i(d_opcode),
+        .dx_rd_i(d_rd),
+        .dx_rs1_i(d_rs1),
+        .dx_rs2_i(d_rs2),
+        .dx_funct7_i(d_funct7),
+        .dx_funct3_i(d_funct3),
+        .dx_shamt_i(d_shamt),
+        .dx_rs1data_i(r_rs1data),
+        .dx_rs2data_i(r_rs2data),
+        .d_regwren_i(c_regwren),
+        .d_memren_i(c_memren),
+        .d_memwren_i(c_memwren),
+        .d_wbsel_i(c_wbsel),
+        .d_alusel_i(c_alusel),
+        .d_rs1sel_i(c_rs1sel),
+        .d_rs2sel_i(c_rs2sel),
+        .d_immsel_i(c_immsel),
+        .d_pcsel_i(c_pcsel),
+        .dx_pc_o(dx_pc),
+        .dx_imm_o(dx_imm),
+        .dx_insn_o(dx_insn),
+        .dx_opcode_o(dx_opcode),
+        .dx_rd_o(dx_rd),
+        .dx_rs1_o(dx_rs1),
+        .dx_rs2_o(dx_rs2),
+        .dx_funct7_o(dx_funct7),
+        .dx_funct3_o(dx_funct3),
+        .dx_shamt_o(dx_shamt),
+        .dx_regwen_o(dx_regwren),
+        .dx_memren_o(dx_memren),
+        .dx_memwen_o(dx_memwren),
+        .dx_wbsel_o(dx_wbsel),
+        .dx_alusel_o(dx_alusel),
+        .dx_rs1sel_o(dx_rs1sel),
+        .dx_rs2sel_o(dx_rs2sel),
+        .dx_immsel_o(dx_immsel),
+        .dx_pcsel_o(dx_pcsel),
+        .dx_rs1data_o(dx_rs1data),
+        .dx_rs2data_o(dx_rs2data),
+        .load_hazard_o(load_hazard)
+    );
 
     // ---------- EXECUTE STAGE --------- //
     // execute signals
@@ -368,6 +300,41 @@ module rv_core #(
       .res_o(e_res),
       .brtaken_o(e_brtaken)
     );
+
+    // ---------- X/M REGISTER ----------- //
+
+    xm_reg #(
+        .DWIDTH(DWIDTH),
+        .AWIDTH(AWIDTH)
+    ) xm_reg1 (
+        .clk(clk),
+        .rst(reset),
+        .x_pc_i(dx_pc),
+        .x_alu_res_i(e_res),
+        .x_imm_i(dx_imm),
+        .x_rs2_i(mux_B),
+        .x_rd_i(dx_rd),
+        .x_funct3_i(dx_funct3),
+        .x_regwen_i(dx_regwren),
+        .x_memren_i(dx_memren),
+        .x_memwen_i(dx_memwren),
+        .x_wbsel_i(dx_wbsel),
+        .m_pc_o(),
+        .m_alu_res_o(),
+        .m_imm_o(),
+        .m_rs2_o(),
+        .m_rd_o(),
+        .m_funct3_o(),
+        .m_regwen_o(),
+        .m_memren_o(),
+        .m_memwen_o(),
+        .m_wbsel_o()
+    );
+
+
+
+
+    
 
     // ---------- MEMORY STAGE ---------- //
     logic insn_en;

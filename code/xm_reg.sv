@@ -10,6 +10,7 @@ module xm_reg#(
     // inputs from execute stage
     input logic [DWIDTH-1:0] x_pc_i,
     input logic [DWIDTH-1:0] x_alu_res_i,
+    input logic [DWIDTH-1:0] x_imm_i,
     input logic [DWIDTH-1:0] x_rs2_i,
     input logic [4:0] x_rd_i,
     input logic [2:0] x_funct3_i,
@@ -21,6 +22,7 @@ module xm_reg#(
     // outputs to memory stage
     output logic [DWIDTH-1:0] m_pc_o,
     output logic [DWIDTH-1:0] m_alu_res_o,
+    output logic [DWIDTH-1:0] m_imm_o,
     output logic [DWIDTH-1:0] m_rs2_o,
     output logic [4:0] m_rd_o,
     output logic [2:0] m_funct3_o,
@@ -34,6 +36,7 @@ module xm_reg#(
         if (rst) begin
             m_pc_o <= 32'b0;
             m_alu_res_o <= 32'b0;
+            m_imm_o <= 32'b0;
             m_rs2_o <= 32'b0;
             m_rd_o <= 5'b0;
             m_funct3_o <= 3'b0;
@@ -44,6 +47,7 @@ module xm_reg#(
         end else begin 
             m_pc_o <= x_pc_i;
             m_alu_res_o <= x_alu_res_i;
+            m_imm_o <= x_imm_i;
             m_rs2_o <= x_rs2_i;
             m_rd_o <= x_rd_i;
             m_funct3_o <= x_funct3_i;
