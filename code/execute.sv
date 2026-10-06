@@ -83,9 +83,9 @@ module alu #(
                 `ALU_AND: res_o = (rs1_i & rs2_i);/* LH6??? */
                 `ALU_OR:  res_o = (rs1_i | rs2_i);/* LH6??? */
                 `ALU_XOR: res_o = (rs1_i ^ rs2_i);/* LH6??? */
-                `ALU_SLL: res_o = (rs1_i << rs2_i);/* LH6??? */
-                `ALU_SRL: res_o = (rs1_i >> rs2_i);/* LH6??? */
-                `ALU_SRA: res_o =  ($signed(rs1_i) >>> rs2_i);/* LH6??? */
+                `ALU_SLL: res_o = (rs1_i << rs2_i[4:0]);/* LH6??? */
+                `ALU_SRL: res_o = (rs1_i >> rs2_i[4:0]);/* LH6??? */
+                `ALU_SRA: res_o =  ($signed(rs1_i) >>> rs2_i[4:0]);/* LH6??? */
                 `ALU_SLT: res_o = ($signed(rs1_i) < $signed(rs2_i)) ? 32'd1 : 32'd0; /* LH6??? */
                 `ALU_SLTU:res_o = (rs1_i < rs2_i) ? 32'd1 : 32'd0; /* LH6??? */
                 default: res_o = 32'hxxxxxxxx; /* LH6??? */ //no ALU used.

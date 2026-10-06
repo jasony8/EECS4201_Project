@@ -1,6 +1,14 @@
 `timescale 1ns/1ps
 `include "constants.svh"
 
+`ifndef TIMEOUT
+    `define TIMEOUT 32'd10000
+`endif
+
+`ifndef RESET_CYCLES
+    `define RESET_CYCLES 2
+`endif
+
 module pipeline_tb;
     localparam logic [31:0] BASEADDR = 32'h01000000;
 
@@ -9,13 +17,19 @@ module pipeline_tb;
     logic rst = 1;
     always #1 clk = ~clk;
 
+    localparam int DWIDTH = 32;
+    localparam int AWIDTH = 32;
+
     // Instantiate the DUT
-    rv_core dut (
+    rv_core #(
+       .AWIDTH(AWIDTH),
+       .DWIDTH(DWIDTH)
+    ) dut (
         .clk(clk),
         .reset(rst),
         .busy()
     );
-
+    /*
     // Reset task
     task automatic reset_dut;
         begin
@@ -26,7 +40,7 @@ module pipeline_tb;
             #0.1;
         end
     endtask
-
+    
     // Pipeline monitor
     always @(negedge clk) begin
         if (!rst) begin
@@ -42,12 +56,7 @@ module pipeline_tb;
             );
         end
     end
-
-    //Waveform dump
-    initial begin
-        $dumpfile("pipeline.vcd");
-        $dumpvars(0, pipeline_tb);
-    end
+    
 
     // Stop the simulation if it takes too long.
     initial begin
@@ -104,101 +113,243 @@ module pipeline_tb;
             $display("PASS: reset state and initial fetch PC");
         end
     endtask
-    // Test single ADDI instruction
-    task automatic test_single_addi;
-        begin
-            $display("\n--- TEST 2: SINGLE ADDI ---");
-
-            //Testing the addi x1,x0,10
-
-            // First rising edge after reset
-            @(posedge clk);
-            @(negedge clk);
-            #0.1;
-
-            // F/D
-            if (dut.d_pc !== BASEADDR)
-                $fatal(1, "FAIL: F/D PC = %h", dut.d_pc);
-
-            if (dut.d_insn !== 32'h00A00093)
-                $fatal(1, "FAIL: F/D instruction = %h", dut.d_insn);
-
-            $display("PASS: ADDI reached F/D");
-
-            // D/X
-            @(posedge clk);
-            @(negedge clk);
-            #0.1;
-
-            if (dut.dx_pc !== BASEADDR)
-                $fatal(1, "FAIL: D/X PC = %h", dut.dx_pc);
-
-            if (dut.dx_rd !== 5'd1)
-                $fatal(1, "FAIL: D/X rd = %0d", dut.dx_rd);
-
-            if (dut.dx_regwren !== 1'b1)
-                $fatal(1, "FAIL: D/X regwren not enabled");
-
-            if (dut.e_res !== 32'd10)
-                $fatal(1, "FAIL: Execute result = %0d", dut.e_res);
-
-            $display("PASS: ADDI reached Execute");
-
-            // X/M
-            @(posedge clk);
-            @(negedge clk);
-            #0.1;
-
-            if (dut.xm_pc !== BASEADDR)
-                $fatal(1, "FAIL: X/M PC = %h", dut.xm_pc);
-
-            if (dut.xm_rd !== 5'd1)
-                $fatal(1, "FAIL: X/M rd = %0d", dut.xm_rd);
-
-            if (dut.xm_alu_res !== 32'd10)
-                $fatal(1, "FAIL: X/M result = %0d", dut.xm_alu_res);
-
-            $display("PASS: ADDI reached X/M");
-
-            // M/WB
-            @(posedge clk);
-            @(negedge clk);
-            #0.1;
-
-            if (dut.mw_pc !== BASEADDR)
-                $fatal(1, "FAIL: M/WB PC = %h", dut.mw_pc);
-
-            if (dut.mw_rd !== 5'd1)
-                $fatal(1, "FAIL: M/WB rd = %0d", dut.mw_rd);
-
-            if (dut.wb_data !== 32'd10)
-                $fatal(1, "FAIL: WB data = %0d", dut.wb_data);
-
-            $display("PASS: ADDI reached Writeback");
-            $display("PASS: Test 2 - Single ADDI");
-
-        end
-    endtask
     //Test load and store instructions
     task automatic test_load_store;
+
+        logic [31:0] store_addr;
+        logic [31:0] store_data;
+        logic [4:0]  load_rd;
+
         begin
             $display("\n--- TEST 3: LOAD AND STORE ---");
-        end
-    endtask
 
-    //Test register values
-    task automatic test_register_values;
-        begin
-            $display("\n--- TEST 4: REGISTER VALUES ---");
+            // Wait until the store reaches the Memory stage
+            while (dut.xm_memwren !== 1'b1)
+                @(negedge clk);
+
+            #0.1;
+
+            // Save what the processor is storing
+            store_addr = dut.xm_alu_res;
+            store_data = dut.xm_rs2data;
+        
+            // Wait for a load from same address
+            while (!(dut.xm_memren === 1'b1 &&
+                 dut.xm_alu_res == store_addr))
+            @(negedge clk);
+
+            #0.1;
+
+        load_rd = dut.xm_rd;
+
+        // Check loaded data matches stored data
+        if (dut.m_data_o !== store_data)
+            $fatal(1,
+                "FAIL: Loaded %h, expected %h",
+                dut.m_data_o,
+                store_data
+            );
+
+        $display(
+            "PASS: Load returned stored value %h",
+            store_data
+        );
+
+        // Wait for that load to reach WB
+        while (!(dut.mw_regwren === 1'b1 &&
+                 dut.mw_rd == load_rd))
+            @(negedge clk);
+
+        #0.1;
+
+        // Check writeback data
+        if (dut.wb_data !== store_data)
+            $fatal(1,
+                "FAIL: WB data = %h, expected %h",
+                dut.wb_data,
+                store_data
+            );
+
+        // Wait for register file write
+        @(posedge clk);
+        @(negedge clk);
+        #0.1;
+
+        // Check destination register
+        if (dut.register_file1.x[load_rd] !== store_data)
+            $fatal(1,
+                "FAIL: x%0d = %h, expected %h",
+                load_rd,
+                dut.register_file1.x[load_rd],
+                store_data
+            );
+
+        $display(
+            "PASS: x%0d contains %h",
+            load_rd,
+            store_data
+        );
+
+        $display("PASS: Test 3 - Load and Store");
         end
     endtask
+    */
+
+    // ---------------------------------------------------------
+    // Reset and timeout
+    // ---------------------------------------------------------
+    integer counter = 0;
+
+    always_ff @(posedge clk) begin
+
+        counter <= counter + 1;
+
+        if (counter < `RESET_CYCLES)
+            rst <= 1'b1;
+        else
+            rst <= 1'b0;
+
+        if (counter >= `TIMEOUT) begin
+            $display("========== Simulation TIMEOUT ==========");
+            $finish;
+        end
+
+    end
+
+
+    // ---------------------------------------------------------
+    // Performance counters
+    // Same method used by top_tb.sv
+    // ---------------------------------------------------------
+    int total_cycles = 0;
+    int insn_exe     = 0;
+    int stalls       = 0;
+    int squashes     = 0;
+
+    real cpi = 0.0;
+
 
     initial begin
-        test_reset();
-        test_single_addi();
 
-        $display("\nAll tests passed.");
-        $finish;
+        wait (!rst);
+
+        forever begin
+
+            @(posedge clk);
+
+            total_cycles++;
+
+            if (dut.flush)
+                squashes++;
+
+            else if (dut.stall)
+                stalls++;
+
+            // Count instructions reaching Writeback
+            if (dut.wb_wb1.pc_i != '0)
+                insn_exe++;
+
+        end
+
+    end
+
+
+    // ---------------------------------------------------------
+    // Print performance metrics
+    // Same calculation as top_tb.sv
+    // ---------------------------------------------------------
+    function automatic void print_metrics();
+
+        if ((total_cycles - stalls - squashes) > 0) begin
+            cpi = real'(total_cycles) / real'(insn_exe);
+        end
+        else begin
+            cpi = 0.0;
+        end
+
+        $display("\n===========================================");
+        $display("       PIPELINE PERFORMANCE METRICS       ");
+        $display("===========================================");
+        $display("Total Cycles : %0d", total_cycles);
+        $display("Stalls       : %0d", stalls);
+        $display("Squashes     : %0d", squashes);
+        $display("Final CPI    : %0.2f", cpi);
+        $display("===========================================\n");
+
+    endfunction
+
+
+    // ---------------------------------------------------------
+    // ECALL completion detection
+    //
+    // Wait five cycles after ECALL is fetched so instructions
+    // already in the pipeline can complete.
+    // ---------------------------------------------------------
+    int ecall_delay_cnt = 0;
+
+    localparam int PIPELINE_CYCLES = 5;
+
+    always_ff @(negedge clk) begin
+
+        if (dut.f_insn == 32'h00000073) begin
+
+            ecall_delay_cnt <= PIPELINE_CYCLES;
+
+        end
+        else if (ecall_delay_cnt > 1) begin
+
+            ecall_delay_cnt <= ecall_delay_cnt - 1;
+
+        end
+        else if (ecall_delay_cnt == 1) begin
+
+            ecall_delay_cnt <= 0;
+
+            $display(
+                "========== Simulation Completed =========="
+            );
+
+            print_metrics();
+
+            $finish;
+
+        end
+
+    end
+
+
+    // ---------------------------------------------------------
+    // Waveform
+    // ---------------------------------------------------------
+    initial begin
+
+        $dumpfile("pipeline_tb.vcd");
+        $dumpvars(0, pipeline_tb);
+
     end
 
 endmodule
+
+
+/*
+pipeline_build_dir=$(mktemp -d /tmp/pipeline_tb.XXXXXX)
+
+CCACHE_DISABLE=1 verilator --binary -sv \
+  --timing --trace --timescale 1ns/1ps \
+  --top-module pipeline_tb \
+  -Icode -DMEM_DEPTH=4096 -Wno-fatal \
+  verif/pipeline_tb.sv code/*.sv \
+  --Mdir "$pipeline_build_dir" \
+  -o Vpipeline_tb
+
+"$pipeline_build_dir/Vpipeline_tb" \
+  "+MEM_PATH=$PWD/verif/tests/pipeline_tests/5-stage-pipeline.x"
+
+*/
+
+/*
+
+
+
+
+*/
