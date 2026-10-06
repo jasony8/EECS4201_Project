@@ -39,7 +39,14 @@ module rv_core #(
     //Selects the next fetch stage uses to calculate the next pc.
     assign f_pc = jump_branch ? e_res : pc;
 
+    logic [DWIDTH-1:0] wb_data;
 
+    logic [DWIDTH-1:0] d_rs1data;
+    logic [DWIDTH-1:0] d_rs2data;
+    logic [DWIDTH - 1:0] r_rs1data, r_rs2data;
+
+    logic [DWIDTH-1:0] bypass_rs1_data;
+    logic [DWIDTH-1:0] bypass_rs2_data;
     
 
     // stall and flush logic instantiation
@@ -211,8 +218,10 @@ module rv_core #(
         .dx_funct7_i(d_funct7),
         .dx_funct3_i(d_funct3),
         .dx_shamt_i(d_shamt),
-        .dx_rs1data_i(r_rs1data),
-        .dx_rs2data_i(r_rs2data),
+        // .dx_rs1data_i(r_rs1data),
+        .dx_rs1data_i(d_rs1data), //changed to support bypass
+        // .dx_rs2data_i(r_rs2data),
+        .dx_rs2data_i(d_rs2data), //changed to support bypass
         .d_regwren_i(c_regwren),
         .d_memren_i(c_memren),
         .d_memwren_i(c_memwren),
@@ -260,8 +269,10 @@ module rv_core #(
 
 
     always_comb begin
-        alu_A = dx_rs1sel ? dx_pc : dx_rs1data;
-        mux_B = dx_rs2data;
+        // alu_A = dx_rs1sel ? dx_pc : dx_rs1data;
+        alu_A = dx_rs1sel ? dx_pc : bypass_rs1_data;
+        // mux_B = dx_rs2data;
+        mux_B = bypass_rs2_data;
         alu_B = dx_immsel ? dx_imm : mux_B;
     end
 
@@ -283,6 +294,8 @@ module rv_core #(
       .res_o(e_res),
       .brtaken_o(e_brtaken)
     );
+
+
 
     // ---------- X/M REGISTER ----------- //
 
@@ -326,6 +339,8 @@ module rv_core #(
         .m_memwen_o(xm_memwren),
         .m_wbsel_o(xm_wbsel)
     );
+
+
 
     // ---------- MEMORY STAGE ---------- //
     logic insn_en;
@@ -393,7 +408,8 @@ module rv_core #(
     // ---------- WRITEBACK STAGE ------- //
     // Logic hole 7 (LH7): Please see writeback.sv for details on LH7
     // write back signals
-    logic [DWIDTH-1:0] wb_data;
+
+
     // write back instantiation
     writeback #(
       .DWIDTH(DWIDTH),
@@ -416,7 +432,7 @@ module rv_core #(
 
     // ---------- REGISTER FILE ------- //
     // register file signals
-    logic [DWIDTH - 1:0] r_rs1data, r_rs2data;
+
     // Register file instantiation
     register_file #(
       .DWIDTH(DWIDTH)
@@ -431,6 +447,56 @@ module rv_core #(
       .rs1data_o(r_rs1data),
       .rs2data_o(r_rs2data)
     );
+
+        // ---------- BYPASSING ---------- //
+
+    logic [1:0] bypass_rs1_sel;
+    logic [1:0] bypass_rs2_sel;
+
+    logic [DWIDTH-1:0] xm_bypass_data;
+
+
+   bypassing bypass1(
+    .dx_rs1_i(dx_rs1),
+    .dx_rs2_i(dx_rs2),
+    .xm_rd_i(xm_rd),
+    .xm_regwren_i(xm_regwren),
+    .mw_rd_i(mw_rd),
+    .mw_regwren_i(mw_regwren),
+    .rs1_sel_o(bypass_rs1_sel),
+    .rs2_sel_o(bypass_rs2_sel)
+   );
+
+   always_comb begin 
+    case(xm_wbsel)
+        `WB_ALU: xm_bypass_data = xm_alu_res;
+        `WB_IMM: xm_bypass_data = xm_imm;
+        `WB_PC4: xm_bypass_data = xm_pc + 32'd4;
+        default: xm_bypass_data = 32'b0;
+    endcase
+   end
+
+    //muxes for execut stage for register value, MX bypass value, and WX bypass value
+   always_comb begin
+    case(bypass_rs1_sel)
+        `MX_BYPASS: bypass_rs1_data = xm_bypass_data;
+        `WX_BYPASS: bypass_rs1_data = wb_data;
+        default: bypass_rs1_data = dx_rs1data;
+    endcase
+   end
+
+   always_comb begin
+    case(bypass_rs2_sel)
+        `MX_BYPASS: bypass_rs2_data = xm_bypass_data;
+        `WX_BYPASS: bypass_rs2_data = wb_data;
+        default: bypass_rs2_data = dx_rs2data;
+    endcase
+   end
+
+   logic wd_open;
+   assign wd_open = mw_regwren && (mw_rd != 5'd0);
+   assign d_rs1data = (wd_open && (mw_rd == d_rs1)) ? wb_data : r_rs1data;
+   assign d_rs2data = (wd_open && (mw_rd == d_rs2)) ? wb_data : r_rs2data;
 
 
 
