@@ -78,17 +78,17 @@ module alu #(
         end else begin
             case(alusel_i)
                 // For branch, jal, and jalr instructions calculate new PC
-                `ALU_ADD: res_o =  (rs1_i + rs2_i); /* LH6??? */
-                `ALU_SUB: res_o = (rs1_i - rs2_i); /* LH6??? */
-                `ALU_AND: res_o = (rs1_i & rs2_i);/* LH6??? */
-                `ALU_OR:  res_o = (rs1_i | rs2_i);/* LH6??? */
-                `ALU_XOR: res_o = (rs1_i ^ rs2_i);/* LH6??? */
-                `ALU_SLL: res_o = (rs1_i << rs2_i);/* LH6??? */
-                `ALU_SRL: res_o = (rs1_i >> rs2_i);/* LH6??? */
-                `ALU_SRA: res_o =  ($signed(rs1_i) >>> rs2_i);/* LH6??? */
-                `ALU_SLT: res_o = ($signed(rs1_i) < $signed(rs2_i)) ? 32'd1 : 32'd0; /* LH6??? */
-                `ALU_SLTU:res_o = (rs1_i < rs2_i) ? 32'd1 : 32'd0; /* LH6??? */
-                default: res_o = 32'hxxxxxxxx; /* LH6??? */ //no ALU used.
+                `ALU_ADD: res_o =  (rs1_i + rs2_i);
+                `ALU_SUB: res_o = (rs1_i - rs2_i);
+                `ALU_AND: res_o = (rs1_i & rs2_i);
+                `ALU_OR:  res_o = (rs1_i | rs2_i);
+                `ALU_XOR: res_o = (rs1_i ^ rs2_i);
+                `ALU_SLL: res_o = rs1_i << rs2_i[4:0];
+                `ALU_SRL: res_o = rs1_i >> rs2_i[4:0];
+                `ALU_SRA: res_o = $signed(rs1_i) >>> rs2_i[4:0];
+                `ALU_SLT: res_o = ($signed(rs1_i) < $signed(rs2_i)) ? 32'd1 : 32'd0;
+                `ALU_SLTU:res_o = (rs1_i < rs2_i) ? 32'd1 : 32'd0;
+                default: res_o = 32'hxxxxxxxx; //no ALU used.
             endcase
         end
     end

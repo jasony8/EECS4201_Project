@@ -1,6 +1,5 @@
 `include "constants.svh"
 
-
 module bypassing (
 
     input logic [4:0] dx_rs1_i,
@@ -25,21 +24,21 @@ assign mw_open = mw_regwren_i && (mw_rd_i != 5'b0);
 
 always_comb begin
    if (xm_open && (xm_rd_i == dx_rs1_i) ) begin
-    rs1_sel_o = MX_BYPASS;
+    rs1_sel_o = `MX_BYPASS;
    end else if (mw_open && (mw_rd_i == dx_rs1_i)) begin
-    rs1_sel_o = WX_BYPASS;
+    rs1_sel_o = `WX_BYPASS;
    end else begin
-    rs1_sel_o = NO_BYPASS;
+    rs1_sel_o = `NO_BYPASS;
    end
 end
 
 always_comb begin
    if (xm_open && (xm_rd_i == dx_rs2_i) ) begin
-    rs2_sel_o = MX_BYPASS;
+    rs2_sel_o = `MX_BYPASS;
    end else if (mw_open && (mw_rd_i == dx_rs2_i)) begin
-    rs2_sel_o = WX_BYPASS;
+    rs2_sel_o = `WX_BYPASS;
    end else begin
-    rs2_sel_o = NO_BYPASS;
+    rs2_sel_o = `NO_BYPASS;
    end
 end
 
