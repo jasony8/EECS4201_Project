@@ -38,13 +38,14 @@ module rv_core #(
                          
     //Selects the next fetch stage uses to calculate the next pc.
     assign f_pc = jump_branch ? e_res : pc;
-
+    //writeback data from register file
     logic [DWIDTH-1:0] wb_data;
 
     logic [DWIDTH-1:0] d_rs1data;
     logic [DWIDTH-1:0] d_rs2data;
-    logic [DWIDTH - 1:0] r_rs1data, r_rs2data;
 
+    logic [DWIDTH - 1:0] r_rs1data, r_rs2data;
+    //operand data for execute stage after bypassing logic
     logic [DWIDTH-1:0] bypass_rs1_data;
     logic [DWIDTH-1:0] bypass_rs2_data;
     
@@ -219,9 +220,9 @@ module rv_core #(
         .dx_funct3_i(d_funct3),
         .dx_shamt_i(d_shamt),
         // .dx_rs1data_i(r_rs1data),
-        .dx_rs1data_i(d_rs1data), //changed to support bypass
+        .dx_rs1data_i(d_rs1data), // operand value for rs1 after bypass/forwarding logic
         // .dx_rs2data_i(r_rs2data),
-        .dx_rs2data_i(d_rs2data), //changed to support bypass
+        .dx_rs2data_i(d_rs2data), // operand value for rs2 after bypass/forwarding logic
         .d_regwren_i(c_regwren),
         .d_memren_i(c_memren),
         .d_memwren_i(c_memwren),
@@ -448,13 +449,11 @@ module rv_core #(
       .rs2data_o(r_rs2data)
     );
 
-        // ---------- BYPASSING ---------- //
-
+    // ---------- BYPASSING ---------- //
+    //instantiation of bypassing module
     logic [1:0] bypass_rs1_sel;
     logic [1:0] bypass_rs2_sel;
-
     logic [DWIDTH-1:0] xm_bypass_data;
-
 
    bypassing bypass1(
     .dx_rs1_i(dx_rs1),
@@ -467,6 +466,7 @@ module rv_core #(
     .rs2_sel_o(bypass_rs2_sel)
    );
 
+//writeback select from execute/memory stage to determine what data to bypass in bypass logic
    always_comb begin 
     case(xm_wbsel)
         `WB_ALU: xm_bypass_data = xm_alu_res;
@@ -476,7 +476,8 @@ module rv_core #(
     endcase
    end
 
-    //muxes for execut stage for register value, MX bypass value, and WX bypass value
+//selecting the correct operand data for rs1 and rs2 based on the bypassing select signals.
+// If no bypassing is required, select the default path (NO_BYPASS). 
    always_comb begin
     case(bypass_rs1_sel)
         `MX_BYPASS: bypass_rs1_data = xm_bypass_data;
@@ -493,6 +494,7 @@ module rv_core #(
     endcase
    end
 
+// Determine if there is valid data to allow for bypassing from the memory/writeback stage to the decode/execute stage.
    logic wd_open;
    assign wd_open = mw_regwren && (mw_rd != 5'd0);
    assign d_rs1data = (wd_open && (mw_rd == d_rs1)) ? wb_data : r_rs1data;
