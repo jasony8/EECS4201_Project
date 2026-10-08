@@ -7,6 +7,8 @@ module xm_reg#(
     input logic clk,
     input logic rst,
 
+    //basically consider the outputs of the execute stage 
+    //as the inputs to this module and the outputs of this module as the inputs to the memory stage
     // inputs from execute stage
     input logic [DWIDTH-1:0] x_pc_i,
     input logic [DWIDTH-1:0] x_alu_res_i,
@@ -32,6 +34,7 @@ module xm_reg#(
     output logic [1:0] m_wbsel_o
 );
 
+    // Sequential logic to store the values from the execute stage and pass them to the memory stage on the next clock cycle.
     always_ff @(posedge clk) begin
         if (rst) begin
             m_pc_o <= 32'b0;

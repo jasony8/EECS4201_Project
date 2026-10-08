@@ -8,8 +8,7 @@ module mwb_reg#(
     input logic clk,
     input logic rst,
 
-    //input from memory module
-
+    //outputs from memory stage is the input to this module and the outputs of this module are the inputs to the writeback stage
     input logic [DWIDTH-1:0] m_pc_i,
     input logic [DWIDTH-1:0] m_alu_res_i,
     input logic [DWIDTH-1:0] m_data_i,
@@ -29,6 +28,7 @@ module mwb_reg#(
 
 );
 
+    // Sequential logic to store the values from the memory stage and pass them to the writeback stage on the next clock cycle.
     always_ff @(posedge clk) begin
         if (rst) begin
             w_pc_o <= 32'b0;

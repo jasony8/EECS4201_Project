@@ -5,10 +5,10 @@ plugin -i slang
 # first setup the include paths
 verilog_defaults -add -Icode/
 
-read_slang -Icode \
+read_slang -Icode/ \
     code/branch_control.sv \
+    code/bypassing.sv \
     code/decode.sv \
-    code/dx_reg.sv \
     code/execute.sv \
     code/fetch.sv \
     code/igen.sv \
@@ -19,6 +19,9 @@ read_slang -Icode \
     code/register_file.sv \
     code/stall_flush_logic.sv \
     code/writeback.sv \
+    code/dx_reg.sv \
+    code/mwb_reg.sv \
+    code/xm_reg.sv \
     code/rv_core.sv 
 
     echo on
@@ -33,8 +36,9 @@ read_slang -Icode \
     techmap; opt 
     flatten; opt
     dfflibmap -liberty synthesis/sky130nm.lib
-    abc -liberty synthesis/sky130nm.lib
+    abc -liberty synthesis/sky130nm.lib -D 10000 -script "+strash;dch;map -B 0.9;topo;stime -c;buffer -c;upsize -c;dnsize -c;stime -p"
     setundef -zero
     write_verilog synth.v
     write_json synth.json
-    stat
+    stat -liberty synthesis/sky130nm.lib
+    exec -expect-return 0 -- sta -exit synthesis/timing.tcl
