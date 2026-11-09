@@ -46,15 +46,16 @@ module main_memory #(
 );
 
     // Word-addressable memory
-    localparam int MEM_BYTES = `MEM_DEPTH;
+    localparam int MEM_BYTES = 1024;      //`MEM_DEPTH;
     localparam int MEM_WORDS = MEM_BYTES / (DWIDTH/8);
 
     logic [DWIDTH-1:0] main_memory [0:MEM_WORDS-1];
 
     // Temporary memory for loading program
-    logic [DWIDTH-1:0] temp_memory [0:LINECOUNT - 1];
+    //logic [DWIDTH-1:0] temp_memory [0:LINECOUNT - 1];
 
     // Initialization of memory from program
+    /*
     initial begin
         string mem_path;
         if ($value$plusargs("MEM_PATH=%s", mem_path))
@@ -69,8 +70,9 @@ module main_memory #(
                 main_memory[i] = '0;
             end
         end
-        $display("MEMORY: Loaded program");
+        //$display("MEMORY: Loaded program");
     end
+    */
 
     //---------- Instruction Load ----------//
     logic [AWIDTH-1:0] program_counter;
@@ -82,20 +84,22 @@ module main_memory #(
         if (rst) begin
             insn_o = '0;
         end
+        
         else if (insnen_i) begin
+            /*
             if ($isunknown(pc_i)) begin
                 insn_o = '0;
-            end
-            else if ((pc_i >= BASE_ADDR) &&
+            end */
+            if ((pc_i >= BASE_ADDR) &&
                      (pc_i + 32'd3 < BASE_ADDR + MEM_BYTES)) begin
                 insn_o = main_memory[program_counter];
             end
             else begin
                 insn_o = 32'hDEAD_BEEF;
-                $display("IMEMORY: 00B read @0x%08h (mapped 0x%08h)",
-                         pc_i, program_counter);
+               //$display("IMEMORY: 00B read @0x%08h (mapped 0x%08h)",pc_i, program_counter);
             end
-        end
+        end 
+        
     end
 
     // Shift byte address from memory controller to word index for memory
@@ -108,14 +112,16 @@ module main_memory #(
         if (rst) begin
             data_o = '0;
         end
+        
         else if (memren_i) begin
+            /*
             if ($isunknown(address)) begin
                 data_o = '0;
-            end
-            else begin
+            end */
+            //else begin
                 data_o = main_memory[address];
-            end
-        end
+            //end
+        end 
     end
 
     //---------- Memory Data Write ----------//

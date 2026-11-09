@@ -18,16 +18,70 @@ module rv_core #(
   input logic reset,
   output logic busy
 );
-
-    // ---------- FETCH STAGE ----------- //
-    // Logic hole 1 (LH1) : In fetch, determining next PC on a jump/branch
-    //               that will feed into jump_branch_i port in fetch module.
-    //               No changes are necessary in fetch logic (fetch.sv)
     // fetch signals
     logic [AWIDTH-1:0] f_pc, pc;
     logic [DWIDTH-1:0] f_insn;
     logic pc_en;
     logic stall, flush;
+
+    // decode signals
+    logic [6:0] d_opcode;
+    logic [4:0] d_rd;
+    logic [4:0] d_rs1;
+    logic [4:0] d_rs2;
+    logic [6:0] d_funct7;
+    logic [2:0] d_funct3;
+    logic [4:0] d_shamt;
+    logic [DWIDTH-1:0] d_imm;
+    logic [DWIDTH-1:0] d_insn;
+    logic [AWIDTH-1:0] d_pc;
+
+    // execute signals
+    logic [DWIDTH - 1:0] alu_A, alu_B, mux_B, e_res;
+    logic e_brtaken;
+
+    //DX variables
+    logic [DWIDTH - 1:0] dx_insn;
+    logic [AWIDTH - 1:0] dx_pc;
+    logic [DWIDTH - 1:0] dx_imm;
+    logic [4:0] dx_shamt;
+    logic [6:0] dx_opcode;
+    logic [4:0] dx_rs1;
+    logic [4:0] dx_rs2;
+    logic [4:0] dx_rd;
+    logic [6:0] dx_funct7;
+    logic [2:0] dx_funct3;
+
+    logic [DWIDTH - 1:0] dx_rs1data;
+    logic [DWIDTH - 1:0] dx_rs2data;
+
+    //control signals
+    logic dx_memren;
+    logic dx_memwren;
+    logic dx_regwren;
+    logic [1:0] dx_wbsel;
+    logic [3:0] dx_alusel;
+    logic dx_rs1sel;
+    logic dx_rs2sel;
+    logic dx_immsel;
+    logic dx_pcsel;
+
+    //For load use hazard detection, 
+    //we need to know if the instruction in the D/X register 
+    //is a load instruction.
+    logic load_hazard;
+
+    
+    //Stall logic for load-use hazard detection 
+    //Stall = (D/X.insn.Operation == LOAD) &&
+    //((F/D.insn.rs1 == D/X.insn.rd) || ((F/D.insn.rs2 == D/X.insn.rd))
+    assign load_hazard = dx_memren && (dx_rd != 5'd0) && ((d_rs1 == dx_rd) || (d_rs2 == dx_rd));
+
+    // ---------- FETCH STAGE ----------- //
+    // Logic hole 1 (LH1) : In fetch, determining next PC on a jump/branch
+    //               that will feed into jump_branch_i port in fetch module.
+    //               No changes are necessary in fetch logic (fetch.sv)
+
 
     //logic for jump_branch signal
     
@@ -77,22 +131,28 @@ module rv_core #(
     );
 
     // ---------- DECODE STAGE ---------- //
-    // decode signals
-    logic [6:0] d_opcode;
-    logic [4:0] d_rd;
-    logic [4:0] d_rs1;
-    logic [4:0] d_rs2;
-    logic [6:0] d_funct7;
-    logic [2:0] d_funct3;
-    logic [4:0] d_shamt;
-    logic [DWIDTH-1:0] d_imm;
-    logic [DWIDTH-1:0] d_insn;
-    logic [AWIDTH-1:0] d_pc;
 
     // F/D register: asynchronous reset or synchronous flush inserts a NOP;
     // stall holds the instruction and its matching PC.
+
+    /*
     always_ff @(posedge clk or posedge reset) begin : fd_register
         if (reset || flush) begin
+            d_insn <= `NOP;
+            d_pc   <= '0;
+        end else if (!stall) begin
+            d_insn <= f_insn;
+            d_pc   <= pc;
+        end
+    end
+
+    */
+
+    always_ff @(posedge clk or posedge reset) begin : fd_register
+        if (reset) begin
+            d_insn <= `NOP;
+            d_pc   <= '0;
+        end else if (flush) begin
             d_insn <= `NOP;
             d_pc   <= '0;
         end else if (!stall) begin
@@ -151,6 +211,7 @@ module rv_core #(
     wire c_memwren;
     wire [1:0] c_wbsel;
     wire [3:0] c_alusel;
+    
     // control instantiation
     control #(
         .DWIDTH(32)
@@ -171,37 +232,6 @@ module rv_core #(
     );
 
     // ---------- D/X STAGE ----------- //
-
-    logic [DWIDTH - 1:0] dx_insn;
-    logic [AWIDTH - 1:0] dx_pc;
-    logic [DWIDTH - 1:0] dx_imm;
-    logic [4:0] dx_shamt;
-    logic [6:0] dx_opcode;
-    logic [4:0] dx_rs1;
-    logic [4:0] dx_rs2;
-    logic [4:0] dx_rd;
-    logic [6:0] dx_funct7;
-    logic [2:0] dx_funct3;
-
-    logic [DWIDTH - 1:0] dx_rs1data;
-    logic [DWIDTH - 1:0] dx_rs2data;
-
-    //control signals
-    logic dx_memren;
-    logic dx_memwren;
-    logic dx_regwren;
-    logic [1:0] dx_wbsel;
-    logic [3:0] dx_alusel;
-    logic dx_rs1sel;
-    logic dx_rs2sel;
-    logic dx_immsel;
-    logic dx_pcsel;
-
-    //For load use hazard detection, 
-    //we need to know if the instruction in the D/X register 
-    //is a load instruction.
-    logic load_hazard;
-
     dx_reg #(
         .DWIDTH(DWIDTH),
         .AWIDTH(AWIDTH)
@@ -256,16 +286,7 @@ module rv_core #(
         .dx_rs2data_o(dx_rs2data)
     );
 
-    //Stall logic for load-use hazard detection 
-    //Stall = (D/X.insn.Operation == LOAD) &&
-    //((F/D.insn.rs1 == D/X.insn.rd) || ((F/D.insn.rs2 == D/X.insn.rd))
-    assign load_hazard = dx_memren && (dx_rd != 5'd0) && ((d_rs1 == dx_rd) || (d_rs2 == dx_rd));
-
     // ---------- EXECUTE STAGE --------- //
-    // execute signals
-    logic [DWIDTH - 1:0] alu_A, alu_B, mux_B, e_res;
-    logic e_brtaken;
-
     // Logic hole 5 (LH5): Complete the logic to determine the inputs to the ALU
     //                     alu_A, mux_B, alu_B
 
