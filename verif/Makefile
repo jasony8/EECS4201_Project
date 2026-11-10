@@ -21,7 +21,7 @@ else ifeq ($(DT),2)
 endif
 
 # --- TEST SELECTION ---
-TEST_DIR  ?=
+TEST_DIR  ?= 
 TEST      ?=
 MEM_FILE  := $(if $(TEST),$(TEST_DIR)/$(TEST).x,$(TEST_DIR)/default.x)
 FULL_PATH := $(TESTS_BASE_DIR)/$(MEM_FILE)

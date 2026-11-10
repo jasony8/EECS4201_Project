@@ -88,19 +88,19 @@ always_comb begin
         case(funct3_i)
           `F3_MUL: begin
             mul_en_o = 1'b1;
-            mul_op_o = `MUL;
+            mul_op_o = `F3_MUL;
           end
           `F3_MULH: begin
             mul_en_o = 1'b1;
-            mul_op_o = `MULH;
+            mul_op_o = `F3_MULH;
           end
           `F3_MULHSU: begin
             mul_en_o = 1'b1;
-            mul_op_o = `MULHSU;
+            mul_op_o = `F3_MULHSU;
           end
           `F3_MULHU: begin
             mul_en_o = 1'b1;
-            mul_op_o = `MULHU;
+            mul_op_o = `F3_MULHU;
           end
           default: begin
             mul_en_o = 1'b0; // Default to no multiplication operation for unsupported funct3 values

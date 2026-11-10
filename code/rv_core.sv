@@ -40,6 +40,10 @@ module rv_core #(
     logic [DWIDTH - 1:0] alu_A, alu_B, mux_B, e_res;
     logic e_brtaken;
 
+    //M-extension
+    logic mul_en;
+    logic [2:0] mul_op;
+
     //DX variables
     logic [DWIDTH - 1:0] dx_insn;
     logic [AWIDTH - 1:0] dx_pc;
