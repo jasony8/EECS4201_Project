@@ -111,4 +111,11 @@ parameter logic [31:0] ZERO = 32'd0;
 `define WB_PC4 2'b10
 `define WB_IMM 2'b11
 
+//Bypassing Constants:
+//other bypassing constants are redundant
+`define NO_BYPASS 2'b00
+`define MX_BYPASS 2'b01
+`define WX_BYPASS 2'b10
+
+
 `endif

@@ -19,13 +19,16 @@ module top_tb;
 
    localparam int DWIDTH = 32;
    localparam int AWIDTH = 32;
+   //missing busy connection added
+   logic busy;
 
    rv_core #(
       .AWIDTH(AWIDTH),
       .DWIDTH(DWIDTH)
    ) hut (
       .clk(clk),
-      .reset(rst)
+      .reset(rst),
+      .busy() //connect busy connection to prevent warning
    );
 
    
