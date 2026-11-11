@@ -60,7 +60,8 @@ VlCoroutine Vcontrol_mul_tb___024root___eval_initial__TOP__Vtiming__0(Vcontrol_m
                                          nullptr, "/eecs/home/kevind12/EECS4201-Project/verif/control_mul_tb.sv", 
                                          79);
     vlSelfRef.__Vm_traceActivity[2U] = 1U;
-    if ((1U & (((~ (IData)(vlSelfRef.control_mul_tb__DOT__mul_en_o)) 
+    if ((1U & ((((~ (IData)(vlSelfRef.control_mul_tb__DOT__mul_en_o)) 
+                 | (0U != (IData)(vlSelfRef.control_mul_tb__DOT__mul_op_o))) 
                 | (0x0fU != (IData)(vlSelfRef.control_mul_tb__DOT__alusel_o))) 
                | (~ (IData)(vlSelfRef.control_mul_tb__DOT__regwren_o))))) {
         VL_WRITEF_NX("Test case 3 failed: MUL operation\n",0);

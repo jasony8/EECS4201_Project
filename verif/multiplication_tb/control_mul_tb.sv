@@ -77,7 +77,7 @@ module control_mul_tb;
         funct3_i = `F3_MUL;    // funct3 for MUL
 
         #1;
-        if (mul_en_o !== 1'b1 || alusel_o !== `ALU_NOP || regwren_o !== 1'b1) begin
+        if (mul_en_o !== 1'b1 || mul_op_o !== `F3_MUL || alusel_o !== `ALU_NOP || regwren_o !== 1'b1) begin
             $display("Test case 3 failed: MUL operation");
             error++;
         end else begin
