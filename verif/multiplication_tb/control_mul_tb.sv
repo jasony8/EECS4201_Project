@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 `include "constants.svh"
 
 module control_mul_tb;
