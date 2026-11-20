@@ -7,6 +7,7 @@ module dx_reg #(
     input logic clk,
     input logic reset,
     input logic stall,
+    input logic hold, //added hold
     input logic flush,
 
     // inputs
@@ -69,7 +70,7 @@ module dx_reg #(
         if (reset) begin
             dx_insn_o <= `NOP;
             dx_pc_o   <= '0;
-        end else begin
+        end else if (!hold || flush) begin
             dx_insn_o <= (flush || stall) ? `NOP : dx_insn_i;
             dx_pc_o   <= (flush || stall) ? '0 : dx_pc_i;
         end
@@ -77,7 +78,7 @@ module dx_reg #(
 
     always_ff @(posedge clk or posedge reset) begin : dx_imm_register
         if (reset) dx_imm_o <= '0;
-        else dx_imm_o <= (flush || stall) ? '0 : dx_imm_i;
+        else if (!hold || flush) dx_imm_o <= (flush || stall) ? '0 : dx_imm_i;
     end
 
     //rs1 and rs2 registers
@@ -85,7 +86,7 @@ module dx_reg #(
         if (reset) begin
             dx_rs1_o <= '0;
             dx_rs2_o <= '0;
-        end else begin
+        end else if (!hold || flush) begin
             dx_rs1_o <= (flush || stall) ? '0 : dx_rs1_i;
             dx_rs2_o <= (flush || stall) ? '0 : dx_rs2_i;
         end
@@ -93,24 +94,24 @@ module dx_reg #(
 
     always_ff @(posedge clk or posedge reset) begin : dx_shamt_register
         if (reset) dx_shamt_o <= '0;
-        else dx_shamt_o <= (flush || stall) ? '0 : dx_shamt_i;
+        else if (!hold || flush) dx_shamt_o <= (flush || stall) ? '0 : dx_shamt_i;
     end
 
     always_ff @(posedge clk or posedge reset) begin : dx_rd_register
         if (reset) dx_rd_o <= '0;
-        else dx_rd_o <= (flush || stall) ? '0 : dx_rd_i;
+        else if (!hold || flush) dx_rd_o <= (flush || stall) ? '0 : dx_rd_i;
     end
 
     always_ff @(posedge clk or posedge reset) begin : dx_opcode_register
         if (reset) dx_opcode_o <= '0;
-        else dx_opcode_o <= (flush || stall) ? '0 : dx_opcode_i;
+        else if (!hold || flush) dx_opcode_o <= (flush || stall) ? '0 : dx_opcode_i;
     end
 
     always_ff @(posedge clk or posedge reset) begin : dx_funct_register
         if (reset) begin
             dx_funct7_o <= '0;
             dx_funct3_o <= '0;
-        end else begin
+        end else if (!hold || flush) begin
             dx_funct7_o <= (flush || stall) ? '0 : dx_funct7_i;
             dx_funct3_o <= (flush || stall) ? '0 : dx_funct3_i;
         end
@@ -121,7 +122,7 @@ module dx_reg #(
         if (reset) begin
             dx_regwen_o <= 1'b0;
             dx_wbsel_o   <= '0;
-        end else begin
+        end else if (!hold || flush) begin
             dx_regwen_o <= (flush || stall) ? 1'b0 : d_regwren_i;
             dx_wbsel_o   <= (flush || stall) ? '0 : d_wbsel_i;
         end
@@ -131,7 +132,7 @@ module dx_reg #(
       if (reset) begin
           dx_alusel_o <= '0;
           dx_immsel_o <= 1'b0;
-      end else begin
+      end else if (!hold || flush) begin
           dx_alusel_o <= (flush || stall) ? '0 : d_alusel_i;
           dx_immsel_o <= (flush || stall) ? 1'b0 : d_immsel_i;
       end
@@ -141,7 +142,7 @@ module dx_reg #(
         if (reset) begin
             dx_rs1sel_o <= 1'b0;
             dx_rs2sel_o <= 1'b0;
-        end else begin
+        end else if (!hold || flush) begin
             dx_rs1sel_o <= (flush || stall) ? 1'b0 : d_rs1sel_i;
             dx_rs2sel_o <= (flush || stall) ? 1'b0 : d_rs2sel_i;
         end
@@ -149,14 +150,14 @@ module dx_reg #(
 
     always_ff @(posedge clk or posedge reset) begin : dx_pcsel_controls
         if (reset) dx_pcsel_o <= 1'b0;
-        else dx_pcsel_o <= (flush || stall) ? 1'b0 : d_pcsel_i;
+        else if (!hold || flush) dx_pcsel_o <= (flush || stall) ? 1'b0 : d_pcsel_i;
     end
 
     always_ff @(posedge clk or posedge reset) begin : dx_operands
         if (reset) begin
             dx_rs1data_o <= '0;
             dx_rs2data_o <= '0;
-        end else begin
+        end else if (!hold || flush) begin
             dx_rs1data_o <= (flush || stall) ? '0 : dx_rs1data_i;
             dx_rs2data_o <= (flush || stall) ? '0 : dx_rs2data_i;
         end
@@ -169,7 +170,7 @@ module dx_reg #(
         if (reset) begin
             dx_memren_o  <= 1'b0;
             dx_memwen_o <= 1'b0;
-        end else begin
+        end else if (!hold || flush) begin
             dx_memren_o  <= (flush || stall) ? 1'b0 : d_memren_i;
             dx_memwen_o <= (flush || stall) ? 1'b0 : d_memwren_i;
         end
