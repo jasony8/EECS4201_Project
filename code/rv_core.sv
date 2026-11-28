@@ -27,10 +27,9 @@ module rv_core #(
     logic [AWIDTH-1:0] f_pc, pc;
     logic [DWIDTH-1:0] f_insn;
     logic pc_en;
-    logic stall, flush;
+    logic flush;
 
     //logic for jump_branch signal
-    
     logic jump_branch;
 
     //reads as JAL instruction OR JALR instruction OR (branch taken AND if the cond is true) 
@@ -49,15 +48,24 @@ module rv_core #(
     //operand data for execute stage after bypassing logic
     logic [DWIDTH-1:0] bypass_rs1_data;
     logic [DWIDTH-1:0] bypass_rs2_data;
+
+    logic fd_en;
+    logic dx_hold;
+    logic dx_bubble;
+    logic xm_bubble;
     
 
     // stall and flush logic instantiation
     // For stage 1, you do not need to modify this
     stall_flush_logic stall_flush (
-        .hazard_i(load_hazard),         //load hazard signal (originally 1'b0)
+        .load_hazard_i(load_hazard),    //load hazard signal
+        .mul_busy_i(mul_busy),           //multiplier busy signal
         .br_jump_i(jump_branch),
         .pc_en_o(pc_en),
-        .stall_o(stall),
+        .fd_en_o(fd_en),
+        .dx_hold_o(dx_hold),
+        .dx_bubble_o(dx_bubble),
+        .xm_bubble_o(xm_bubble),
         .flush_o(flush)
     );
 
@@ -95,7 +103,8 @@ module rv_core #(
         if (reset || flush) begin
             d_insn <= `NOP;
             d_pc   <= '0;
-        end else if (!stall) begin
+        // end else if (!stall) begin
+        end else if (fd_en) begin
             d_insn <= f_insn;
             d_pc   <= pc;
         end
@@ -127,7 +136,6 @@ module rv_core #(
     logic [DWIDTH - 1:0] igen_imm;
     assign d_imm = igen_imm;
     assign d_shamt = igen_imm[4:0];
-
 
     // Logic hole 3 (LH3): Please see igen.sv for details on LH3
     // immediate generator instantiation
@@ -197,6 +205,67 @@ module rv_core #(
     logic dx_immsel;
     logic dx_pcsel;
 
+     // ---------- MULTIPLICATION & DIVISION----------- //
+
+    logic dx_is_m;
+    logic dx_is_mul;
+    logic dx_is_div;
+    logic dx_is_muldiv;
+
+    logic mul_start;
+    logic mul_done;
+    logic mul_busy_o;
+
+    logic div_start;
+    logic div_done;
+    logic div_busy_o;
+    logic divzero_o;
+
+    logic md_done;
+    logic mul_busy;
+    
+    logic [DWIDTH-1:0] alu_res, mul_result, div_quo, div_rem, md_result;
+
+    assign dx_is_m = (dx_opcode == `R_TYPE) && (dx_funct7 == `F7_MEXT);
+    assign dx_is_div = dx_is_m && dx_funct3[2];
+    assign dx_is_mul = dx_is_m && !dx_funct3[2];
+    assign dx_is_muldiv = dx_is_m;
+
+    assign mul_start = dx_is_mul && !mul_busy_o && !mul_done;
+    assign div_start = dx_is_div && !div_busy_o && !div_done;
+    assign md_done = dx_is_div ? div_done : mul_done;
+    assign mul_busy = dx_is_muldiv && !md_done;
+
+    assign md_result = dx_is_div ? (dx_funct3[1] ? div_rem : div_quo) : mul_result;
+    assign e_res = dx_is_muldiv ? md_result : alu_res;
+
+    multiplication #(
+        .DWIDTH(DWIDTH)
+    ) multiplication1 (
+        .clk(clk),
+        .rst(reset),
+        .rs1_i(bypass_rs1_data),
+        .rs2_i(bypass_rs2_data),
+        .mul_op_i(dx_funct3),
+        .start_i(mul_start),
+        .mul_res_o(mul_result),
+        .busy_o(mul_busy_o),
+        .done_o(mul_done)
+    );
+
+    div div1 (
+        .clk(clk),
+        .rst(reset),
+        .start(div_start),
+        .dividend_i(bypass_rs1_data),
+        .divisor_i(bypass_rs2_data),
+        .quo_i(div_quo),
+        .rem_i(div_rem),
+        .busy_o(div_busy_o),
+        .done_o(div_done),
+        .divzero_o(divzero_o)
+    );
+
     //For load use hazard detection, 
     //we need to know if the instruction in the D/X register 
     //is a load instruction.
@@ -208,7 +277,9 @@ module rv_core #(
     ) dx_reg1 (
         .clk(clk),
         .reset(reset),
-        .stall(stall),
+        .hold(dx_hold),
+        // .stall(stall),
+        .stall(dx_bubble),
         .flush(flush),
         .dx_pc_i(d_pc),
         .dx_imm_i(d_imm),
@@ -278,7 +349,6 @@ module rv_core #(
         alu_B = dx_immsel ? dx_imm : mux_B;
     end
 
-
     // Logic hole 6 (LH6): Please see execute.sv for details on LH6
     // Execute instantiation
     alu #(
@@ -293,11 +363,10 @@ module rv_core #(
       .opcode_i(dx_opcode),    //d_opcode
       .imm_i(dx_imm),         //d_imm
       .alusel_i(dx_alusel),  //c_alusel
-      .res_o(e_res),
+    //   .res_o(e_res),
+      .res_o(alu_res),
       .brtaken_o(e_brtaken)
     );
-
-
 
     // ---------- X/M REGISTER ----------- //
 
@@ -326,9 +395,9 @@ module rv_core #(
         .x_rs2_i(mux_B),
         .x_rd_i(dx_rd),
         .x_funct3_i(dx_funct3),
-        .x_regwen_i(dx_regwren),
-        .x_memren_i(dx_memren),
-        .x_memwen_i(dx_memwren),
+        .x_regwen_i(dx_regwren && !xm_bubble),
+        .x_memren_i(dx_memren && !xm_bubble),
+        .x_memwen_i(dx_memwren && !xm_bubble),
         .x_wbsel_i(dx_wbsel),
         .m_pc_o(xm_pc),
         .m_alu_res_o(xm_alu_res),       //e_res output
@@ -341,8 +410,6 @@ module rv_core #(
         .m_memwen_o(xm_memwren),
         .m_wbsel_o(xm_wbsel)
     );
-
-
 
     // ---------- MEMORY STAGE ---------- //
     logic insn_en;
@@ -382,8 +449,6 @@ module rv_core #(
     logic [4:0] mw_rd;
     logic mw_regwren;
      
-    
-
     mwb_reg #(
         .DWIDTH(DWIDTH),  
         .AWIDTH(AWIDTH)
@@ -425,13 +490,6 @@ module rv_core #(
       .writeback_data_o(wb_data)
     );
 
-
-
-
-
-
-
-
     // ---------- REGISTER FILE ------- //
     // register file signals
 
@@ -457,7 +515,6 @@ module rv_core #(
     logic [1:0] bypass_rs2_sel;
 
     logic [DWIDTH-1:0] xm_bypass_data;
-
 
    bypassing bypass1(
     .dx_rs1_i(dx_rs1),
@@ -503,9 +560,6 @@ module rv_core #(
    assign wd_open = mw_regwren && (mw_rd != 5'd0);
    assign d_rs1data = (wd_open && (mw_rd == d_rs1)) ? wb_data : r_rs1data;
    assign d_rs2data = (wd_open && (mw_rd == d_rs2)) ? wb_data : r_rs2data;
-
-
-
 
     // This is to get yosys to synthesize the design
     assign busy = (c_regwren || c_memren || c_memwren);
