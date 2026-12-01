@@ -22,6 +22,7 @@ read_slang -Icode/ \
     code/dx_reg.sv \
     code/mwb_reg.sv \
     code/xm_reg.sv \
+    code/multiplication.sv \
     code/rv_core.sv 
 
     echo on

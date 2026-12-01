@@ -27,12 +27,18 @@ module rv_core #(
     //logic for jump_branch signal
     
     logic jump_branch;
+    
 
     //reads as JAL instruction OR JALR instruction OR (branch taken AND if the cond is true) 
     assign jump_branch = dx_pcsel || ((dx_opcode == `B_TYPE) && e_brtaken);
                          
     //Selects the next fetch stage uses to calculate the next pc.
     assign f_pc = jump_branch ? e_res : pc;
+
+    //For load use hazard detection, 
+    //we need to know if the instruction in the D/X register 
+    //is a load instruction.
+    logic load_hazard;
 
      //writeback data from register file
     logic [DWIDTH-1:0] wb_data;
@@ -45,18 +51,83 @@ module rv_core #(
     logic [DWIDTH-1:0] bypass_rs1_data;
     logic [DWIDTH-1:0] bypass_rs2_data;
 
+    logic c_mul_en;
+
+    //decode signals
+    logic [6:0] d_opcode;
+    logic [4:0] d_rd, d_rs1, d_rs2;
+    logic [6:0] d_funct7;
+    logic [2:0] d_funct3;
+    logic [4:0] d_shamt;
+    logic [DWIDTH-1:0] d_imm;
+    logic [DWIDTH-1:0] d_insn;
+    logic [AWIDTH-1:0] d_pc;
+
+    //DX register signals
+    logic [DWIDTH - 1:0] dx_insn;
+    logic [AWIDTH - 1:0] dx_pc;
+    logic [DWIDTH - 1:0] dx_imm;
+    logic [4:0] dx_shamt;
+    logic [6:0] dx_opcode;
+    logic [4:0] dx_rs1;
+    logic [4:0] dx_rs2;
+    logic [4:0] dx_rd;
+    logic [6:0] dx_funct7;
+    logic [2:0] dx_funct3;
+    logic dx_mul_en;
+
+    logic [DWIDTH - 1:0] dx_rs1data;
+    logic [DWIDTH - 1:0] dx_rs2data;
+
+    //control signals
+    logic dx_memren;
+    logic dx_memwren;
+    logic dx_regwren;
+    logic [1:0] dx_wbsel;
+    logic [3:0] dx_alusel;
+    logic dx_rs1sel;
+    logic dx_rs2sel;
+    logic dx_immsel;
+    logic dx_pcsel;
+
+    //execute signals
+    logic [DWIDTH - 1:0] alu_A, mux_B, alu_B, e_res;
+    logic e_brtaken;
+
+    logic dx_is_muldiv; //name TBD - awaiting for mul/div name to be finalized
+    logic mul_start;
+    logic mul_done;
+    logic mul_busy;
+    logic mul_busy_o;
+    logic [DWIDTH-1:0] alu_res, mul_result;
+
     logic fd_en;
     logic dx_hold;
     logic dx_bubble;
     logic xm_bubble;
+
+    logic stall;
+    assign stall = !fd_en; //stall signal is the inverse of fd_en
+
+    //dx_is_muldiv name is WIP, but I will use this for now for MULTIPLICATION.
+    assign dx_is_muldiv = (dx_opcode == `R_TYPE) && (dx_funct7 == 7'b0000001) && !dx_funct3[2];
+
+
+    assign mul_start = dx_is_muldiv && !mul_busy_o && !mul_done;
+    assign mul_busy  = dx_is_muldiv && !mul_done;
+    assign e_res     = dx_is_muldiv ? mul_result : alu_res; //if insn is mul then use mul_result, else use alu_res
+
+    assign load_hazard = dx_memren && (dx_rd != 5'd0) && ((dx_rd == d_rs1) || (dx_rd == d_rs2));
+    
+
     
 
     // stall and flush logic instantiation
     // For stage 1, you do not need to modify this
     stall_flush_logic stall_flush (
-        // .hazard_i(load_hazard),         //load hazard signal (originally 1'b0)
-        .load_hazard_i(load_hazard),    //load hazard signal
-        .mul_busy_i(mul_busy),           //multiplier busy signal
+        // .hazard_i(load_hazard),          //load hazard signal (originally 1'b0)
+        .load_hazard_i(load_hazard),        //load hazard signal
+        .mul_busy_i(mul_busy),              //multiplier busy signal
         .br_jump_i(jump_branch),
         .pc_en_o(pc_en),
         .fd_en_o(fd_en),
@@ -111,7 +182,7 @@ module rv_core #(
         end else if (flush) begin
             d_insn <= `NOP;
             d_pc   <= '0;
-        end else if (!stall) begin
+        end else if (fd_en) begin   //in case of stall OR mul wait
             d_insn <= f_insn;
             d_pc   <= pc;
         end
@@ -135,8 +206,8 @@ module rv_core #(
         .rs2_o(d_rs2),
         .funct7_o(d_funct7),
         .funct3_o(d_funct3),
-        .shamt_o(d_shamt),
-        .imm_o(d_imm)
+        .shamt_o(), //d_shamt),
+        .imm_o()    //d_imm
     );
 
     // immediate generator signals
@@ -184,68 +255,19 @@ module rv_core #(
         .memren_o(c_memren),
         .memwren_o(c_memwren),
         .wbsel_o(c_wbsel),
-        .alusel_o(c_alusel)
+        .alusel_o(c_alusel),
+        .mul_en_o(c_mul_en),
+        .mul_op_o()         
     );
 
     // ---------- D/X STAGE ----------- //
 
-    logic [DWIDTH - 1:0] dx_insn;
-    logic [AWIDTH - 1:0] dx_pc;
-    logic [DWIDTH - 1:0] dx_imm;
-    logic [4:0] dx_shamt;
-    logic [6:0] dx_opcode;
-    logic [4:0] dx_rs1;
-    logic [4:0] dx_rs2;
-    logic [4:0] dx_rd;
-    logic [6:0] dx_funct7;
-    logic [2:0] dx_funct3;
-
-    logic [DWIDTH - 1:0] dx_rs1data;
-    logic [DWIDTH - 1:0] dx_rs2data;
-
-    //control signals
-    logic dx_memren;
-    logic dx_memwren;
-    logic dx_regwren;
-    logic [1:0] dx_wbsel;
-    logic [3:0] dx_alusel;
-    logic dx_rs1sel;
-    logic dx_rs2sel;
-    logic dx_immsel;
-    logic dx_pcsel;
-
-    logic dx_is_muldiv; //name TBD - awaiting for mul/div name to be finalized
-    logic mul_start;
-    logic mul_done;
-    logic mul_busy;
-    logic mul_busy_o;
-    logic [DWIDTH-1:0] alu_res, mul_result;
-
     //NEED TO VALIDATE MULTIPLICATION CONSTANTS
     // assign dx_is_muldiv = (dx_opcode == `R_TYPE) && (dx_funct7 == 7'b0000001);
-    assign dx_is_muldiv = (dx_opcode == `R_TYPE) && (dx_funct7 == 7'b0000001) && !dx_funct3[2];
+    //assign dx_is_muldiv = (dx_opcode == `R_TYPE) && (dx_funct7 == 7'b0000001) && !dx_funct3[2];
 
-    assign mul_busy = dx_is_muldiv && !mul_done;
-    assign mul_start = dx_is_muldiv && !mul_busy_o && !mul_done;
-
-    multiplication #(
-        .DWIDTH(DWIDTH)
-    ) multiplication1 (
-        .clk(clk),
-        .rst(reset),
-        .rs1_i(bypass_rs1_data),
-        .rs2_i(bypass_rs2_data),
-        .mul_op_i(dx_funct3),
-        .start_i(mul_start),
-        .mul_res_o(mul_result),
-        .busy_o(mul_busy_o),
-        .done_o(mul_done)
-    );
-
-    //For load use hazard detection, 
-    //we need to know if the instruction in the D/X register 
-    //is a load instruction.
-    logic load_hazard;
+    //assign mul_busy = dx_is_muldiv && !mul_done;
+    //assign mul_start = dx_is_muldiv && !mul_busy_o && !mul_done;
 
     dx_reg #(
         .DWIDTH(DWIDTH),
@@ -300,7 +322,9 @@ module rv_core #(
         .dx_immsel_o(dx_immsel),
         .dx_pcsel_o(dx_pcsel),
         .dx_rs1data_o(dx_rs1data),
-        .dx_rs2data_o(dx_rs2data)
+        .dx_rs2data_o(dx_rs2data),
+        .d_mul_en_i(c_mul_en),
+        .dx_mul_en_o(dx_mul_en)
     );
 
     // ---------- EXECUTE STAGE --------- //
@@ -336,9 +360,19 @@ module rv_core #(
       .brtaken_o(e_brtaken)
     );
 
-    assign e_res = dx_is_muldiv ? mul_result : alu_res;
-
-
+    multiplication #(
+        .DWIDTH(DWIDTH)
+    ) multiplication1 (
+        .clk(clk),
+        .rst(reset),
+        .rs1_i(bypass_rs1_data),
+        .rs2_i(bypass_rs2_data),
+        .mul_op_i(dx_funct3),
+        .start_i(mul_start),
+        .mul_res_o(mul_result),
+        .busy_o(mul_busy_o),
+        .done_o(mul_done)
+    );
 
     // ---------- X/M REGISTER ----------- //
 
@@ -466,12 +500,6 @@ module rv_core #(
       .imm_i(mw_imm),
       .writeback_data_o(wb_data)
     );
-
-
-
-
-
-
 
 
     // ---------- REGISTER FILE ------- //
