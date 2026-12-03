@@ -43,11 +43,12 @@ module control #(
     output logic memren_o,
     output logic memwren_o,
     output logic [1:0] wbsel_o,
-    output logic [3:0] alusel_o,
+    output logic [3:0] alusel_o
+    // ,
 
     //M-extension outputs
-    output logic mul_en_o,
-    output logic [2:0] mul_op_o
+    // output logic mul_en_o,
+    // output logic [2:0] mul_op_o
 
 );
 
@@ -72,45 +73,25 @@ always_comb begin
   wbsel_o = `WB_ALU;
   alusel_o = `ALU_NOP;
 
-  mul_en_o = 1'b0;
-  mul_op_o = 3'b000;
+  // mul_en_o = 1'b0;
+  // mul_op_o = 3'b000;
 
 
   case (opcode_i)
-    `R_TYPE: begin
+
+      `R_TYPE: begin
       regwren_o = 1'b1;
       rs2sel_o  = 1'b0;
       wbsel_o   = `WB_ALU;
 
       //1. Check for M-extension instructions
       if (funct7_i == `F7_MEXT) begin
-        //2. Identify the specific M-extension instruction
-        case(funct3_i)
-          `F3_MUL: begin
-            mul_en_o = 1'b1;
-            mul_op_o = `F3_MUL;
-          end
-          `F3_MULH: begin
-            mul_en_o = 1'b1;
-            mul_op_o = `F3_MULH;
-          end
-          `F3_MULHSU: begin
-            mul_en_o = 1'b1;
-            mul_op_o = `F3_MULHSU;
-          end
-          `F3_MULHU: begin
-            mul_en_o = 1'b1;
-            mul_op_o = `F3_MULHU;
-          end
-          default: begin
-            mul_en_o = 1'b0; // Default to no multiplication operation for unsupported funct3 values
-            regwren_o = 1'b0; // Disable register write for unsupported M-extension instructions
-            alusel_o = `ALU_NOP; // Set ALU operation to NOP for unsupported M-extension instructions
-          end
-        endcase
-        
+        // All eight M-extension ops (MUL/MULH/MULHSU/MULHU/DIV/DIVU/REM/REMU).
+        // The result comes from the M unit through the result mux in EX,
+        // so the ALU select is unused.
+        alusel_o = `ALU_NOP;
       end else begin
-      //3. Existing ALU
+      //2. Existing ALU
         case (funct3_i)
           `F3_ADD: begin
             alusel_o = (funct7_i == `F7_SUB) ? `ALU_SUB : `ALU_ADD;
@@ -142,6 +123,71 @@ always_comb begin
         endcase
       end
     end
+    // `R_TYPE: begin
+    //   regwren_o = 1'b1;
+    //   rs2sel_o  = 1'b0;
+    //   wbsel_o   = `WB_ALU;
+
+    //   //1. Check for M-extension instructions
+    //   if (funct7_i == `F7_MEXT) begin
+    //     //2. Identify the specific M-extension instruction
+    //     case(funct3_i)
+    //       `F3_MUL: begin
+    //         mul_en_o = 1'b1;
+    //         mul_op_o = `F3_MUL;
+    //       end
+    //       `F3_MULH: begin
+    //         mul_en_o = 1'b1;
+    //         mul_op_o = `F3_MULH;
+    //       end
+    //       `F3_MULHSU: begin
+    //         mul_en_o = 1'b1;
+    //         mul_op_o = `F3_MULHSU;
+    //       end
+    //       `F3_MULHU: begin
+    //         mul_en_o = 1'b1;
+    //         mul_op_o = `F3_MULHU;
+    //       end
+    //       default: begin
+    //         mul_en_o = 1'b0; // Default to no multiplication operation for unsupported funct3 values
+    //         regwren_o = 1'b0; // Disable register write for unsupported M-extension instructions
+    //         alusel_o = `ALU_NOP; // Set ALU operation to NOP for unsupported M-extension instructions
+    //       end
+    //     endcase
+        
+    //   end else begin
+    //   //3. Existing ALU
+    //     case (funct3_i)
+    //       `F3_ADD: begin
+    //         alusel_o = (funct7_i == `F7_SUB) ? `ALU_SUB : `ALU_ADD;
+    //       end
+    //       `F3_XOR: begin
+    //         alusel_o = `ALU_XOR;
+    //       end
+    //       `F3_OR: begin
+    //         alusel_o = `ALU_OR;
+    //       end
+    //       `F3_AND: begin
+    //         alusel_o = `ALU_AND;
+    //       end
+    //       `F3_SLEFT: begin
+    //         alusel_o = `ALU_SLL;
+    //       end
+    //       `F3_SRIGHT: begin
+    //         alusel_o = (funct7_i == `F7_SRA) ? `ALU_SRA : `ALU_SRL;
+    //       end
+    //       `F3_SLT: begin
+    //         alusel_o = `ALU_SLT;
+    //       end
+    //       `F3_SLTU: begin
+    //         alusel_o = `ALU_SLTU;
+    //       end
+    //       default: begin
+    //         alusel_o = `ALU_NOP;
+    //       end
+    //     endcase
+    //   end
+    // end
 
     `I_TYPE_L: begin
       regwren_o = 1'b1;

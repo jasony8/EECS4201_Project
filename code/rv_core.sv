@@ -29,6 +29,7 @@ module rv_core #(
     logic pc_en;
     logic flush;
 
+
     //logic for jump_branch signal
     logic jump_branch;
 
@@ -53,6 +54,10 @@ module rv_core #(
     logic dx_hold;
     logic dx_bubble;
     logic xm_bubble;
+
+    
+    logic stall;
+    assign stall = !fd_en;     // front end held: load-use hazard or M unit busy
     
 
     // stall and flush logic instantiation
