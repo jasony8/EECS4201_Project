@@ -257,10 +257,11 @@ module rv_core #(
         .clk(clk),
         .rst(reset),
         .start(div_start),
+        .signed_i(!dx_funct3[0]),
         .dividend_i(bypass_rs1_data),
         .divisor_i(bypass_rs2_data),
-        .quo_i(div_quo),
-        .rem_i(div_rem),
+        .quo_o(div_quo),
+        .rem_o(div_rem),
         .busy_o(div_busy_o),
         .done_o(div_done),
         .divzero_o(divzero_o)

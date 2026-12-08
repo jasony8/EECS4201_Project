@@ -10,6 +10,7 @@ module div_tb;
     logic clk = 1'b0;
     logic rst = 1'b1;
     logic start = 1'b0;
+    logic signed_i = 1'b1;
     logic [31:0] dividend_i = '0;
     logic [31:0] divisor_i = '0;
     logic [31:0] quo_i;
@@ -24,10 +25,11 @@ module div_tb;
         .clk(clk),
         .rst(rst),
         .start(start),
+        .signed_i(signed_i),
         .dividend_i(dividend_i),
         .divisor_i(divisor_i),
-        .quo_i(quo_i),
-        .rem_i(rem_i),
+        .quo_o(quo_i),
+        .rem_o(rem_i),
         .busy_o(busy_o),
         .done_o(done_o),
         .divzero_o(divzero_o)
@@ -54,10 +56,10 @@ module div_tb;
             @(negedge clk);
             start = 1'b0;
 
-            for (int cycle = 0; cycle < 16; cycle++) begin
+            for (int cycle = 0; cycle < 17; cycle++) begin
                 @(posedge clk);
                 #0.1;
-                if (cycle < 15) begin
+                if (cycle < 16) begin
                     if (busy_o !== 1'b1 || done_o !== 1'b0)
                         $fatal(1, "FAIL: invalid busy/done before completion");
                 end else begin
@@ -104,7 +106,7 @@ module div_tb;
         @(posedge clk);
         #0.1;
         if (done_o !== 1'b1 || busy_o !== 1'b0 || divzero_o !== 1'b1 ||
-            quo_i !== '0 || rem_i !== '0)
+            quo_i !== 32'hffff_ffff || rem_i !== 32'd19)
             $fatal(1, "FAIL: divide-by-zero response");
         $display("PASS: divide by zero sets divzero_o");
 

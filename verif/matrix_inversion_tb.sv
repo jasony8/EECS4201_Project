@@ -13,6 +13,7 @@ module matrix_inversion_tb;
     logic clk = 1'b0;
     logic rst = 1'b1;
     logic start = 1'b0;
+    logic signed_i = 1'b1;
 
     logic [31:0] dividend_i;
     logic [31:0] divisor_i;
@@ -48,10 +49,11 @@ module matrix_inversion_tb;
         .clk(clk),
         .rst(rst),
         .start(start_div[0]),
+        .signed_i(signed_i),
         .dividend_i(dividend_i),
         .divisor_i(divisor_i),
-        .quo_i(quo_i),
-        .rem_i(rem_i),
+        .quo_o(quo_i),
+        .rem_o(rem_i),
         .busy_o(busy_o),
         .done_o(done_o),
         .divzero_o(divzero_o)
