@@ -11,7 +11,7 @@ Vtemplate_tb__Syms::Vtemplate_tb__Syms(VerilatedContext* contextp, const char* n
     , TOP{this, namep}
 {
     // Check resources
-    Verilated::stackCheck(453);
+    Verilated::stackCheck(423);
     // Setup sub module instances
     // Configure time unit / time precision
     _vm_contextp__->timeunit(-9);

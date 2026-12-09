@@ -37,6 +37,9 @@ module dx_reg #(
     input  logic d_immsel_i,
     input  logic d_pcsel_i,
 
+    //Inputs for multiplication
+    input logic d_mul_en_i,
+
     //outputs
     output logic [AWIDTH-1:0] dx_pc_o,
     output logic [DWIDTH-1:0] dx_imm_o,
@@ -62,7 +65,10 @@ module dx_reg #(
 
     //output register file operand
     output logic [DWIDTH-1:0] dx_rs1data_o,
-    output logic [DWIDTH-1:0] dx_rs2data_o
+    output logic [DWIDTH-1:0] dx_rs2data_o,
+
+    //Output for multiplication
+    output logic dx_mul_en_o
 );
 
     // Asynchronous reset or synchronous flush/stall inserts a NOP bubble.
@@ -164,8 +170,8 @@ module dx_reg #(
     end
 
      //dx_memren_o process
-    //Will be used to pipeline the D/X register for load-use hazard detection in the next stage
-    //so that the instruction will know its a load.
+     //Will be used to pipeline the D/X register for load-use hazard detection in the next stage
+     //so that the instruction will know its a load.
     always_ff @(posedge clk or posedge reset) begin : dx_memory_controls
         if (reset) begin
             dx_memren_o  <= 1'b0;
@@ -174,6 +180,13 @@ module dx_reg #(
             dx_memren_o  <= (flush || stall) ? 1'b0 : d_memren_i;
             dx_memwen_o <= (flush || stall) ? 1'b0 : d_memwren_i;
         end
+    end
+
+    // dx_mul_en_o process
+    // 
+    always_ff @(posedge clk or posedge reset) begin : dx_mul_control
+        if (reset) dx_mul_en_o <= 1'b0;
+        else if (!hold || flush) dx_mul_en_o <= (flush || stall) ? 1'b0 : d_mul_en_i;
     end
 
 endmodule : dx_reg
