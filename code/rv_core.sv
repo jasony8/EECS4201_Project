@@ -95,35 +95,28 @@ module rv_core #(
     logic [DWIDTH - 1:0] alu_A, mux_B, alu_B, e_res;
     logic e_brtaken;
 
-    logic dx_is_muldiv; //name TBD - awaiting for mul/div name to be finalized
-    logic mul_start;
-    logic mul_done;
-    logic mul_busy;
-    logic mul_busy_o;
-    logic [DWIDTH-1:0] alu_res, mul_result;
+    // logic dx_is_muldiv; //name TBD - awaiting for mul/div name to be finalized
+    // logic mul_start;
+    // logic mul_done;
+    // logic mul_busy;
+    // logic mul_busy_o;
+    // logic [DWIDTH-1:0] alu_res, mul_result;
 
     logic fd_en;
     logic dx_hold;
     logic dx_bubble;
     logic xm_bubble;
 
+    
     logic stall;
-    assign stall = !fd_en; //stall signal is the inverse of fd_en
-
-    //dx_is_muldiv name is WIP, but I will use this for now for MULTIPLICATION.
-    assign dx_is_muldiv = (dx_opcode == `R_TYPE) && (dx_funct7 == 7'b0000001) && !dx_funct3[2];
-
-    assign mul_start = dx_is_muldiv && !mul_busy_o && !mul_done;
-    assign mul_busy  = dx_is_muldiv && !mul_done;
-    assign e_res     = dx_is_muldiv ? mul_result : alu_res; //if insn is mul then use mul_result, else use alu_res
+    assign stall = !fd_en;     // front end held: load-use hazard or M unit busy
     
 
     // stall and flush logic instantiation
     // For stage 1, you do not need to modify this
     stall_flush_logic stall_flush (
-        // .hazard_i(load_hazard),          //load hazard signal (originally 1'b0)
-        .load_hazard_i(load_hazard),        //load hazard signal
-        .mul_busy_i(mul_busy),              //multiplier busy signal
+        .load_hazard_i(load_hazard),    //load hazard signal
+        .mul_busy_i(mul_busy),           //multiplier busy signal
         .br_jump_i(jump_branch),
         .pc_en_o(pc_en),
         .fd_en_o(fd_en),
@@ -253,30 +246,30 @@ module rv_core #(
 
     // ---------- D/X STAGE ----------- //
 
-    logic [DWIDTH - 1:0] dx_insn;
-    logic [AWIDTH - 1:0] dx_pc;
-    logic [DWIDTH - 1:0] dx_imm;
-    logic [4:0] dx_shamt;
-    logic [6:0] dx_opcode;
-    logic [4:0] dx_rs1;
-    logic [4:0] dx_rs2;
-    logic [4:0] dx_rd;
-    logic [6:0] dx_funct7;
-    logic [2:0] dx_funct3;
+    // logic [DWIDTH - 1:0] dx_insn;
+    // logic [AWIDTH - 1:0] dx_pc;
+    // logic [DWIDTH - 1:0] dx_imm;
+    // logic [4:0] dx_shamt;
+    // logic [6:0] dx_opcode;
+    // logic [4:0] dx_rs1;
+    // logic [4:0] dx_rs2;
+    // logic [4:0] dx_rd;
+    // logic [6:0] dx_funct7;
+    // logic [2:0] dx_funct3;
 
-    logic [DWIDTH - 1:0] dx_rs1data;
-    logic [DWIDTH - 1:0] dx_rs2data;
+    // logic [DWIDTH - 1:0] dx_rs1data;
+    // logic [DWIDTH - 1:0] dx_rs2data;
 
-    //control signals
-    logic dx_memren;
-    logic dx_memwren;
-    logic dx_regwren;
-    logic [1:0] dx_wbsel;
-    logic [3:0] dx_alusel;
-    logic dx_rs1sel;
-    logic dx_rs2sel;
-    logic dx_immsel;
-    logic dx_pcsel;
+    // //control signals
+    // logic dx_memren;
+    // logic dx_memwren;
+    // logic dx_regwren;
+    // logic [1:0] dx_wbsel;
+    // logic [3:0] dx_alusel;
+    // logic dx_rs1sel;
+    // logic dx_rs2sel;
+    // logic dx_immsel;
+    // logic dx_pcsel;
 
      // ---------- MULTIPLICATION & DIVISION----------- //
 
@@ -342,7 +335,7 @@ module rv_core #(
     //For load use hazard detection, 
     //we need to know if the instruction in the D/X register 
     //is a load instruction.
-    logic load_hazard;
+    // logic load_hazard;
 
     dx_reg #(
         .DWIDTH(DWIDTH),
@@ -434,20 +427,6 @@ module rv_core #(
       .brtaken_o(e_brtaken)
     );
 
-    multiplication #(
-        .DWIDTH(DWIDTH)
-    ) multiplication1 (
-        .clk(clk),
-        .rst(reset),
-        .rs1_i(bypass_rs1_data),
-        .rs2_i(bypass_rs2_data),
-        .mul_op_i(dx_funct3),
-        .start_i(mul_start),
-        .mul_res_o(mul_result),
-        .busy_o(mul_busy_o),
-        .done_o(mul_done)
-    );
-
     // ---------- X/M REGISTER ----------- //
 
     logic [AWIDTH - 1:0] xm_pc;
@@ -528,6 +507,7 @@ module rv_core #(
     logic [1:0] mw_wbsel;
     logic [4:0] mw_rd;
     logic mw_regwren;
+     
     mwb_reg #(
         .DWIDTH(DWIDTH),  
         .AWIDTH(AWIDTH)
