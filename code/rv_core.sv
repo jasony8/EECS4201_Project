@@ -27,6 +27,12 @@ module rv_core #(
     //logic for jump_branch signal
     
     logic jump_branch;
+
+    //For load use hazard detection, 
+    //we need to know if the instruction in the D/X register 
+    //is a load instruction.
+    logic load_hazard;
+    assign load_hazard = dx_memren && (dx_rd != 5'd0) && ((dx_rd == d_rs1) || (dx_rd == d_rs2));
     
 
     //reads as JAL instruction OR JALR instruction OR (branch taken AND if the cond is true) 
@@ -34,11 +40,6 @@ module rv_core #(
                          
     //Selects the next fetch stage uses to calculate the next pc.
     assign f_pc = jump_branch ? e_res : pc;
-
-    //For load use hazard detection, 
-    //we need to know if the instruction in the D/X register 
-    //is a load instruction.
-    logic load_hazard;
 
      //writeback data from register file
     logic [DWIDTH-1:0] wb_data;
@@ -112,14 +113,9 @@ module rv_core #(
     //dx_is_muldiv name is WIP, but I will use this for now for MULTIPLICATION.
     assign dx_is_muldiv = (dx_opcode == `R_TYPE) && (dx_funct7 == 7'b0000001) && !dx_funct3[2];
 
-
     assign mul_start = dx_is_muldiv && !mul_busy_o && !mul_done;
     assign mul_busy  = dx_is_muldiv && !mul_done;
     assign e_res     = dx_is_muldiv ? mul_result : alu_res; //if insn is mul then use mul_result, else use alu_res
-
-    assign load_hazard = dx_memren && (dx_rd != 5'd0) && ((dx_rd == d_rs1) || (dx_rd == d_rs2));
-    
-
     
 
     // stall and flush logic instantiation
@@ -137,8 +133,6 @@ module rv_core #(
         // .stall_o(stall),
         .flush_o(flush)
     );
-
-
 
     // fetch instantiation
     fetch #(
@@ -417,9 +411,6 @@ module rv_core #(
         .m_wbsel_o(xm_wbsel)
     );
 
-
-
-
     // ---------- MEMORY STAGE ---------- //
     logic insn_en;
     logic [DWIDTH-1:0] m_data_o;
@@ -457,8 +448,6 @@ module rv_core #(
     logic [1:0] mw_wbsel;
     logic [4:0] mw_rd;
     logic mw_regwren;
-     
-    
 
     mwb_reg #(
         .DWIDTH(DWIDTH),  
@@ -573,9 +562,6 @@ module rv_core #(
    assign wd_open = mw_regwren && (mw_rd != 5'd0);
    assign d_rs1data = (wd_open && (mw_rd == d_rs1)) ? wb_data : r_rs1data;
    assign d_rs2data = (wd_open && (mw_rd == d_rs2)) ? wb_data : r_rs2data;
-
-
-
 
     // This is to get yosys to synthesize the design
     assign busy = (c_regwren || c_memren || c_memwren);
