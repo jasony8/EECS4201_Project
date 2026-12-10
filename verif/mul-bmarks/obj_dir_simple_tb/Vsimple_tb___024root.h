@@ -45,15 +45,20 @@ class alignas(VL_CACHE_LINE_BYTES) Vsimple_tb___024root final {
         CData/*0:0*/ simple_tb__DOT__hut__DOT__dx_rs1sel;
         CData/*0:0*/ simple_tb__DOT__hut__DOT__dx_immsel;
         CData/*0:0*/ simple_tb__DOT__hut__DOT__dx_pcsel;
-        CData/*0:0*/ simple_tb__DOT__hut__DOT__dx_is_muldiv;
-        CData/*0:0*/ simple_tb__DOT__hut__DOT__mul_start;
-        CData/*0:0*/ simple_tb__DOT__hut__DOT__mul_busy_o;
+        CData/*0:0*/ simple_tb__DOT__hut__DOT__dx_hold;
         CData/*0:0*/ simple_tb__DOT__hut__DOT__dx_bubble;
         CData/*0:0*/ simple_tb__DOT__hut__DOT__stall;
         CData/*0:0*/ simple_tb__DOT__hut__DOT__c_regwren;
         CData/*0:0*/ simple_tb__DOT__hut__DOT__c_rs1sel;
         CData/*1:0*/ simple_tb__DOT__hut__DOT__c_wbsel;
         CData/*3:0*/ simple_tb__DOT__hut__DOT__c_alusel;
+        CData/*0:0*/ simple_tb__DOT__hut__DOT__dx_is_m;
+        CData/*0:0*/ simple_tb__DOT__hut__DOT__dx_is_div;
+        CData/*0:0*/ simple_tb__DOT__hut__DOT__mul_start;
+        CData/*0:0*/ simple_tb__DOT__hut__DOT__mul_busy_o;
+        CData/*0:0*/ simple_tb__DOT__hut__DOT__div_start;
+        CData/*0:0*/ simple_tb__DOT__hut__DOT__div_done;
+        CData/*0:0*/ simple_tb__DOT__hut__DOT__div_busy_o;
         CData/*4:0*/ simple_tb__DOT__hut__DOT__xm_rd;
         CData/*2:0*/ simple_tb__DOT__hut__DOT__xm_funct3;
         CData/*0:0*/ simple_tb__DOT__hut__DOT__xm_regwren;
@@ -66,8 +71,19 @@ class alignas(VL_CACHE_LINE_BYTES) Vsimple_tb___024root final {
         CData/*3:0*/ simple_tb__DOT__hut__DOT__memory1__DOT__con_to_mem_bytelane;
         CData/*0:0*/ simple_tb__DOT__hut__DOT__bypass1__DOT__xm_open;
         CData/*0:0*/ simple_tb__DOT__hut__DOT__bypass1__DOT__mw_open;
+        CData/*1:0*/ simple_tb__DOT__hut__DOT__div1__DOT__state;
+        CData/*3:0*/ simple_tb__DOT__hut__DOT__div1__DOT__iter;
+        CData/*0:0*/ simple_tb__DOT__hut__DOT__div1__DOT__quo_neg;
+        CData/*0:0*/ simple_tb__DOT__hut__DOT__div1__DOT__rem_neg;
+        CData/*0:0*/ simple_tb__DOT__hut__DOT__div1__DOT__dvd_neg;
+        CData/*0:0*/ simple_tb__DOT__hut__DOT__div1__DOT__dvs_neg;
         CData/*2:0*/ simple_tb__DOT__hut__DOT__multiplication1__DOT__op_mul;
-        CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_7;
+        CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_5;
+        CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_6;
+        CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_8;
+    };
+    struct {
+        CData/*3:0*/ __Vdly__simple_tb__DOT__hut__DOT__div1__DOT__iter;
         CData/*7:0*/ __VdlyVal__simple_tb__DOT__hut__DOT__memory1__DOT__ram__DOT__main_memory__v0;
         CData/*7:0*/ __VdlyDim0__simple_tb__DOT__hut__DOT__memory1__DOT__ram__DOT__main_memory__v0;
         CData/*0:0*/ __VdlySet__simple_tb__DOT__hut__DOT__memory1__DOT__ram__DOT__main_memory__v0;
@@ -81,8 +97,6 @@ class alignas(VL_CACHE_LINE_BYTES) Vsimple_tb___024root final {
         CData/*7:0*/ __VdlyDim0__simple_tb__DOT__hut__DOT__memory1__DOT__ram__DOT__main_memory__v3;
         CData/*0:0*/ __VdlySet__simple_tb__DOT__hut__DOT__memory1__DOT__ram__DOT__main_memory__v3;
         CData/*0:0*/ __VdlySet__simple_tb__DOT__hut__DOT__register_file1__DOT__x__v0;
-    };
-    struct {
         CData/*4:0*/ __VdlyDim0__simple_tb__DOT__hut__DOT__register_file1__DOT__x__v33;
         CData/*0:0*/ __VdlySet__simple_tb__DOT__hut__DOT__register_file1__DOT__x__v33;
         CData/*0:0*/ __VstlFirstIteration;
@@ -120,8 +134,12 @@ class alignas(VL_CACHE_LINE_BYTES) Vsimple_tb___024root final {
         IData/*31:0*/ simple_tb__DOT__hut__DOT__dx_imm;
         IData/*31:0*/ simple_tb__DOT__hut__DOT__dx_rs1data;
         IData/*31:0*/ simple_tb__DOT__hut__DOT__dx_rs2data;
+        IData/*31:0*/ simple_tb__DOT__hut__DOT__alu_A;
+        IData/*31:0*/ simple_tb__DOT__hut__DOT__alu_B;
         IData/*31:0*/ simple_tb__DOT__hut__DOT__e_res;
         IData/*31:0*/ simple_tb__DOT__hut__DOT__mul_result;
+        IData/*31:0*/ simple_tb__DOT__hut__DOT__div_quo;
+        IData/*31:0*/ simple_tb__DOT__hut__DOT__div_rem;
         IData/*31:0*/ simple_tb__DOT__hut__DOT__xm_pc;
         IData/*31:0*/ simple_tb__DOT__hut__DOT__xm_alu_res;
         IData/*31:0*/ simple_tb__DOT__hut__DOT__xm_imm;
@@ -129,17 +147,28 @@ class alignas(VL_CACHE_LINE_BYTES) Vsimple_tb___024root final {
         IData/*31:0*/ simple_tb__DOT__hut__DOT__m_data_o;
         IData/*31:0*/ simple_tb__DOT__hut__DOT__mw_pc;
         IData/*31:0*/ simple_tb__DOT__hut__DOT__mw_alu_res;
+    };
+    struct {
         IData/*31:0*/ simple_tb__DOT__hut__DOT__mw_data;
         IData/*31:0*/ simple_tb__DOT__hut__DOT__mw_imm;
         IData/*31:0*/ simple_tb__DOT__hut__DOT__xm_bypass_data;
         IData/*31:0*/ simple_tb__DOT__hut__DOT__memory1__DOT__con_to_mem_data;
+        IData/*31:0*/ simple_tb__DOT__hut__DOT__div1__DOT__divisor_reg;
+        IData/*31:0*/ simple_tb__DOT__hut__DOT__div1__DOT__part_rem;
+        IData/*31:0*/ simple_tb__DOT__hut__DOT__div1__DOT__qd_reg;
+        IData/*31:0*/ simple_tb__DOT__hut__DOT__div1__DOT__divisor_mag;
         IData/*31:0*/ simple_tb__DOT__hut__DOT__fetch1__DOT__pc;
         IData/*31:0*/ __VdlyVal__simple_tb__DOT__hut__DOT__register_file1__DOT__x__v33;
         IData/*31:0*/ __VactIterCount;
         IData/*31:0*/ __VinactIterCount;
         IData/*31:0*/ __Vi;
+        QData/*33:0*/ simple_tb__DOT__hut__DOT__div1__DOT__div3_reg;
+        QData/*34:0*/ simple_tb__DOT__hut__DOT__div1__DOT__s1;
+        QData/*34:0*/ simple_tb__DOT__hut__DOT__div1__DOT__s2;
+        QData/*34:0*/ simple_tb__DOT__hut__DOT__div1__DOT__s3;
         QData/*32:0*/ simple_tb__DOT__hut__DOT__multiplication1__DOT__rs1_q;
         QData/*32:0*/ simple_tb__DOT__hut__DOT__multiplication1__DOT__rs2_q;
+        QData/*34:0*/ __VdfgRegularize_h6e95ff9d_0_1;
         VlUnpacked<IData/*31:0*/, 256> simple_tb__DOT__image;
         VlUnpacked<IData/*31:0*/, 256> simple_tb__DOT__expected;
         VlUnpacked<IData/*31:0*/, 256> simple_tb__DOT__address;
@@ -147,8 +176,6 @@ class alignas(VL_CACHE_LINE_BYTES) Vsimple_tb___024root final {
         VlUnpacked<CData/*0:0*/, 256> simple_tb__DOT__is_load;
         VlUnpacked<CData/*0:0*/, 256> simple_tb__DOT__is_store;
         VlUnpacked<IData/*31:0*/, 32> simple_tb__DOT__model_regs;
-    };
-    struct {
         VlUnpacked<IData/*31:0*/, 256> simple_tb__DOT__model_mem;
         VlUnpacked<IData/*31:0*/, 256> simple_tb__DOT__hut__DOT__memory1__DOT__ram__DOT__main_memory;
         VlUnpacked<IData/*31:0*/, 32> simple_tb__DOT__hut__DOT__register_file1__DOT__x;
