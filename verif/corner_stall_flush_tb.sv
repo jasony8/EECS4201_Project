@@ -1,51 +1,109 @@
-`include "../code/stall_flush_logic.sv"
-
 `timescale 1ns/1ps
-
-// Checking implementation of stall and flush.
+`include "constants.svh"
 
 module corner_stall_flush_tb;
-    logic hazard, br_jump;
-    logic pc_en, stall, flush;
+
+    logic load_hazard;
+    logic mul_busy;
+    logic branch_jump;
+
+    logic pc_en;
+    logic fd_en;
+    logic dx_hold;
+    logic dx_bubble;
+    logic xm_bubble;
+    logic flush;
 
     stall_flush_logic dut (
-        .hazard_i(hazard),
-        .br_jump_i(br_jump),
+        .load_hazard_i(load_hazard),
+        .mul_busy_i(mul_busy),
+        .br_jump_i(branch_jump),
         .pc_en_o(pc_en),
-        .stall_o(stall),
+        .fd_en_o(fd_en),
+        .dx_hold_o(dx_hold),
+        .dx_bubble_o(dx_bubble),
+        .xm_bubble_o(xm_bubble),
         .flush_o(flush)
     );
 
-    task automatic check_outputs(
-        input logic hazard_value,
-        input logic redirect_value,
-        input logic expected_pc_en,
-        input logic expected_stall,
-        input logic expected_flush
+    task automatic check(
+        input logic expected_load_hazard,
+        input logic expected_mul_busy,
+        input logic expected_branch_jump
     );
+        logic expected_pc;
+        logic expected_fd;
         begin
-            hazard = hazard_value;
-            br_jump = redirect_value;
-            #0.1;
-            if ({pc_en, stall, flush} !==
-                {expected_pc_en, expected_stall, expected_flush})
-                $fatal(1, "FAIL: hazard=%b redirect=%b outputs=%b",
-                       hazard, br_jump, {pc_en, stall, flush});
+            load_hazard = expected_load_hazard;
+            mul_busy = expected_mul_busy;
+            branch_jump = expected_branch_jump;
+
+            #1;
+
+            expected_pc = !(expected_load_hazard || expected_mul_busy);
+            expected_fd = !(expected_load_hazard || expected_mul_busy);
+
+            if (pc_en !== expected_pc)
+                $fatal(1,
+                    "PC enable: load=%b busy=%b branch=%b got=%b expected=%b",
+                    load_hazard, mul_busy, branch_jump, pc_en, expected_pc);
+
+            if (fd_en !== expected_fd)
+                $fatal(1,
+                    "F/D enable: load=%b busy=%b got=%b expected=%b",
+                    load_hazard, mul_busy, fd_en, expected_fd);
+
+            if (dx_hold !== expected_mul_busy)
+                $fatal(1,
+                    "D/X hold: busy=%b got=%b expected=%b",
+                    expected_mul_busy, dx_hold, expected_mul_busy);
+
+            if (dx_bubble !==
+                (expected_load_hazard && !expected_mul_busy))
+                $fatal(1,
+                    "D/X bubble: load=%b busy=%b got=%b",
+                    expected_load_hazard, expected_mul_busy, dx_bubble);
+
+            if (xm_bubble !== expected_mul_busy)
+                $fatal(1,
+                    "X/M bubble: busy=%b got=%b",
+                    expected_mul_busy, xm_bubble);
+
+            if (flush !== expected_branch_jump)
+                $fatal(1,
+                    "Flush: branch=%b got=%b",
+                    expected_branch_jump, flush);
         end
     endtask
 
     initial begin
-        check_outputs(1'b0, 1'b0, 1'b1, 1'b0, 1'b0);
-        check_outputs(1'b1, 1'b0, 1'b0, 1'b1, 1'b0);
-        check_outputs(1'b0, 1'b1, 1'b1, 1'b0, 1'b1);
-        check_outputs(1'b1, 1'b1, 1'b0, 1'b1, 1'b1);
+        load_hazard = 0;
+        mul_busy = 0;
+        branch_jump = 0;
+        #1;
 
-        $display("PASS: stall and redirect controls generate expected outputs");
+        // Normal execution
+        check(0, 0, 0);
+
+        // Load-use stalls
+        check(1, 0, 0);
+
+        // Multiplier/divider stalls
+        check(0, 1, 0);
+
+        // Load hazard plus multiplier busy: hold wins
+        check(1, 1, 0);
+
+        // Branch/jump flushes
+        check(0, 0, 1);
+
+        // Stall combined with flush
+        check(1, 0, 1);
+        check(0, 1, 1);
+        check(1, 1, 1);
+
+        $display("STALL/FLUSH TEST PASSED");
         $finish;
     end
 
-    initial begin
-        $dumpfile("corner_stall_flush_tb.vcd");
-        $dumpvars(0, corner_stall_flush_tb);
-    end
 endmodule
