@@ -15,6 +15,7 @@ VL_ATTR_COLD void Vpipeline_tb___024root___eval_static(Vpipeline_tb___024root* v
         // Inlined CFunc: _eval_static__TOP
         vlSelfRef.pipeline_tb__DOT__clk = 0U;
         vlSelfRef.pipeline_tb__DOT__rst = 1U;
+        vlSelfRef.pipeline_tb__DOT__timeout_limit = 0x00002710U;
         vlSelfRef.pipeline_tb__DOT__counter = 0U;
         vlSelfRef.pipeline_tb__DOT__total_cycles = 0U;
         vlSelfRef.pipeline_tb__DOT__insn_exe = 0U;
@@ -24,6 +25,7 @@ VL_ATTR_COLD void Vpipeline_tb___024root___eval_static(Vpipeline_tb___024root* v
         vlSelfRef.pipeline_tb__DOT__metrics_complete = 0U;
         vlSelfRef.pipeline_tb__DOT__ecall_pc = 0U;
         vlSelfRef.pipeline_tb__DOT__cpi = 0.0;
+        vlSelfRef.pipeline_tb__DOT__total_latency_ns = 0U;
         vlSelfRef.pipeline_tb__DOT__mx_rs1_events = 0U;
         vlSelfRef.pipeline_tb__DOT__mx_rs2_events = 0U;
         vlSelfRef.pipeline_tb__DOT__wx_rs1_events = 0U;

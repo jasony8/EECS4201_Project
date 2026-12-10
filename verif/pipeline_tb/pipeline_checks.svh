@@ -92,6 +92,41 @@ task automatic check_div_ops;
 
 endtask
 
+task automatic check_base_div;
+
+    $display("");
+    $display("===========================================");
+    $display("       BASE DIVISION OPERATIONS CHECK");
+    $display("===========================================");
+
+    expect_reg(1, 32'd20);
+    expect_reg(2, 32'd1);
+    expect_reg(3, 32'd5);
+    expect_reg(4, 32'hffff_ffff);
+    expect_reg(5, 32'd10);
+    expect_reg(6, 32'd20);
+    expect_reg(7, 32'h8000_0000);
+    expect_reg(8, 32'd5);
+    expect_reg(9, 32'hffff_ffff);
+    expect_reg(10, 32'd10);
+    expect_reg(11, 32'd20);
+    expect_reg(12, 32'h4000_0000);
+    expect_reg(13, 32'd2);
+    expect_reg(14, 32'd20);
+    expect_reg(15, 32'hffff_fffe);
+    expect_reg(16, 32'd0);
+    expect_reg(17, 32'd0);
+    expect_reg(18, 32'd0);
+    expect_reg(19, 32'd2);
+    expect_reg(20, 32'd20);
+    expect_reg(21, 32'd0);
+    expect_reg(22, 32'd2);
+    expect_reg(23, 32'd0);
+
+    require_event("Divider-induced pipeline stall", stall_events);
+
+endtask
+
 task automatic check_mat_inv;
 
     $display("");
@@ -108,6 +143,59 @@ task automatic check_mat_inv;
     expect_reg(16, 32'hffff_fff1);
     expect_reg(17, 32'hffff_ffe7);
     expect_reg(18, 32'h0000_0022);
+
+endtask
+
+task automatic check_mat_inv_6x6;
+
+    int signed expected_inverse [0:5][0:5];
+    int signed actual_value;
+
+    $display("");
+    $display("===========================================");
+    $display("       6x6 MATRIX INVERSION CHECK");
+    $display("===========================================");
+
+    // Expected inverse for the tridiagonal matrix, encoded in Q8.8.
+    // A tolerance of 5 allows for fixed-point truncation during elimination.
+    expected_inverse = '{
+        '{ 68, -18,   4,  -1,   0,   0},
+        '{-18,  73, -19,   5,  -1,   0},
+        '{  4, -19,  73, -19,   5,  -1},
+        '{ -1,   5, -19,  73, -19,   4},
+        '{  0,  -1,   5, -19,  73, -18},
+        '{  0,   0,  -1,   4, -18,  68}
+    };
+
+    // 0x01001000 maps to word 1024 in the core's data memory.
+    // The inverse occupies columns 6 through 11 of each 12-word row.
+    for (int row = 0; row < 6; row++) begin
+        for (int col = 0; col < 6; col++) begin
+            actual_value = $signed(
+                dut.memory1.ram.main_memory[1024 + row * 12 + 6 + col]
+            );
+
+            if (
+                actual_value < expected_inverse[row][col] - 5 ||
+                actual_value > expected_inverse[row][col] + 5
+            )
+                $fatal(
+                    1,
+                    "FAIL: inverse[%0d][%0d] = %0d (Q8.8), expected %0d +/- 5",
+                    row,
+                    col,
+                    actual_value,
+                    expected_inverse[row][col]
+                );
+
+            $display(
+                "PASS: inverse[%0d][%0d] = %0d (Q8.8)",
+                row,
+                col,
+                actual_value
+            );
+        end
+    end
 
 endtask
 
@@ -441,8 +529,15 @@ task automatic check_selected_test;
         check_basic_pipeline();
     end else if (test_case == "div-ops") begin
         check_div_ops();
+    end else if (test_case == "base-div") begin
+        check_base_div();
     end else if (test_case == "mat-inv" || test_case == "mat-inv-softdiv") begin
         check_mat_inv();
+    end else if (
+        test_case == "mat-inv-6x6" ||
+        test_case == "mat-inv-6x6-softdiv"
+    ) begin
+        check_mat_inv_6x6();
     end else if (test_case == "mx-bypass-rs1-alu") begin
         check_mx_rs1_alu();
     end else if (test_case == "mx-bypass-rs2-alu") begin

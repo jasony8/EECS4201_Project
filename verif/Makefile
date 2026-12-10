@@ -36,7 +36,10 @@ LINE_COUNT := $(strip $(shell [ -f "$(FULL_PATH)" ] && grep -c '[^[:space:]]' "$
 # Automatically collect all .sv files in design/code/
 DESIGN_SRCS := $(wildcard $(DESIGN_DIR)/*.sv)
 
-.PHONY: all clean help run run-all sim sim-all compare-mat-inv $(SIM_DIR)
+.PHONY: all clean help run run-all sim sim-all compare-mat-inv compare-mat-inv-6x6 $(SIM_DIR)
+
+COMPARE_HW_TEST ?= mat-inv
+COMPARE_SW_TEST ?= mat-inv-softdiv
 
 all: sim-all
 
@@ -147,7 +150,10 @@ endif
 		$(MAKE) run TEST_DIR=$(TEST_DIR) TEST=$(TEST) DT=$(DT) QUIET_BUILD=1; \
 	fi
 
-compare-mat-inv:
+compare-mat-inv-6x6: COMPARE_HW_TEST := mat-inv-6x6
+compare-mat-inv-6x6: COMPARE_SW_TEST := mat-inv-6x6-softdiv
+
+compare-mat-inv compare-mat-inv-6x6:
 	@set -eu; \
 	tmp_dir=$$(mktemp -d /tmp/eecs4201-mat-inv-compare.XXXXXX); \
 	trap 'rm -rf "$$tmp_dir"' EXIT; \
@@ -165,15 +171,15 @@ compare-mat-inv:
 			cat "$$tmp_dir/$$label.log"; return 1; \
 		fi; \
 	}; \
-	run_benchmark hardware mat-inv; \
-	run_benchmark software mat-inv-softdiv; \
+	run_benchmark hardware $(COMPARE_HW_TEST); \
+	run_benchmark software $(COMPARE_SW_TEST); \
 	read_metric() { \
 		sed -n "s/.*$$2[[:space:]]*:[[:space:]]*\\([0-9.]*\\).*/\\1/p" "$$1" | tail -n 1; \
 	}; \
 	printf "\n%-22s %10s %10s %12s %10s %8s %8s\n" "Benchmark" "Instructions" "Cycles" "Latency (ns)" "Stalls" "Squashes" "CPI"; \
 	for label in hardware software; do \
 		log="$$tmp_dir/$$label.log"; \
-		if [ "$$label" = hardware ]; then test_name=mat-inv; display="Hardware DIV"; else test_name=mat-inv-softdiv; display="Software DIV"; fi; \
+		if [ "$$label" = hardware ]; then test_name=$(COMPARE_HW_TEST); display="Hardware DIV"; else test_name=$(COMPARE_SW_TEST); display="Software DIV"; fi; \
 		instructions=$$(read_metric "$$log" "Executed Instructions"); \
 		cycles=$$(read_metric "$$log" "Total Latency"); \
 		latency_ns=$$((cycles * 2)); \
@@ -251,6 +257,8 @@ help:
 	@echo "  make run-all                                   (Alias for make sim-all if TEST_DIR is omitted)"
 	@echo "  make sim TEST_DIR=<folder_name>                (Runs ALL .x files in tests/<folder_name>/)"
 	@echo "  make sim TEST_DIR=<folder_name> TEST=<name>    (Runs tests/<folder_name>/<name>.x)"
+	@echo "  make compare-mat-inv                           (Compares 3x3 hardware and software DIV)"
+	@echo "  make compare-mat-inv-6x6                       (Compares 6x6 hardware and software DIV)"
 	@echo "  make clean                                     (Deletes obj_dir, Sim, results, and wave outputs)"
 	@echo ""
 	
