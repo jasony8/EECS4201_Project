@@ -59,7 +59,7 @@ include $(VERILATOR_ROOT)/include/verilated.mk
 ### Executable rules... (from --exe)
 VPATH += $(VM_USER_DIR)
 
-tb_main_verilator.o: /eecs/home/kevind12/EECS4201-Project/verif/tb_main_verilator.cpp 
+tb_main_verilator.o: /eecs/home/ailiyazj/repos/EECS4201_Project/verif/tb_main_verilator.cpp 
 	$(OBJCACHE) $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OPT_FAST)  -c -o $@ $<
 
 ### Link rules... (from --exe)

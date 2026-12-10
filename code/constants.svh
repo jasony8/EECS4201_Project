@@ -122,7 +122,10 @@ parameter logic [31:0] ZERO = 32'd0;
 `define F3_MULH 3'b001
 `define F3_MULHSU 3'b010
 `define F3_MULHU 3'b011
-
+`define F3_DIV 3'b100
+`define F3_DIVU 3'b101
+`define F3_REM 3'b110
+`define F3_REMU 3'b111
 `define F7_MEXT 7'b0000001
 
 

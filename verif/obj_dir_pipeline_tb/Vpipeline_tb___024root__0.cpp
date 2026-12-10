@@ -24,7 +24,7 @@ void Vpipeline_tb___024root___eval_initial(Vpipeline_tb___024root* vlSelf) {
         if (VL_UNLIKELY(((! __Vinline_0__eval_initial__TOP_pipeline_tb__DOT____VlemExpr_0)))) {
             VL_WRITEF_NX("[%0t] %%Fatal: pipeline_tb.sv:46: Assertion failed in %m: FAIL: TEST_CASE not provided\n",3, 'M',vlSymsp->name(),"pipeline_tb", 'T',-9
                          , '#',64,VL_TIME_UNITED_Q(1000));
-            VL_STOP_MT("pipeline_tb.sv", 46, "", false);
+            VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb.sv", 46, "", false);
         }
         VL_WRITEF_NX("\n===========================================\n       PIPELINE VERIFICATION TEST\n===========================================\nTest Case: %s\n===========================================\n",1
                      , 'S',&(vlSelfRef.pipeline_tb__DOT__test_case));
@@ -40,7 +40,7 @@ void Vpipeline_tb___024root___eval_initial(Vpipeline_tb___024root* vlSelf) {
         } else {
             VL_WRITEF_NX("[%0t] %%Fatal: main_memory.sv:63: Assertion failed in %m: MEM_PATH not provided\n",3, 'M',vlSymsp->name(),"pipeline_tb.dut.memory1.ram.unnamedblk1", 'T',-9
                          , '#',64,VL_TIME_UNITED_Q(1000));
-            VL_STOP_MT("../code/../code/main_memory.sv", 63, "", false);
+            VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/code/main_memory.sv", 63, "", false);
         }
         __Vinline_0__eval_initial__TOP_pipeline_tb__DOT__dut__DOT__memory1__DOT__ram__DOT__unnamedblk1__DOT__unnamedblk2__DOT__i = 0U;
         while (VL_GTS_III(32, 0x00040000U, __Vinline_0__eval_initial__TOP_pipeline_tb__DOT__dut__DOT__memory1__DOT__ram__DOT__unnamedblk1__DOT__unnamedblk2__DOT__i)) {
@@ -56,6 +56,7 @@ void Vpipeline_tb___024root___eval_initial(Vpipeline_tb___024root* vlSelf) {
         }
         VL_WRITEF_NX("MEMORY: Loaded program\n",0);
     }
+    vlSelfRef.__Vm_traceActivity[2U] = 1U;
     Vpipeline_tb___024root___eval_initial__TOP__Vtiming__0(vlSelf);
     Vpipeline_tb___024root___eval_initial__TOP__Vtiming__1(vlSelf);
 }
@@ -74,8 +75,9 @@ VlCoroutine Vpipeline_tb___024root___eval_initial__TOP__Vtiming__0(Vpipeline_tb_
         co_await vlSelfRef.__VtrigSched_h3db1016f__0.trigger(1U, 
                                                              nullptr, 
                                                              "@( (~ pipeline_tb.rst))", 
-                                                             "pipeline_tb/pipeline_metrics.svh", 
-                                                             9);
+                                                             "/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_metrics.svh", 
+                                                             12);
+        vlSelfRef.__Vm_traceActivity[3U] = 1U;
     }
     while (true) {
         Vpipeline_tb___024root____VbeforeTrig_h29537b52__0(vlSelf, 
@@ -83,22 +85,38 @@ VlCoroutine Vpipeline_tb___024root___eval_initial__TOP__Vtiming__0(Vpipeline_tb_
         co_await vlSelfRef.__VtrigSched_h29537b52__0.trigger(0U, 
                                                              nullptr, 
                                                              "@(posedge pipeline_tb.clk)", 
-                                                             "pipeline_tb/pipeline_metrics.svh", 
-                                                             12);
-        vlSelfRef.pipeline_tb__DOT__total_cycles = 
-            ((IData)(1U) + vlSelfRef.pipeline_tb__DOT__total_cycles);
-        if (vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) {
-            vlSelfRef.pipeline_tb__DOT__squashes = 
-                ((IData)(1U) + vlSelfRef.pipeline_tb__DOT__squashes);
-        } else if (vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall) {
-            vlSelfRef.pipeline_tb__DOT__stalls = ((IData)(1U) 
-                                                  + vlSelfRef.pipeline_tb__DOT__stalls);
-        }
-        if ((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_pc)) {
-            vlSelfRef.pipeline_tb__DOT__insn_exe = 
-                ((IData)(1U) + vlSelfRef.pipeline_tb__DOT__insn_exe);
+                                                             "/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_metrics.svh", 
+                                                             15);
+        vlSelfRef.__Vm_traceActivity[3U] = 1U;
+        if ((1U & (~ (IData)(vlSelfRef.pipeline_tb__DOT__metrics_complete)))) {
+            vlSelfRef.pipeline_tb__DOT__total_cycles 
+                = ((IData)(1U) + vlSelfRef.pipeline_tb__DOT__total_cycles);
+            if (vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) {
+                vlSelfRef.pipeline_tb__DOT__squashes 
+                    = ((IData)(1U) + vlSelfRef.pipeline_tb__DOT__squashes);
+            } else if (vlSelfRef.pipeline_tb__DOT__dut__DOT__stall) {
+                vlSelfRef.pipeline_tb__DOT__stalls 
+                    = ((IData)(1U) + vlSelfRef.pipeline_tb__DOT__stalls);
+            }
+            if ((((~ (IData)(vlSelfRef.pipeline_tb__DOT__ecall_counted)) 
+                  & (0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc)) 
+                 & (~ (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__hold)))) {
+                vlSelfRef.pipeline_tb__DOT__insn_exe 
+                    = ((IData)(1U) + vlSelfRef.pipeline_tb__DOT__insn_exe);
+                if ((0x00000073U == vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_insn)) {
+                    vlSelfRef.pipeline_tb__DOT__ecall_counted = 1U;
+                    vlSelfRef.pipeline_tb__DOT__ecall_pc 
+                        = vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc;
+                }
+            }
+            if (((IData)(vlSelfRef.pipeline_tb__DOT__ecall_counted) 
+                 & (vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_pc 
+                    == vlSelfRef.pipeline_tb__DOT__ecall_pc))) {
+                vlSelfRef.pipeline_tb__DOT__metrics_complete = 1U;
+            }
         }
     }
+    vlSelfRef.__Vm_traceActivity[3U] = 1U;
     co_return;
 }
 
@@ -110,7 +128,7 @@ VlCoroutine Vpipeline_tb___024root___eval_initial__TOP__Vtiming__1(Vpipeline_tb_
     while (VL_LIKELY(!vlSymsp->_vm_contextp__->gotFinish())) {
         co_await vlSelfRef.__VdlySched.delay(0x00000000000003e8ULL, 
                                              nullptr, 
-                                             "pipeline_tb.sv", 
+                                             "/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb.sv", 
                                              22);
         vlSelfRef.pipeline_tb__DOT__clk = (1U & (~ (IData)(vlSelfRef.pipeline_tb__DOT__clk)));
     }
@@ -139,6 +157,10 @@ void Vpipeline_tb___024root___nba_sequent__TOP__0(Vpipeline_tb___024root* vlSelf
     // Locals
     IData/*31:0*/ __Vdly__pipeline_tb__DOT__counter;
     __Vdly__pipeline_tb__DOT__counter = 0;
+    IData/*31:0*/ __Vdly__pipeline_tb__DOT__dut__DOT__div1__DOT__qd_reg;
+    __Vdly__pipeline_tb__DOT__dut__DOT__div1__DOT__qd_reg = 0;
+    CData/*0:0*/ __Vdly__pipeline_tb__DOT__dut__DOT__mul_busy_o;
+    __Vdly__pipeline_tb__DOT__dut__DOT__mul_busy_o = 0;
     CData/*7:0*/ __VdlyVal__pipeline_tb__DOT__dut__DOT__memory1__DOT__ram__DOT__main_memory__v0;
     __VdlyVal__pipeline_tb__DOT__dut__DOT__memory1__DOT__ram__DOT__main_memory__v0 = 0;
     IData/*17:0*/ __VdlyDim0__pipeline_tb__DOT__dut__DOT__memory1__DOT__ram__DOT__main_memory__v0;
@@ -165,21 +187,104 @@ void Vpipeline_tb___024root___nba_sequent__TOP__0(Vpipeline_tb___024root* vlSelf
     __VdlySet__pipeline_tb__DOT__dut__DOT__memory1__DOT__ram__DOT__main_memory__v3 = 0;
     // Body
     __Vdly__pipeline_tb__DOT__counter = vlSelfRef.pipeline_tb__DOT__counter;
+    vlSelfRef.__Vdly__pipeline_tb__DOT__dut__DOT__div1__DOT__iter 
+        = vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__iter;
+    __Vdly__pipeline_tb__DOT__dut__DOT__mul_busy_o 
+        = vlSelfRef.pipeline_tb__DOT__dut__DOT__mul_busy_o;
+    __Vdly__pipeline_tb__DOT__dut__DOT__div1__DOT__qd_reg 
+        = vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__qd_reg;
     __VdlySet__pipeline_tb__DOT__dut__DOT__memory1__DOT__ram__DOT__main_memory__v0 = 0U;
     __VdlySet__pipeline_tb__DOT__dut__DOT__memory1__DOT__ram__DOT__main_memory__v1 = 0U;
     __VdlySet__pipeline_tb__DOT__dut__DOT__memory1__DOT__ram__DOT__main_memory__v2 = 0U;
     __VdlySet__pipeline_tb__DOT__dut__DOT__memory1__DOT__ram__DOT__main_memory__v3 = 0U;
     vlSelfRef.__VdlySet__pipeline_tb__DOT__dut__DOT__register_file1__DOT__x__v0 = 0U;
     vlSelfRef.__VdlySet__pipeline_tb__DOT__dut__DOT__register_file1__DOT__x__v33 = 0U;
+    if ((0U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__state))) {
+        if (vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__start) {
+            if ((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_i)) {
+                vlSelfRef.__Vdly__pipeline_tb__DOT__dut__DOT__div1__DOT__iter = 0U;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__div3_reg 
+                    = (0x00000003ffffffffULL & ((QData)((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_mag)) 
+                                                + ((QData)((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_mag)) 
+                                                   << 1U)));
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_reg 
+                    = vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_mag;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__quo_neg 
+                    = ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__dvd_neg) 
+                       ^ (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__dvs_neg));
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__rem_neg 
+                    = vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__dvd_neg;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__part_rem = 0U;
+            }
+            if ((0U == vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_i)) {
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__div_quo = 0xffffffffU;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__div_rem 
+                    = vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__dividend_i;
+            } else {
+                __Vdly__pipeline_tb__DOT__dut__DOT__div1__DOT__qd_reg 
+                    = ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__dvd_neg)
+                        ? (- vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__dividend_i)
+                        : vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__dividend_i);
+            }
+        }
+    } else {
+        if ((1U != (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__state))) {
+            if ((2U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__state))) {
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__div_rem 
+                    = ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__rem_neg)
+                        ? (- vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__part_rem)
+                        : vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__part_rem);
+            }
+        }
+        if ((1U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__state))) {
+            vlSelfRef.__Vdly__pipeline_tb__DOT__dut__DOT__div1__DOT__iter 
+                = (0x0000000fU & ((IData)(1U) + (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__iter)));
+            __Vdly__pipeline_tb__DOT__dut__DOT__div1__DOT__qd_reg 
+                = ((vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__qd_reg 
+                    << 2U) | ((2U & ((~ (IData)((vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__s2 
+                                                 >> 0x00000022U))) 
+                                     << 1U)) | (1U 
+                                                & (~ 
+                                                   ((IData)(
+                                                            (vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__s3 
+                                                             >> 0x00000022U)) 
+                                                    & ((~ (IData)(
+                                                                  (vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__s2 
+                                                                   >> 0x00000022U))) 
+                                                       | (IData)(
+                                                                 (vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__s1 
+                                                                  >> 0x00000022U))))))));
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__part_rem 
+                = ((1U & (IData)((vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__s3 
+                                  >> 0x00000022U)))
+                    ? ((1U & (IData)((vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__s2 
+                                      >> 0x00000022U)))
+                        ? ((1U & (IData)((vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__s1 
+                                          >> 0x00000022U)))
+                            ? (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__trial)
+                            : (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__s1))
+                        : (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__s2))
+                    : (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__s3));
+        } else if ((2U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__state))) {
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__div_quo 
+                = ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__quo_neg)
+                    ? (- vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__qd_reg)
+                    : vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__qd_reg);
+        }
+    }
     if (vlSelfRef.pipeline_tb__DOT__rst) {
         vlSelfRef.__VdlySet__pipeline_tb__DOT__dut__DOT__register_file1__DOT__x__v0 = 1U;
+        __Vdly__pipeline_tb__DOT__dut__DOT__mul_busy_o = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__mul_done = 0U;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__fetch1__DOT__pc = 0x01000000U;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_data = 0U;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_funct3 = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__op_mul = 0U;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_alu_res = 0U;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_wbsel = 0U;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_imm = 0U;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_pc = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__product_q = 0ULL;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_rs2data = 0U;
     } else {
         if (((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_regwren) 
@@ -190,7 +295,14 @@ void Vpipeline_tb___024root___nba_sequent__TOP__0(Vpipeline_tb___024root* vlSelf
                 = vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_rd;
             vlSelfRef.__VdlySet__pipeline_tb__DOT__dut__DOT__register_file1__DOT__x__v33 = 1U;
         }
-        if ((1U & (~ (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall)))) {
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__mul_done = 0U;
+        if (vlSelfRef.pipeline_tb__DOT__dut__DOT__mul_busy_o) {
+            __Vdly__pipeline_tb__DOT__dut__DOT__mul_busy_o = 0U;
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__mul_done = 1U;
+        } else if (vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__start_i) {
+            __Vdly__pipeline_tb__DOT__dut__DOT__mul_busy_o = 1U;
+        }
+        if ((1U & (~ (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__stall)))) {
             vlSelfRef.pipeline_tb__DOT__dut__DOT__fetch1__DOT__pc 
                 = ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush)
                     ? vlSelfRef.pipeline_tb__DOT__dut__DOT__fetch1__DOT__next_pc_i
@@ -200,6 +312,11 @@ void Vpipeline_tb___024root___nba_sequent__TOP__0(Vpipeline_tb___024root* vlSelf
             = vlSelfRef.pipeline_tb__DOT__dut__DOT__m_data_o;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_funct3 
             = vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3;
+        if (((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__start_i) 
+             & (~ (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__mul_busy_o)))) {
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__op_mul 
+                = vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3;
+        }
         vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_alu_res 
             = vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_alu_res;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_wbsel 
@@ -208,8 +325,11 @@ void Vpipeline_tb___024root___nba_sequent__TOP__0(Vpipeline_tb___024root* vlSelf
             = vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_imm;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_pc 
             = vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_pc;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__product_q 
+            = VL_MULS_QQQ(64, VL_EXTENDS_QQ(64,33, vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__rs1_q), 
+                          VL_EXTENDS_QQ(64,33, vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__rs2_q));
         vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_rs2data 
-            = vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass_rs2_data;
+            = vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_i;
     }
     if (vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_memwren) {
         if ((1U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__memory1__DOT__con_to_mem_bytelane))) {
@@ -257,19 +377,40 @@ void Vpipeline_tb___024root___nba_sequent__TOP__0(Vpipeline_tb___024root* vlSelf
         vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_wbsel = 0U;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_imm = 0U;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_pc = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__rs1_q = 0ULL;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__rs2_q = 0ULL;
     } else {
         vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_alu_res 
-            = vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__res_o;
+            = vlSelfRef.pipeline_tb__DOT__dut__DOT__e_res;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_wbsel 
             = vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_wbsel;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_imm 
             = vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_imm;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_pc 
             = vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc;
+        if (((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__start_i) 
+             & (~ (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__mul_busy_o)))) {
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__rs1_q 
+                = (((QData)((IData)(((vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__dividend_i 
+                                      >> 0x0000001fU) 
+                                     & (0x002fU >> 
+                                        ((IData)(1U) 
+                                         + ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3) 
+                                            << 1U)))))) 
+                    << 0x00000020U) | (QData)((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__dividend_i)));
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__rs2_q 
+                = (((QData)((IData)(((vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_i 
+                                      >> 0x0000001fU) 
+                                     & (0x002fU >> 
+                                        ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3) 
+                                         << 1U))))) 
+                    << 0x00000020U) | (QData)((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_i)));
+        }
     }
     vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_memren 
         = ((1U & (~ (IData)(vlSelfRef.pipeline_tb__DOT__rst))) 
-           && (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_memren));
+           && ((~ (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__hold)) 
+               & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_memren)));
     if (__VdlySet__pipeline_tb__DOT__dut__DOT__memory1__DOT__ram__DOT__main_memory__v0) {
         vlSelfRef.pipeline_tb__DOT__dut__DOT__memory1__DOT__ram__DOT__main_memory[__VdlyDim0__pipeline_tb__DOT__dut__DOT__memory1__DOT__ram__DOT__main_memory__v0] 
             = ((0xffffff00U & vlSelfRef.pipeline_tb__DOT__dut__DOT__memory1__DOT__ram__DOT__main_memory
@@ -297,16 +438,26 @@ void Vpipeline_tb___024root___nba_sequent__TOP__0(Vpipeline_tb___024root* vlSelf
                | ((IData)(__VdlyVal__pipeline_tb__DOT__dut__DOT__memory1__DOT__ram__DOT__main_memory__v3) 
                   << 0x00000018U));
     }
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__qd_reg 
+        = __Vdly__pipeline_tb__DOT__dut__DOT__div1__DOT__qd_reg;
     vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_memwren 
         = ((1U & (~ (IData)(vlSelfRef.pipeline_tb__DOT__rst))) 
-           && (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_memwren));
+           && ((~ (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__hold)) 
+               & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_memwren)));
     vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_regwren 
         = ((1U & (~ (IData)(vlSelfRef.pipeline_tb__DOT__rst))) 
            && (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_regwren));
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__mul_busy_o 
+        = __Vdly__pipeline_tb__DOT__dut__DOT__mul_busy_o;
     vlSelfRef.pipeline_tb__DOT__dut__DOT__memory1__DOT__con_to_mem_data = 0U;
     vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_regwren 
         = ((1U & (~ (IData)(vlSelfRef.pipeline_tb__DOT__rst))) 
-           && (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_regwren));
+           && ((~ (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__hold)) 
+               & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_regwren)));
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__trial 
+        = (((QData)((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__part_rem)) 
+            << 2U) | (QData)((IData)((vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__qd_reg 
+                                      >> 0x0000001eU))));
     vlSelfRef.pipeline_tb__DOT__dut__DOT__memory1__DOT__con_to_mem_bytelane = 0U;
     if (vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_memwren) {
         if ((0U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_funct3))) {
@@ -346,6 +497,126 @@ void Vpipeline_tb___024root___nba_sequent__TOP__0(Vpipeline_tb___024root* vlSelf
                 ? vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_imm
                 : (((IData)(4U) + vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_pc) 
                    & (- (IData)((2U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_wbsel)))))));
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__s1 
+        = (0x00000007ffffffffULL & (vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__trial 
+                                    - (QData)((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_reg))));
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__s2 
+        = (0x00000007ffffffffULL & (vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__trial 
+                                    - ((QData)((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_reg)) 
+                                       << 1U)));
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__s3 
+        = (0x00000007ffffffffULL & (vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__trial 
+                                    - vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__div3_reg));
+}
+
+void Vpipeline_tb___024root___nba_sequent__TOP__1(Vpipeline_tb___024root* vlSelf) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vpipeline_tb___024root___nba_sequent__TOP__1\n"); );
+    Vpipeline_tb__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    auto& vlSelfRef = std::ref(*vlSelf).get();
+    // Locals
+    CData/*1:0*/ __Vdly__pipeline_tb__DOT__dut__DOT__div1__DOT__state;
+    __Vdly__pipeline_tb__DOT__dut__DOT__div1__DOT__state = 0;
+    // Body
+    __Vdly__pipeline_tb__DOT__dut__DOT__div1__DOT__state 
+        = vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__state;
+    if (vlSelfRef.pipeline_tb__DOT__rst) {
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2sel = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_mul_en = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_shamt = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel = 0U;
+        __Vdly__pipeline_tb__DOT__dut__DOT__div1__DOT__state = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__div_busy_o = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__div_done = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__divzero_o = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs1sel = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_immsel = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs1data = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct7 = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2data = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_wbsel = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_imm = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3 = 0U;
+    } else {
+        if ((1U & ((~ (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__hold)) 
+                   | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush)))) {
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2sel 
+                = ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
+                       | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) 
+                   & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__c_rs2sel));
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_mul_en 
+                = ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
+                       | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) 
+                   & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__c_mul_en));
+            if (((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
+                 | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) {
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_shamt = 0U;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel = 0U;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs1data = 0U;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct7 = 0U;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2data = 0U;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_wbsel = 0U;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_imm = 0U;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3 = 0U;
+            } else {
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_shamt 
+                    = (0x0000001fU & vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__dx_imm_i);
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel 
+                    = vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs1data 
+                    = vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__dx_rs1data_i;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct7 
+                    = (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                       >> 0x00000019U);
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2data 
+                    = ((((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_rd) 
+                         == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__rs2_o)) 
+                        & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__mw_open))
+                        ? vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__datawb_i
+                        : vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                       [vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__rs2_o]);
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_wbsel 
+                    = vlSelfRef.pipeline_tb__DOT__dut__DOT__c_wbsel;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_imm 
+                    = vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__dx_imm_i;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3 
+                    = (7U & (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                             >> 0x0000000cU));
+            }
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs1sel 
+                = ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
+                       | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) 
+                   & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__c_rs1sel));
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_immsel 
+                = (1U & ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
+                             | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) 
+                         & (~ (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_8))));
+        }
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__div_done = 0U;
+        if ((0U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__state))) {
+            if (vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__start) {
+                if ((0U == vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_i)) {
+                    vlSelfRef.pipeline_tb__DOT__dut__DOT__divzero_o = 1U;
+                    vlSelfRef.pipeline_tb__DOT__dut__DOT__div_done = 1U;
+                } else {
+                    vlSelfRef.pipeline_tb__DOT__dut__DOT__divzero_o = 0U;
+                    vlSelfRef.pipeline_tb__DOT__dut__DOT__div_busy_o = 1U;
+                    __Vdly__pipeline_tb__DOT__dut__DOT__div1__DOT__state = 1U;
+                }
+            }
+        } else if ((1U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__state))) {
+            if ((0x0fU == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__iter))) {
+                __Vdly__pipeline_tb__DOT__dut__DOT__div1__DOT__state = 2U;
+            }
+        } else {
+            if ((2U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__state))) {
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__div_busy_o = 0U;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__div_done = 1U;
+            }
+            __Vdly__pipeline_tb__DOT__dut__DOT__div1__DOT__state = 0U;
+        }
+    }
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__state 
+        = __Vdly__pipeline_tb__DOT__dut__DOT__div1__DOT__state;
 }
 
 void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf) {
@@ -381,8 +652,14 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
     __Vtask_pipeline_tb__DOT__expect_reg__9__reg_number = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__9__expected_value;
     __Vtask_pipeline_tb__DOT__expect_reg__9__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__10__count;
-    __Vtask_pipeline_tb__DOT__require_event__10__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__10__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__10__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__10__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__10__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__11__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__11__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__11__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__11__expected_value = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__12__reg_number;
     __Vtask_pipeline_tb__DOT__expect_reg__12__reg_number = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__12__expected_value;
@@ -405,8 +682,14 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
     __Vtask_pipeline_tb__DOT__expect_reg__18__reg_number = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__18__expected_value;
     __Vtask_pipeline_tb__DOT__expect_reg__18__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__19__count;
-    __Vtask_pipeline_tb__DOT__require_event__19__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__19__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__19__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__19__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__19__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__20__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__20__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__20__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__20__expected_value = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__21__reg_number;
     __Vtask_pipeline_tb__DOT__expect_reg__21__reg_number = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__21__expected_value;
@@ -419,8 +702,10 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
     __Vtask_pipeline_tb__DOT__expect_reg__23__reg_number = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__23__expected_value;
     __Vtask_pipeline_tb__DOT__expect_reg__23__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__24__count;
-    __Vtask_pipeline_tb__DOT__require_event__24__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__24__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__24__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__24__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__24__expected_value = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__26__reg_number;
     __Vtask_pipeline_tb__DOT__expect_reg__26__reg_number = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__26__expected_value;
@@ -429,16 +714,16 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
     __Vtask_pipeline_tb__DOT__expect_reg__27__reg_number = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__27__expected_value;
     __Vtask_pipeline_tb__DOT__expect_reg__27__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__28__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__28__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__28__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__28__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__29__count;
-    __Vtask_pipeline_tb__DOT__require_event__29__count = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__30__count;
-    __Vtask_pipeline_tb__DOT__require_event__30__count = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__31__count;
-    __Vtask_pipeline_tb__DOT__require_event__31__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__28__count;
+    __Vtask_pipeline_tb__DOT__require_event__28__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__30__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__30__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__30__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__30__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__31__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__31__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__31__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__31__expected_value = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__32__count;
     __Vtask_pipeline_tb__DOT__require_event__32__count = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__34__reg_number;
@@ -453,135 +738,183 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
     __Vtask_pipeline_tb__DOT__expect_reg__36__reg_number = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__36__expected_value;
     __Vtask_pipeline_tb__DOT__expect_reg__36__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__37__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__37__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__37__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__37__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__38__count;
-    __Vtask_pipeline_tb__DOT__require_event__38__count = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__39__count;
-    __Vtask_pipeline_tb__DOT__require_event__39__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__37__count;
+    __Vtask_pipeline_tb__DOT__require_event__37__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__39__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__39__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__39__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__39__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__40__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__40__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__40__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__40__expected_value = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__41__reg_number;
     __Vtask_pipeline_tb__DOT__expect_reg__41__reg_number = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__41__expected_value;
     __Vtask_pipeline_tb__DOT__expect_reg__41__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__42__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__42__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__42__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__42__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__43__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__43__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__43__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__43__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__42__count;
+    __Vtask_pipeline_tb__DOT__require_event__42__count = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__44__reg_number;
     __Vtask_pipeline_tb__DOT__expect_reg__44__reg_number = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__44__expected_value;
     __Vtask_pipeline_tb__DOT__expect_reg__44__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__45__count;
-    __Vtask_pipeline_tb__DOT__require_event__45__count = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__46__count;
-    __Vtask_pipeline_tb__DOT__require_event__46__count = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__48__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__48__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__48__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__48__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__49__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__49__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__49__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__49__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__50__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__50__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__50__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__50__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__51__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__51__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__51__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__51__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__52__count;
-    __Vtask_pipeline_tb__DOT__require_event__52__count = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__53__count;
-    __Vtask_pipeline_tb__DOT__require_event__53__count = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__54__count;
-    __Vtask_pipeline_tb__DOT__require_event__54__count = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__56__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__56__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__56__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__56__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__57__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__57__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__57__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__57__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__58__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__58__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__58__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__58__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__45__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__45__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__45__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__45__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__46__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__46__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__46__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__46__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__47__count;
+    __Vtask_pipeline_tb__DOT__require_event__47__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__48__count;
+    __Vtask_pipeline_tb__DOT__require_event__48__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__49__count;
+    __Vtask_pipeline_tb__DOT__require_event__49__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__50__count;
+    __Vtask_pipeline_tb__DOT__require_event__50__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__52__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__52__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__52__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__52__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__53__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__53__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__53__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__53__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__54__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__54__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__54__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__54__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__55__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__55__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__55__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__55__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__56__count;
+    __Vtask_pipeline_tb__DOT__require_event__56__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__57__count;
+    __Vtask_pipeline_tb__DOT__require_event__57__count = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__59__reg_number;
     __Vtask_pipeline_tb__DOT__expect_reg__59__reg_number = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__59__expected_value;
     __Vtask_pipeline_tb__DOT__expect_reg__59__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__60__count;
-    __Vtask_pipeline_tb__DOT__require_event__60__count = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__61__count;
-    __Vtask_pipeline_tb__DOT__require_event__61__count = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__63__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__63__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__63__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__63__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__64__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__64__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__64__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__64__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__65__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__65__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__65__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__65__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__60__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__60__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__60__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__60__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__61__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__61__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__61__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__61__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__62__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__62__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__62__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__62__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__63__count;
+    __Vtask_pipeline_tb__DOT__require_event__63__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__64__count;
+    __Vtask_pipeline_tb__DOT__require_event__64__count = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__66__reg_number;
     __Vtask_pipeline_tb__DOT__expect_reg__66__reg_number = 0;
     IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__66__expected_value;
     __Vtask_pipeline_tb__DOT__expect_reg__66__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__67__count;
-    __Vtask_pipeline_tb__DOT__require_event__67__count = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__68__count;
-    __Vtask_pipeline_tb__DOT__require_event__68__count = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__70__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__70__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__70__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__70__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__71__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__71__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__71__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__71__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__72__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__72__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__72__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__72__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__73__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__73__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__73__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__73__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__74__count;
-    __Vtask_pipeline_tb__DOT__require_event__74__count = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__75__count;
-    __Vtask_pipeline_tb__DOT__require_event__75__count = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__76__count;
-    __Vtask_pipeline_tb__DOT__require_event__76__count = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__78__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__78__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__78__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__78__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__79__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__79__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__79__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__79__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__80__reg_number;
-    __Vtask_pipeline_tb__DOT__expect_reg__80__reg_number = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__80__expected_value;
-    __Vtask_pipeline_tb__DOT__expect_reg__80__expected_value = 0;
-    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__81__count;
-    __Vtask_pipeline_tb__DOT__require_event__81__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__67__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__67__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__67__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__67__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__68__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__68__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__68__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__68__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__69__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__69__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__69__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__69__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__70__count;
+    __Vtask_pipeline_tb__DOT__require_event__70__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__71__count;
+    __Vtask_pipeline_tb__DOT__require_event__71__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__72__count;
+    __Vtask_pipeline_tb__DOT__require_event__72__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__74__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__74__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__74__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__74__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__75__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__75__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__75__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__75__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__76__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__76__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__76__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__76__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__77__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__77__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__77__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__77__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__78__count;
+    __Vtask_pipeline_tb__DOT__require_event__78__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__79__count;
+    __Vtask_pipeline_tb__DOT__require_event__79__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__81__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__81__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__81__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__81__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__82__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__82__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__82__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__82__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__83__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__83__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__83__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__83__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__84__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__84__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__84__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__84__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__85__count;
+    __Vtask_pipeline_tb__DOT__require_event__85__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__86__count;
+    __Vtask_pipeline_tb__DOT__require_event__86__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__88__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__88__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__88__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__88__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__89__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__89__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__89__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__89__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__90__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__90__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__90__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__90__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__91__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__91__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__91__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__91__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__92__count;
+    __Vtask_pipeline_tb__DOT__require_event__92__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__93__count;
+    __Vtask_pipeline_tb__DOT__require_event__93__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__94__count;
+    __Vtask_pipeline_tb__DOT__require_event__94__count = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__96__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__96__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__96__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__96__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__97__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__97__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__97__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__97__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__98__reg_number;
+    __Vtask_pipeline_tb__DOT__expect_reg__98__reg_number = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__expect_reg__98__expected_value;
+    __Vtask_pipeline_tb__DOT__expect_reg__98__expected_value = 0;
+    IData/*31:0*/ __Vtask_pipeline_tb__DOT__require_event__99__count;
+    __Vtask_pipeline_tb__DOT__require_event__99__count = 0;
     // Body
     if ((1U & (~ (IData)(vlSelfRef.pipeline_tb__DOT__rst)))) {
-        if (((0x00000073U == vlSelfRef.pipeline_tb__DOT__dut__DOT__f_insn) 
+        if (((0x00000073U == vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_insn) 
              & (0U == vlSelfRef.pipeline_tb__DOT__ecall_delay_cnt))) {
             vlSelfRef.pipeline_tb__DOT__ecall_delay_cnt = 5U;
         } else if (VL_LTS_III(32, 1U, vlSelfRef.pipeline_tb__DOT__ecall_delay_cnt)) {
@@ -602,7 +935,7 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
                                  [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__2__reg_number)]
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__2__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__2__reg_number
@@ -617,7 +950,7 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
                                  [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__3__reg_number)]
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__3__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__3__reg_number
@@ -632,7 +965,7 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
                                  [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__4__reg_number)]
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__4__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__4__reg_number
@@ -647,7 +980,7 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
                                  [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__5__reg_number)]
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__5__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__5__reg_number
@@ -662,7 +995,7 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
                                  [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__6__reg_number)]
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__6__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__6__reg_number
@@ -672,7 +1005,7 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
                     VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:46: Assertion failed in %m: FAIL: Basic pipeline had %0d stalls\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_basic_pipeline", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,vlSelfRef.pipeline_tb__DOT__stalls);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 46, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 46, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: No unnecessary stalls\n",0);
                 }
@@ -680,69 +1013,321 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
                     VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:60: Assertion failed in %m: FAIL: Basic pipeline had %0d squashes\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_basic_pipeline", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,vlSelfRef.pipeline_tb__DOT__squashes);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 60, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 60, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: No unnecessary squashes\n",0);
                 }
-            } else if (VL_UNLIKELY((("mx-bypass-rs1-alu"s 
-                                     == vlSelfRef.pipeline_tb__DOT__test_case)))) {
-                VL_WRITEF_NX("\n===========================================\n       MX RS1 ALU FORWARDING CHECK\n===========================================\n",0);
-                __Vtask_pipeline_tb__DOT__expect_reg__8__expected_value = 0x0000000aU;
+            } else if (VL_UNLIKELY((("div-ops"s == vlSelfRef.pipeline_tb__DOT__test_case)))) {
+                VL_WRITEF_NX("\n===========================================\n       DIVISION OPERATIONS CHECK\n===========================================\n",0);
+                __Vtask_pipeline_tb__DOT__expect_reg__8__expected_value = 0xffffff9cU;
                 __Vtask_pipeline_tb__DOT__expect_reg__8__reg_number = 1U;
-                if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[1U])))) {
+                if (VL_UNLIKELY(((0xffffff9cU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[1U])))) {
                     VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__8__reg_number
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
                                  [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__8__reg_number)]
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__8__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__8__reg_number
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__8__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__expect_reg__9__expected_value = 0x0000001eU;
+                __Vtask_pipeline_tb__DOT__expect_reg__9__expected_value = 7U;
                 __Vtask_pipeline_tb__DOT__expect_reg__9__reg_number = 2U;
-                if (VL_UNLIKELY(((0x0000001eU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[2U])))) {
+                if (VL_UNLIKELY(((7U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[2U])))) {
                     VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__9__reg_number
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
                                  [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__9__reg_number)]
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__9__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__9__reg_number
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__9__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__require_event__10__count 
-                    = vlSelfRef.pipeline_tb__DOT__mx_rs1_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__10__name = "X/M -> Execute RS1 forwarding"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__10__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                __Vtask_pipeline_tb__DOT__expect_reg__10__expected_value = 0xfffffff2U;
+                __Vtask_pipeline_tb__DOT__expect_reg__10__reg_number = 3U;
+                if (VL_UNLIKELY(((0xfffffff2U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__10__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__10__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__10__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__10__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__10__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__10__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__11__expected_value = 0x24924916U;
+                __Vtask_pipeline_tb__DOT__expect_reg__11__reg_number = 4U;
+                if (VL_UNLIKELY(((0x24924916U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[4U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__11__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__11__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__11__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__11__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__11__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__12__expected_value = 0xfffffffeU;
+                __Vtask_pipeline_tb__DOT__expect_reg__12__reg_number = 5U;
+                if (VL_UNLIKELY(((0xfffffffeU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[5U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__12__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__12__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__12__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__12__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__12__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__13__expected_value = 2U;
+                __Vtask_pipeline_tb__DOT__expect_reg__13__reg_number = 6U;
+                if (VL_UNLIKELY(((2U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[6U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__13__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__13__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__13__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__13__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__13__expected_value);
+                }
+                if (VL_UNLIKELY(((7U != vlSelfRef.pipeline_tb__DOT__insn_exe)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:87: Assertion failed in %m: FAIL: Expected 7 executed instructions, got %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_div_ops", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,vlSelfRef.pipeline_tb__DOT__insn_exe);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 87, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: Counted all 7 program instructions\n",0);
+                }
+                __Vtask_pipeline_tb__DOT__require_event__14__count 
+                    = vlSelfRef.pipeline_tb__DOT__stall_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__14__name = "Divider-induced pipeline stall"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__14__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__14__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__10__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__10__count);
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__14__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__14__count);
+                }
+            } else if (VL_UNLIKELY(((("mat-inv"s == vlSelfRef.pipeline_tb__DOT__test_case) 
+                                     | ("mat-inv-softdiv"s 
+                                        == vlSelfRef.pipeline_tb__DOT__test_case))))) {
+                VL_WRITEF_NX("\n===========================================\n       MATRIX INVERSION CHECK\n===========================================\n",0);
+                __Vtask_pipeline_tb__DOT__expect_reg__16__expected_value = 0x00000038U;
+                __Vtask_pipeline_tb__DOT__expect_reg__16__reg_number = 4U;
+                if (VL_UNLIKELY(((0x00000038U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[4U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__16__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__16__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__16__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__16__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__16__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__17__expected_value = 4U;
+                __Vtask_pipeline_tb__DOT__expect_reg__17__reg_number = 5U;
+                if (VL_UNLIKELY(((4U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[5U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__17__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__17__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__17__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__17__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__17__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__18__expected_value = 0xffffffe6U;
+                __Vtask_pipeline_tb__DOT__expect_reg__18__reg_number = 6U;
+                if (VL_UNLIKELY(((0xffffffe6U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[6U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__18__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__18__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__18__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__18__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__18__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__19__expected_value = 0xffffffebU;
+                __Vtask_pipeline_tb__DOT__expect_reg__19__reg_number = 0x0000000aU;
+                if (VL_UNLIKELY(((0xffffffebU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[10U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__19__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__19__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__19__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__19__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__19__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__20__expected_value = 0x00000020U;
+                __Vtask_pipeline_tb__DOT__expect_reg__20__reg_number = 0x0000000bU;
+                if (VL_UNLIKELY(((0x00000020U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[11U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__20__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__20__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__20__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__20__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__20__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__21__expected_value = 4U;
+                __Vtask_pipeline_tb__DOT__expect_reg__21__reg_number = 0x0000000cU;
+                if (VL_UNLIKELY(((4U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[12U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__21__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__21__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__21__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__21__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__21__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__22__expected_value = 0xfffffff1U;
+                __Vtask_pipeline_tb__DOT__expect_reg__22__reg_number = 0x00000010U;
+                if (VL_UNLIKELY(((0xfffffff1U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[16U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__22__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__22__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__22__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__22__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__22__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__23__expected_value = 0xffffffe7U;
+                __Vtask_pipeline_tb__DOT__expect_reg__23__reg_number = 0x00000011U;
+                if (VL_UNLIKELY(((0xffffffe7U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[17U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__23__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__23__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__23__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__23__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__23__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__24__expected_value = 0x00000022U;
+                __Vtask_pipeline_tb__DOT__expect_reg__24__reg_number = 0x00000012U;
+                if (VL_UNLIKELY(((0x00000022U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[18U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__24__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__24__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__24__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__24__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__24__expected_value);
+                }
+            } else if (VL_UNLIKELY((("mx-bypass-rs1-alu"s 
+                                     == vlSelfRef.pipeline_tb__DOT__test_case)))) {
+                VL_WRITEF_NX("\n===========================================\n       MX RS1 ALU FORWARDING CHECK\n===========================================\n",0);
+                __Vtask_pipeline_tb__DOT__expect_reg__26__expected_value = 0x0000000aU;
+                __Vtask_pipeline_tb__DOT__expect_reg__26__reg_number = 1U;
+                if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[1U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__26__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__26__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__26__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__26__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__26__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__27__expected_value = 0x0000001eU;
+                __Vtask_pipeline_tb__DOT__expect_reg__27__reg_number = 2U;
+                if (VL_UNLIKELY(((0x0000001eU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[2U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__27__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__27__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__27__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__27__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__27__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__require_event__28__count 
+                    = vlSelfRef.pipeline_tb__DOT__mx_rs1_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__28__name = "X/M -> Execute RS1 forwarding"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__28__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__28__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__28__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__28__count);
                 }
                 if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__stalls)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:101: Assertion failed in %m: FAIL: MX ALU forwarding caused %0d stall(s)\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs1_alu", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:143: Assertion failed in %m: FAIL: MX ALU forwarding caused %0d stall(s)\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs1_alu", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,vlSelfRef.pipeline_tb__DOT__stalls);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 101, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 143, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: No unnecessary stalls\n",0);
                 }
                 if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__squashes)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:118: Assertion failed in %m: FAIL: MX RS1 test had %0d squash(es)\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs1_alu", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:160: Assertion failed in %m: FAIL: MX RS1 test had %0d squash(es)\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs1_alu", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,vlSelfRef.pipeline_tb__DOT__squashes);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 118, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 160, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: No unnecessary squashes\n",0);
                 }
@@ -750,337 +1335,67 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
             } else if (VL_UNLIKELY((("mx-bypass-rs2-alu"s 
                                      == vlSelfRef.pipeline_tb__DOT__test_case)))) {
                 VL_WRITEF_NX("       MX RS2 ALU FORWARDING CHECK\n",0);
-                __Vtask_pipeline_tb__DOT__expect_reg__12__expected_value = 0x0000000aU;
-                __Vtask_pipeline_tb__DOT__expect_reg__12__reg_number = 1U;
+                __Vtask_pipeline_tb__DOT__expect_reg__30__expected_value = 0x0000000aU;
+                __Vtask_pipeline_tb__DOT__expect_reg__30__reg_number = 1U;
                 if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[1U])))) {
                     VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__12__reg_number
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__30__reg_number
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__12__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__12__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__30__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__30__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__12__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__12__expected_value);
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__30__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__30__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__expect_reg__13__expected_value = 0x0000000aU;
-                __Vtask_pipeline_tb__DOT__expect_reg__13__reg_number = 3U;
+                __Vtask_pipeline_tb__DOT__expect_reg__31__expected_value = 0x0000000aU;
+                __Vtask_pipeline_tb__DOT__expect_reg__31__reg_number = 3U;
                 if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
                     VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__13__reg_number
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__31__reg_number
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__13__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__13__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__31__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__31__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__13__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__13__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__require_event__14__count 
-                    = vlSelfRef.pipeline_tb__DOT__mx_rs2_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__14__name = "X/M -> Execute RS2 forwarding"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__14__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__14__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__14__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__14__count);
-                }
-                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__stalls)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:442: Assertion failed in %m: FAIL: MX RS2 forwarding had %0d unnecessary stalls\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs2_alu", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,vlSelfRef.pipeline_tb__DOT__stalls);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 442, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: No unnecessary stalls\n",0);
-                }
-                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__squashes)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:448: Assertion failed in %m: FAIL: MX RS2 test had %0d unexpected squashes\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs2_alu", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,vlSelfRef.pipeline_tb__DOT__squashes);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 448, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: No unnecessary squashes\n",0);
-                }
-                VL_WRITEF_NX("PASS: X/M -> Execute RS2 ALU forwarding works\n",0);
-            } else if (VL_UNLIKELY((("wx-bypass-rs1-alu"s 
-                                     == vlSelfRef.pipeline_tb__DOT__test_case)))) {
-                __Vtask_pipeline_tb__DOT__expect_reg__16__expected_value = 0x0000000aU;
-                __Vtask_pipeline_tb__DOT__expect_reg__16__reg_number = 1U;
-                if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[1U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__16__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__16__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__16__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__16__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__16__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__expect_reg__17__expected_value = 0x00000014U;
-                __Vtask_pipeline_tb__DOT__expect_reg__17__reg_number = 2U;
-                if (VL_UNLIKELY(((0x00000014U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[2U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__17__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__17__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__17__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__17__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__17__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__expect_reg__18__expected_value = 0x00000028U;
-                __Vtask_pipeline_tb__DOT__expect_reg__18__reg_number = 3U;
-                if (VL_UNLIKELY(((0x00000028U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__18__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__18__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__18__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__18__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__18__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__require_event__19__count 
-                    = vlSelfRef.pipeline_tb__DOT__wx_rs1_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__19__name = "M/WB -> Execute RS1 forwarding"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__19__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__19__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__19__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__19__count);
-                }
-                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__stalls)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:143: Assertion failed in %m: FAIL: WX RS1 forwarding had %0d unnecessary stalls\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs1_alu", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,vlSelfRef.pipeline_tb__DOT__stalls);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 143, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: No unnecessary stalls\n",0);
-                }
-                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__squashes)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:149: Assertion failed in %m: FAIL: WX RS1 test had %0d unexpected squashes\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs1_alu", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,vlSelfRef.pipeline_tb__DOT__squashes);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 149, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: No unnecessary squashes\n",0);
-                }
-                VL_WRITEF_NX("PASS: M/WB -> Execute RS1 ALU forwarding works\n",0);
-            } else if (VL_UNLIKELY((("wx-bypass-rs2-alu"s 
-                                     == vlSelfRef.pipeline_tb__DOT__test_case)))) {
-                __Vtask_pipeline_tb__DOT__expect_reg__21__expected_value = 0x0000000aU;
-                __Vtask_pipeline_tb__DOT__expect_reg__21__reg_number = 1U;
-                if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[1U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__21__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__21__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__21__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__21__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__21__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__expect_reg__22__expected_value = 0x00000014U;
-                __Vtask_pipeline_tb__DOT__expect_reg__22__reg_number = 2U;
-                if (VL_UNLIKELY(((0x00000014U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[2U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__22__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__22__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__22__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__22__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__22__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__expect_reg__23__expected_value = 0x0000000aU;
-                __Vtask_pipeline_tb__DOT__expect_reg__23__reg_number = 3U;
-                if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__23__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__23__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__23__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__23__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__23__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__require_event__24__count 
-                    = vlSelfRef.pipeline_tb__DOT__wx_rs2_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__24__name = "M/WB -> Execute RS2 forwarding"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__24__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__24__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__24__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__24__count);
-                }
-                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__stalls)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:169: Assertion failed in %m: FAIL: WX RS2 forwarding had %0d unnecessary stalls\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs2_alu", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,vlSelfRef.pipeline_tb__DOT__stalls);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 169, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: No unnecessary stalls\n",0);
-                }
-                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__squashes)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:174: Assertion failed in %m: FAIL: WX RS2 test had %0d unexpected squashes\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs2_alu", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,vlSelfRef.pipeline_tb__DOT__squashes);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 174, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: No unnecessary squashes\n",0);
-                }
-                VL_WRITEF_NX("PASS: M/WB -> Execute RS2 ALU forwarding works\n",0);
-            } else if (VL_UNLIKELY((("load-use-stall"s 
-                                     == vlSelfRef.pipeline_tb__DOT__test_case)))) {
-                __Vtask_pipeline_tb__DOT__expect_reg__26__expected_value = 0x0000000aU;
-                __Vtask_pipeline_tb__DOT__expect_reg__26__reg_number = 3U;
-                if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__26__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__26__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__26__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__26__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__26__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__expect_reg__27__expected_value = 0x0000000aU;
-                __Vtask_pipeline_tb__DOT__expect_reg__27__reg_number = 4U;
-                if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[4U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__27__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__27__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__27__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__27__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__27__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__expect_reg__28__expected_value = 0x0000000aU;
-                __Vtask_pipeline_tb__DOT__expect_reg__28__reg_number = 5U;
-                if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[5U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__28__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__28__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__28__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__28__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__28__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__require_event__29__count 
-                    = vlSelfRef.pipeline_tb__DOT__load_hazard_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__29__name = "Load-use hazard detected"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__29__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__29__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__29__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__29__count);
-                }
-                __Vtask_pipeline_tb__DOT__require_event__30__count 
-                    = vlSelfRef.pipeline_tb__DOT__stall_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__30__name = "Pipeline stall"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__30__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__30__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__30__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__30__count);
-                }
-                __Vtask_pipeline_tb__DOT__require_event__31__count 
-                    = vlSelfRef.pipeline_tb__DOT__load_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__31__name = "Memory load"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__31__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__31__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__31__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__31__count);
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__31__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__31__expected_value);
                 }
                 __Vtask_pipeline_tb__DOT__require_event__32__count 
-                    = vlSelfRef.pipeline_tb__DOT__store_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__32__name = "Memory store"s;
+                    = vlSelfRef.pipeline_tb__DOT__mx_rs2_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__32__name = "X/M -> Execute RS2 forwarding"s;
                 if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__32__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__32__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
                                  , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__32__name)
                                  , '~',32,__Vtask_pipeline_tb__DOT__require_event__32__count);
                 }
-                if (VL_UNLIKELY(((1U != vlSelfRef.pipeline_tb__DOT__stall_events)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:195: Assertion failed in %m: FAIL: Expected 1 load-use stall, got %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_load_use_stall", 'T',-9
+                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__stalls)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:488: Assertion failed in %m: FAIL: MX RS2 forwarding had %0d unnecessary stalls\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs2_alu", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,vlSelfRef.pipeline_tb__DOT__stall_events);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 195, "", false);
+                                 , '~',32,vlSelfRef.pipeline_tb__DOT__stalls);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 488, "", false);
                 } else {
-                    VL_WRITEF_NX("PASS: Exactly one load-use stall occurred\n",0);
+                    VL_WRITEF_NX("PASS: No unnecessary stalls\n",0);
                 }
                 if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__squashes)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:200: Assertion failed in %m: FAIL: Load-use test had %0d unexpected squashes\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_load_use_stall", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:494: Assertion failed in %m: FAIL: MX RS2 test had %0d unexpected squashes\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs2_alu", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,vlSelfRef.pipeline_tb__DOT__squashes);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 200, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 494, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: No unnecessary squashes\n",0);
                 }
-                VL_WRITEF_NX("PASS: Load-use hazard handling works\n",0);
-            } else if (VL_UNLIKELY((("mx-bypass-rs1-brcomp"s 
+                VL_WRITEF_NX("PASS: X/M -> Execute RS2 ALU forwarding works\n",0);
+            } else if (VL_UNLIKELY((("wx-bypass-rs1-alu"s 
                                      == vlSelfRef.pipeline_tb__DOT__test_case)))) {
                 __Vtask_pipeline_tb__DOT__expect_reg__34__expected_value = 0x0000000aU;
                 __Vtask_pipeline_tb__DOT__expect_reg__34__reg_number = 1U;
@@ -1091,7 +1406,7 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
                                  [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__34__reg_number)]
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__34__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__34__reg_number
@@ -1106,747 +1421,1014 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
                                  [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__35__reg_number)]
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__35__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__35__reg_number
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__35__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__expect_reg__36__expected_value = 0x0000001eU;
+                __Vtask_pipeline_tb__DOT__expect_reg__36__expected_value = 0x00000028U;
                 __Vtask_pipeline_tb__DOT__expect_reg__36__reg_number = 3U;
-                if (VL_UNLIKELY(((0x0000001eU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
+                if (VL_UNLIKELY(((0x00000028U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
                     VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__36__reg_number
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
                                  [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__36__reg_number)]
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__36__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__36__reg_number
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__36__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__expect_reg__37__expected_value = 0x00000028U;
-                __Vtask_pipeline_tb__DOT__expect_reg__37__reg_number = 4U;
-                if (VL_UNLIKELY(((0x00000028U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[4U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                __Vtask_pipeline_tb__DOT__require_event__37__count 
+                    = vlSelfRef.pipeline_tb__DOT__wx_rs1_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__37__name = "M/WB -> Execute RS1 forwarding"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__37__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__37__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__37__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__37__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__37__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__37__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__require_event__38__count 
-                    = vlSelfRef.pipeline_tb__DOT__mx_rs1_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__38__name = "X/M -> Branch Comparator RS1 forwarding"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__38__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__38__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__37__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__38__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__38__count);
-                }
-                __Vtask_pipeline_tb__DOT__require_event__39__count 
-                    = vlSelfRef.pipeline_tb__DOT__branch_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__39__name = "Branch reached Execute"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__39__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__39__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__39__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__39__count);
-                }
-                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__branch_taken_events)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:219: Assertion failed in %m: FAIL: Branch was incorrectly taken\n",3, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs1_brcomp", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 219, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: Branch correctly not taken\n",0);
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__37__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__37__count);
                 }
                 if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__stalls)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:224: Assertion failed in %m: FAIL: MX RS1 branch forwarding had %0d unnecessary stalls\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs1_brcomp", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:185: Assertion failed in %m: FAIL: WX RS1 forwarding had %0d unnecessary stalls\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs1_alu", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,vlSelfRef.pipeline_tb__DOT__stalls);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 224, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 185, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: No unnecessary stalls\n",0);
                 }
                 if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__squashes)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:229: Assertion failed in %m: FAIL: Non-taken branch caused %0d unexpected squashes\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs1_brcomp", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:191: Assertion failed in %m: FAIL: WX RS1 test had %0d unexpected squashes\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs1_alu", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,vlSelfRef.pipeline_tb__DOT__squashes);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 229, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 191, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: No unnecessary squashes\n",0);
                 }
-                VL_WRITEF_NX("PASS: X/M -> Branch Comparator RS1 forwarding works\n",0);
-            } else if (VL_UNLIKELY((("mx-bypass-rs2-brcomp"s 
+                VL_WRITEF_NX("PASS: M/WB -> Execute RS1 ALU forwarding works\n",0);
+            } else if (VL_UNLIKELY((("wx-bypass-rs2-alu"s 
                                      == vlSelfRef.pipeline_tb__DOT__test_case)))) {
-                __Vtask_pipeline_tb__DOT__expect_reg__41__expected_value = 0x0000000aU;
-                __Vtask_pipeline_tb__DOT__expect_reg__41__reg_number = 1U;
+                __Vtask_pipeline_tb__DOT__expect_reg__39__expected_value = 0x0000000aU;
+                __Vtask_pipeline_tb__DOT__expect_reg__39__reg_number = 1U;
                 if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[1U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__39__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__39__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__39__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__39__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__39__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__40__expected_value = 0x00000014U;
+                __Vtask_pipeline_tb__DOT__expect_reg__40__reg_number = 2U;
+                if (VL_UNLIKELY(((0x00000014U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[2U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__40__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__40__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__40__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__40__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__40__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__41__expected_value = 0x0000000aU;
+                __Vtask_pipeline_tb__DOT__expect_reg__41__reg_number = 3U;
+                if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
                     VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__41__reg_number
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
                                  [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__41__reg_number)]
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__41__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__41__reg_number
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__41__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__expect_reg__42__expected_value = 0x00000014U;
-                __Vtask_pipeline_tb__DOT__expect_reg__42__reg_number = 2U;
-                if (VL_UNLIKELY(((0x00000014U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[2U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                __Vtask_pipeline_tb__DOT__require_event__42__count 
+                    = vlSelfRef.pipeline_tb__DOT__wx_rs2_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__42__name = "M/WB -> Execute RS2 forwarding"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__42__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__42__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__42__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__42__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__42__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
                 } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__42__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__42__expected_value);
+                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__42__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__42__count);
                 }
-                __Vtask_pipeline_tb__DOT__expect_reg__43__expected_value = 0x0000001eU;
-                __Vtask_pipeline_tb__DOT__expect_reg__43__reg_number = 3U;
-                if (VL_UNLIKELY(((0x0000001eU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__stalls)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:211: Assertion failed in %m: FAIL: WX RS2 forwarding had %0d unnecessary stalls\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs2_alu", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__43__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__43__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__43__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                                 , '~',32,vlSelfRef.pipeline_tb__DOT__stalls);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 211, "", false);
                 } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__43__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__43__expected_value);
+                    VL_WRITEF_NX("PASS: No unnecessary stalls\n",0);
                 }
-                __Vtask_pipeline_tb__DOT__expect_reg__44__expected_value = 0x00000028U;
-                __Vtask_pipeline_tb__DOT__expect_reg__44__reg_number = 4U;
-                if (VL_UNLIKELY(((0x00000028U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[4U])))) {
+                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__squashes)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:216: Assertion failed in %m: FAIL: WX RS2 test had %0d unexpected squashes\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs2_alu", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,vlSelfRef.pipeline_tb__DOT__squashes);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 216, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: No unnecessary squashes\n",0);
+                }
+                VL_WRITEF_NX("PASS: M/WB -> Execute RS2 ALU forwarding works\n",0);
+            } else if (VL_UNLIKELY((("load-use-stall"s 
+                                     == vlSelfRef.pipeline_tb__DOT__test_case)))) {
+                __Vtask_pipeline_tb__DOT__expect_reg__44__expected_value = 0x0000000aU;
+                __Vtask_pipeline_tb__DOT__expect_reg__44__reg_number = 3U;
+                if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
                     VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__44__reg_number
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
                                  [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__44__reg_number)]
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__44__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__44__reg_number
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__44__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__require_event__45__count 
-                    = vlSelfRef.pipeline_tb__DOT__mx_rs2_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__45__name = "X/M -> Branch Comparator RS2 forwarding"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__45__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                __Vtask_pipeline_tb__DOT__expect_reg__45__expected_value = 0x0000000aU;
+                __Vtask_pipeline_tb__DOT__expect_reg__45__reg_number = 4U;
+                if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[4U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__45__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__45__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__45__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__45__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
-                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__45__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__45__count);
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__45__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__45__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__require_event__46__count 
-                    = vlSelfRef.pipeline_tb__DOT__branch_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__46__name = "Branch reached Execute"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__46__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                __Vtask_pipeline_tb__DOT__expect_reg__46__expected_value = 0x0000000aU;
+                __Vtask_pipeline_tb__DOT__expect_reg__46__reg_number = 5U;
+                if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[5U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__46__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__46__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__46__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__46__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__46__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__46__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__require_event__47__count 
+                    = vlSelfRef.pipeline_tb__DOT__load_hazard_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__47__name = "Load-use hazard detected"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__47__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__47__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__46__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__46__count);
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__47__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__47__count);
+                }
+                __Vtask_pipeline_tb__DOT__require_event__48__count 
+                    = vlSelfRef.pipeline_tb__DOT__stall_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__48__name = "Pipeline stall"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__48__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__48__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__48__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__48__count);
+                }
+                __Vtask_pipeline_tb__DOT__require_event__49__count 
+                    = vlSelfRef.pipeline_tb__DOT__load_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__49__name = "Memory load"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__49__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__49__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__49__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__49__count);
+                }
+                __Vtask_pipeline_tb__DOT__require_event__50__count 
+                    = vlSelfRef.pipeline_tb__DOT__store_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__50__name = "Memory store"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__50__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__50__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__50__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__50__count);
+                }
+                if (VL_UNLIKELY(((1U != vlSelfRef.pipeline_tb__DOT__stall_events)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:237: Assertion failed in %m: FAIL: Expected 1 load-use stall, got %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_load_use_stall", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,vlSelfRef.pipeline_tb__DOT__stall_events);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 237, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: Exactly one load-use stall occurred\n",0);
+                }
+                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__squashes)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:242: Assertion failed in %m: FAIL: Load-use test had %0d unexpected squashes\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_load_use_stall", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,vlSelfRef.pipeline_tb__DOT__squashes);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 242, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: No unnecessary squashes\n",0);
+                }
+                VL_WRITEF_NX("PASS: Load-use hazard handling works\n",0);
+            } else if (VL_UNLIKELY((("mx-bypass-rs1-brcomp"s 
+                                     == vlSelfRef.pipeline_tb__DOT__test_case)))) {
+                __Vtask_pipeline_tb__DOT__expect_reg__52__expected_value = 0x0000000aU;
+                __Vtask_pipeline_tb__DOT__expect_reg__52__reg_number = 1U;
+                if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[1U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__52__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__52__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__52__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__52__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__52__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__53__expected_value = 0x00000014U;
+                __Vtask_pipeline_tb__DOT__expect_reg__53__reg_number = 2U;
+                if (VL_UNLIKELY(((0x00000014U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[2U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__53__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__53__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__53__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__53__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__53__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__54__expected_value = 0x0000001eU;
+                __Vtask_pipeline_tb__DOT__expect_reg__54__reg_number = 3U;
+                if (VL_UNLIKELY(((0x0000001eU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__54__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__54__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__54__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__54__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__54__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__55__expected_value = 0x00000028U;
+                __Vtask_pipeline_tb__DOT__expect_reg__55__reg_number = 4U;
+                if (VL_UNLIKELY(((0x00000028U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[4U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__55__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__55__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__55__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__55__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__55__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__require_event__56__count 
+                    = vlSelfRef.pipeline_tb__DOT__mx_rs1_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__56__name = "X/M -> Branch Comparator RS1 forwarding"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__56__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__56__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__56__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__56__count);
+                }
+                __Vtask_pipeline_tb__DOT__require_event__57__count 
+                    = vlSelfRef.pipeline_tb__DOT__branch_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__57__name = "Branch reached Execute"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__57__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__57__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__57__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__57__count);
                 }
                 if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__branch_taken_events)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:247: Assertion failed in %m: FAIL: Branch was incorrectly taken\n",3, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs2_brcomp", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:261: Assertion failed in %m: FAIL: Branch was incorrectly taken\n",3, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs1_brcomp", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 247, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 261, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: Branch correctly not taken\n",0);
                 }
                 if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__stalls)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:252: Assertion failed in %m: FAIL: MX RS2 branch forwarding had %0d stalls\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs2_brcomp", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:266: Assertion failed in %m: FAIL: MX RS1 branch forwarding had %0d unnecessary stalls\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs1_brcomp", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,vlSelfRef.pipeline_tb__DOT__stalls);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 252, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 266, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: No unnecessary stalls\n",0);
                 }
                 if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__squashes)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:257: Assertion failed in %m: FAIL: Non-taken branch caused %0d squashes\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs2_brcomp", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:271: Assertion failed in %m: FAIL: Non-taken branch caused %0d unexpected squashes\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs1_brcomp", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,vlSelfRef.pipeline_tb__DOT__squashes);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 257, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 271, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: No unnecessary squashes\n",0);
                 }
-                VL_WRITEF_NX("PASS: X/M -> Branch Comparator RS2 forwarding works\n",0);
-            } else if (VL_UNLIKELY((("br-taken"s == vlSelfRef.pipeline_tb__DOT__test_case)))) {
-                __Vtask_pipeline_tb__DOT__expect_reg__48__expected_value = 0U;
-                __Vtask_pipeline_tb__DOT__expect_reg__48__reg_number = 3U;
-                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__48__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__48__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__48__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__48__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__48__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__expect_reg__49__expected_value = 0U;
-                __Vtask_pipeline_tb__DOT__expect_reg__49__reg_number = 4U;
-                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[4U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__49__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__49__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__49__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__49__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__49__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__expect_reg__50__expected_value = 0U;
-                __Vtask_pipeline_tb__DOT__expect_reg__50__reg_number = 5U;
-                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[5U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__50__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__50__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__50__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__50__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__50__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__expect_reg__51__expected_value = 0U;
-                __Vtask_pipeline_tb__DOT__expect_reg__51__reg_number = 6U;
-                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[6U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__51__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__51__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__51__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__51__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__51__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__require_event__52__count 
-                    = vlSelfRef.pipeline_tb__DOT__branch_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__52__name = "Branch reached Execute"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__52__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__52__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__52__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__52__count);
-                }
-                __Vtask_pipeline_tb__DOT__require_event__53__count 
-                    = vlSelfRef.pipeline_tb__DOT__branch_taken_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__53__name = "Taken branch"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__53__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__53__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__53__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__53__count);
-                }
-                __Vtask_pipeline_tb__DOT__require_event__54__count 
-                    = vlSelfRef.pipeline_tb__DOT__flush_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__54__name = "Pipeline flush"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__54__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__54__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__54__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__54__count);
-                }
-                if (VL_UNLIKELY(((1U != vlSelfRef.pipeline_tb__DOT__branch_taken_events)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:279: Assertion failed in %m: FAIL: Expected 1 taken branch, got %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_br_taken", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,vlSelfRef.pipeline_tb__DOT__branch_taken_events);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 279, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: Exactly one branch was taken\n",0);
-                }
-                if (VL_UNLIKELY(((1U != vlSelfRef.pipeline_tb__DOT__flush_events)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:284: Assertion failed in %m: FAIL: Expected 1 flush event, got %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_br_taken", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,vlSelfRef.pipeline_tb__DOT__flush_events);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 284, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: Pipeline flushed correctly\n",0);
-                }
-                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__stalls)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:289: Assertion failed in %m: FAIL: Taken branch caused %0d unexpected stalls\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_br_taken", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,vlSelfRef.pipeline_tb__DOT__stalls);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 289, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: No unnecessary stalls\n",0);
-                }
-                VL_WRITEF_NX("PASS: Wrong-path instructions were squashed\nPASS: Taken branch and pipeline flushing work\n",0);
-            } else if (VL_UNLIKELY((("wx-bypass-rs1-brcomp"s 
+                VL_WRITEF_NX("PASS: X/M -> Branch Comparator RS1 forwarding works\n",0);
+            } else if (VL_UNLIKELY((("mx-bypass-rs2-brcomp"s 
                                      == vlSelfRef.pipeline_tb__DOT__test_case)))) {
-                __Vtask_pipeline_tb__DOT__expect_reg__56__expected_value = 0x0000000aU;
-                __Vtask_pipeline_tb__DOT__expect_reg__56__reg_number = 1U;
+                __Vtask_pipeline_tb__DOT__expect_reg__59__expected_value = 0x0000000aU;
+                __Vtask_pipeline_tb__DOT__expect_reg__59__reg_number = 1U;
                 if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[1U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__56__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__56__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__56__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__56__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__56__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__expect_reg__57__expected_value = 0x00000014U;
-                __Vtask_pipeline_tb__DOT__expect_reg__57__reg_number = 2U;
-                if (VL_UNLIKELY(((0x00000014U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[2U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__57__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__57__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__57__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__57__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__57__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__expect_reg__58__expected_value = 0x0000001eU;
-                __Vtask_pipeline_tb__DOT__expect_reg__58__reg_number = 3U;
-                if (VL_UNLIKELY(((0x0000001eU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__58__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__58__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__58__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__58__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__58__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__expect_reg__59__expected_value = 0x00000028U;
-                __Vtask_pipeline_tb__DOT__expect_reg__59__reg_number = 4U;
-                if (VL_UNLIKELY(((0x00000028U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[4U])))) {
                     VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__59__reg_number
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
                                  [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__59__reg_number)]
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__59__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__59__reg_number
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__59__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__require_event__60__count 
-                    = vlSelfRef.pipeline_tb__DOT__wx_rs1_brcomp_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__60__name = "WX RS1 branch forwarding"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__60__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                __Vtask_pipeline_tb__DOT__expect_reg__60__expected_value = 0x00000014U;
+                __Vtask_pipeline_tb__DOT__expect_reg__60__reg_number = 2U;
+                if (VL_UNLIKELY(((0x00000014U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[2U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__60__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__60__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__60__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__60__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
-                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__60__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__60__count);
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__60__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__60__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__require_event__61__count 
-                    = vlSelfRef.pipeline_tb__DOT__branch_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__61__name = "Branch reached Execute"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__61__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                __Vtask_pipeline_tb__DOT__expect_reg__61__expected_value = 0x0000001eU;
+                __Vtask_pipeline_tb__DOT__expect_reg__61__reg_number = 3U;
+                if (VL_UNLIKELY(((0x0000001eU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__61__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__61__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__61__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__61__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__61__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__61__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__62__expected_value = 0x00000028U;
+                __Vtask_pipeline_tb__DOT__expect_reg__62__reg_number = 4U;
+                if (VL_UNLIKELY(((0x00000028U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[4U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__62__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__62__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__62__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__62__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__62__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__require_event__63__count 
+                    = vlSelfRef.pipeline_tb__DOT__mx_rs2_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__63__name = "X/M -> Branch Comparator RS2 forwarding"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__63__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__63__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__61__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__61__count);
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__63__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__63__count);
+                }
+                __Vtask_pipeline_tb__DOT__require_event__64__count 
+                    = vlSelfRef.pipeline_tb__DOT__branch_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__64__name = "Branch reached Execute"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__64__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__64__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__64__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__64__count);
                 }
                 if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__branch_taken_events)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:309: Assertion failed in %m: FAIL: Branch was incorrectly taken\n",3, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs1_brcomp", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:289: Assertion failed in %m: FAIL: Branch was incorrectly taken\n",3, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs2_brcomp", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 309, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 289, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: Branch correctly not taken\n",0);
                 }
                 if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__stalls)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:314: Assertion failed in %m: FAIL: Unexpected stalls: %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs1_brcomp", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:294: Assertion failed in %m: FAIL: MX RS2 branch forwarding had %0d stalls\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs2_brcomp", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,vlSelfRef.pipeline_tb__DOT__stalls);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 314, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 294, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: No unnecessary stalls\n",0);
                 }
                 if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__squashes)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:317: Assertion failed in %m: FAIL: Unexpected squashes: %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs1_brcomp", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:299: Assertion failed in %m: FAIL: Non-taken branch caused %0d squashes\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_mx_rs2_brcomp", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,vlSelfRef.pipeline_tb__DOT__squashes);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 317, "", false);
-                }
-                VL_WRITEF_NX("PASS: No unnecessary stalls or squashes\nPASS: M/WB -> Branch Comparator RS1 forwarding works\n",0);
-            } else if (VL_UNLIKELY((("wx-bypass-rs2-brcomp"s 
-                                     == vlSelfRef.pipeline_tb__DOT__test_case)))) {
-                __Vtask_pipeline_tb__DOT__expect_reg__63__expected_value = 0x0000000aU;
-                __Vtask_pipeline_tb__DOT__expect_reg__63__reg_number = 1U;
-                if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[1U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__63__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__63__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__63__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 299, "", false);
                 } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__63__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__63__expected_value);
+                    VL_WRITEF_NX("PASS: No unnecessary squashes\n",0);
                 }
-                __Vtask_pipeline_tb__DOT__expect_reg__64__expected_value = 0x00000014U;
-                __Vtask_pipeline_tb__DOT__expect_reg__64__reg_number = 2U;
-                if (VL_UNLIKELY(((0x00000014U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[2U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__64__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__64__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__64__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__64__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__64__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__expect_reg__65__expected_value = 0x0000001eU;
-                __Vtask_pipeline_tb__DOT__expect_reg__65__reg_number = 3U;
-                if (VL_UNLIKELY(((0x0000001eU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
-                                 , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__65__reg_number
-                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__65__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__65__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
-                } else {
-                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__65__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__65__expected_value);
-                }
-                __Vtask_pipeline_tb__DOT__expect_reg__66__expected_value = 0x00000028U;
-                __Vtask_pipeline_tb__DOT__expect_reg__66__reg_number = 4U;
-                if (VL_UNLIKELY(((0x00000028U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[4U])))) {
+                VL_WRITEF_NX("PASS: X/M -> Branch Comparator RS2 forwarding works\n",0);
+            } else if (VL_UNLIKELY((("br-taken"s == vlSelfRef.pipeline_tb__DOT__test_case)))) {
+                __Vtask_pipeline_tb__DOT__expect_reg__66__expected_value = 0U;
+                __Vtask_pipeline_tb__DOT__expect_reg__66__reg_number = 3U;
+                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
                     VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__66__reg_number
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
                                  [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__66__reg_number)]
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__66__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
                                  , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__66__reg_number
                                  , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__66__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__require_event__67__count 
-                    = vlSelfRef.pipeline_tb__DOT__wx_rs2_brcomp_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__67__name = "WX RS2 branch forwarding"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__67__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                __Vtask_pipeline_tb__DOT__expect_reg__67__expected_value = 0U;
+                __Vtask_pipeline_tb__DOT__expect_reg__67__reg_number = 4U;
+                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[4U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__67__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__67__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__67__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__67__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
-                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__67__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__67__count);
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__67__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__67__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__require_event__68__count 
-                    = vlSelfRef.pipeline_tb__DOT__branch_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__68__name = "Branch reached Execute"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__68__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                __Vtask_pipeline_tb__DOT__expect_reg__68__expected_value = 0U;
+                __Vtask_pipeline_tb__DOT__expect_reg__68__reg_number = 5U;
+                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[5U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__68__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__68__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__68__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__68__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__68__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__68__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__69__expected_value = 0U;
+                __Vtask_pipeline_tb__DOT__expect_reg__69__reg_number = 6U;
+                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[6U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__69__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__69__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__69__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__69__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__69__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__require_event__70__count 
+                    = vlSelfRef.pipeline_tb__DOT__branch_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__70__name = "Branch reached Execute"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__70__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__70__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__68__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__68__count);
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__70__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__70__count);
+                }
+                __Vtask_pipeline_tb__DOT__require_event__71__count 
+                    = vlSelfRef.pipeline_tb__DOT__branch_taken_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__71__name = "Taken branch"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__71__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__71__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__71__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__71__count);
+                }
+                __Vtask_pipeline_tb__DOT__require_event__72__count 
+                    = vlSelfRef.pipeline_tb__DOT__flush_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__72__name = "Pipeline flush"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__72__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__72__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__72__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__72__count);
+                }
+                if (VL_UNLIKELY(((1U != vlSelfRef.pipeline_tb__DOT__branch_taken_events)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:321: Assertion failed in %m: FAIL: Expected 1 taken branch, got %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_br_taken", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,vlSelfRef.pipeline_tb__DOT__branch_taken_events);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 321, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: Exactly one branch was taken\n",0);
+                }
+                if (VL_UNLIKELY(((1U != vlSelfRef.pipeline_tb__DOT__flush_events)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:326: Assertion failed in %m: FAIL: Expected 1 flush event, got %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_br_taken", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,vlSelfRef.pipeline_tb__DOT__flush_events);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 326, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: Pipeline flushed correctly\n",0);
+                }
+                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__stalls)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:331: Assertion failed in %m: FAIL: Taken branch caused %0d unexpected stalls\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_br_taken", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,vlSelfRef.pipeline_tb__DOT__stalls);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 331, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: No unnecessary stalls\n",0);
+                }
+                VL_WRITEF_NX("PASS: Wrong-path instructions were squashed\nPASS: Taken branch and pipeline flushing work\n",0);
+            } else if (VL_UNLIKELY((("wx-bypass-rs1-brcomp"s 
+                                     == vlSelfRef.pipeline_tb__DOT__test_case)))) {
+                __Vtask_pipeline_tb__DOT__expect_reg__74__expected_value = 0x0000000aU;
+                __Vtask_pipeline_tb__DOT__expect_reg__74__reg_number = 1U;
+                if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[1U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__74__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__74__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__74__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__74__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__74__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__75__expected_value = 0x00000014U;
+                __Vtask_pipeline_tb__DOT__expect_reg__75__reg_number = 2U;
+                if (VL_UNLIKELY(((0x00000014U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[2U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__75__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__75__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__75__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__75__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__75__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__76__expected_value = 0x0000001eU;
+                __Vtask_pipeline_tb__DOT__expect_reg__76__reg_number = 3U;
+                if (VL_UNLIKELY(((0x0000001eU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__76__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__76__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__76__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__76__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__76__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__77__expected_value = 0x00000028U;
+                __Vtask_pipeline_tb__DOT__expect_reg__77__reg_number = 4U;
+                if (VL_UNLIKELY(((0x00000028U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[4U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__77__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__77__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__77__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__77__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__77__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__require_event__78__count 
+                    = vlSelfRef.pipeline_tb__DOT__wx_rs1_brcomp_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__78__name = "WX RS1 branch forwarding"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__78__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__78__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__78__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__78__count);
+                }
+                __Vtask_pipeline_tb__DOT__require_event__79__count 
+                    = vlSelfRef.pipeline_tb__DOT__branch_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__79__name = "Branch reached Execute"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__79__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__79__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__79__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__79__count);
                 }
                 if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__branch_taken_events)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:335: Assertion failed in %m: FAIL: Branch was incorrectly taken\n",3, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs2_brcomp", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:351: Assertion failed in %m: FAIL: Branch was incorrectly taken\n",3, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs1_brcomp", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 335, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 351, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: Branch correctly not taken\n",0);
                 }
                 if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__stalls)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:340: Assertion failed in %m: FAIL: Unexpected stalls: %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs2_brcomp", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:356: Assertion failed in %m: FAIL: Unexpected stalls: %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs1_brcomp", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,vlSelfRef.pipeline_tb__DOT__stalls);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 340, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 356, "", false);
                 }
                 if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__squashes)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:343: Assertion failed in %m: FAIL: Unexpected squashes: %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs2_brcomp", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:359: Assertion failed in %m: FAIL: Unexpected squashes: %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs1_brcomp", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,vlSelfRef.pipeline_tb__DOT__squashes);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 343, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 359, "", false);
+                }
+                VL_WRITEF_NX("PASS: No unnecessary stalls or squashes\nPASS: M/WB -> Branch Comparator RS1 forwarding works\n",0);
+            } else if (VL_UNLIKELY((("wx-bypass-rs2-brcomp"s 
+                                     == vlSelfRef.pipeline_tb__DOT__test_case)))) {
+                __Vtask_pipeline_tb__DOT__expect_reg__81__expected_value = 0x0000000aU;
+                __Vtask_pipeline_tb__DOT__expect_reg__81__reg_number = 1U;
+                if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[1U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__81__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__81__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__81__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__81__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__81__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__82__expected_value = 0x00000014U;
+                __Vtask_pipeline_tb__DOT__expect_reg__82__reg_number = 2U;
+                if (VL_UNLIKELY(((0x00000014U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[2U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__82__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__82__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__82__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__82__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__82__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__83__expected_value = 0x0000001eU;
+                __Vtask_pipeline_tb__DOT__expect_reg__83__reg_number = 3U;
+                if (VL_UNLIKELY(((0x0000001eU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__83__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__83__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__83__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__83__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__83__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__expect_reg__84__expected_value = 0x00000028U;
+                __Vtask_pipeline_tb__DOT__expect_reg__84__reg_number = 4U;
+                if (VL_UNLIKELY(((0x00000028U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[4U])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__84__reg_number
+                                 , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__84__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__84__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: x%0d = %h\n",2
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__84__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__84__expected_value);
+                }
+                __Vtask_pipeline_tb__DOT__require_event__85__count 
+                    = vlSelfRef.pipeline_tb__DOT__wx_rs2_brcomp_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__85__name = "WX RS2 branch forwarding"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__85__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__85__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__85__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__85__count);
+                }
+                __Vtask_pipeline_tb__DOT__require_event__86__count 
+                    = vlSelfRef.pipeline_tb__DOT__branch_events;
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__86__name = "Branch reached Execute"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__86__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__86__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__86__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__86__count);
+                }
+                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__branch_taken_events)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:377: Assertion failed in %m: FAIL: Branch was incorrectly taken\n",3, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs2_brcomp", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 377, "", false);
+                } else {
+                    VL_WRITEF_NX("PASS: Branch correctly not taken\n",0);
+                }
+                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__stalls)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:382: Assertion failed in %m: FAIL: Unexpected stalls: %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs2_brcomp", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,vlSelfRef.pipeline_tb__DOT__stalls);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 382, "", false);
+                }
+                if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__squashes)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:385: Assertion failed in %m: FAIL: Unexpected squashes: %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wx_rs2_brcomp", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,vlSelfRef.pipeline_tb__DOT__squashes);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 385, "", false);
                 }
                 VL_WRITEF_NX("PASS: No unnecessary stalls or squashes\nPASS: M/WB -> Branch Comparator RS2 forwarding works\n",0);
             } else if (VL_UNLIKELY((("wm-bypass-rs2-mem"s 
                                      == vlSelfRef.pipeline_tb__DOT__test_case)))) {
-                __Vtask_pipeline_tb__DOT__expect_reg__70__expected_value = 0x010ffff8U;
-                __Vtask_pipeline_tb__DOT__expect_reg__70__reg_number = 2U;
+                __Vtask_pipeline_tb__DOT__expect_reg__88__expected_value = 0x010ffff8U;
+                __Vtask_pipeline_tb__DOT__expect_reg__88__reg_number = 2U;
                 if (VL_UNLIKELY(((0x010ffff8U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[2U])))) {
                     VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__70__reg_number
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__88__reg_number
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__70__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__70__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__88__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__88__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__70__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__70__expected_value);
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__88__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__88__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__expect_reg__71__expected_value = 0x0000000aU;
-                __Vtask_pipeline_tb__DOT__expect_reg__71__reg_number = 3U;
+                __Vtask_pipeline_tb__DOT__expect_reg__89__expected_value = 0x0000000aU;
+                __Vtask_pipeline_tb__DOT__expect_reg__89__reg_number = 3U;
                 if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
                     VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__71__reg_number
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__89__reg_number
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__71__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__71__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__89__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__89__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__71__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__71__expected_value);
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__89__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__89__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__expect_reg__72__expected_value = 0x0000000aU;
-                __Vtask_pipeline_tb__DOT__expect_reg__72__reg_number = 4U;
+                __Vtask_pipeline_tb__DOT__expect_reg__90__expected_value = 0x0000000aU;
+                __Vtask_pipeline_tb__DOT__expect_reg__90__reg_number = 4U;
                 if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[4U])))) {
                     VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__72__reg_number
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__90__reg_number
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__72__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__72__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__90__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__90__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__72__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__72__expected_value);
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__90__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__90__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__expect_reg__73__expected_value = 0x0000000aU;
-                __Vtask_pipeline_tb__DOT__expect_reg__73__reg_number = 5U;
+                __Vtask_pipeline_tb__DOT__expect_reg__91__expected_value = 0x0000000aU;
+                __Vtask_pipeline_tb__DOT__expect_reg__91__reg_number = 5U;
                 if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[5U])))) {
                     VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__73__reg_number
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__91__reg_number
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__73__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__73__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__91__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__91__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__73__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__73__expected_value);
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__91__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__91__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__require_event__74__count 
+                __Vtask_pipeline_tb__DOT__require_event__92__count 
                     = vlSelfRef.pipeline_tb__DOT__store_rs2_forward_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__74__name = "RS2 forwarding into store"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__74__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__92__name = "RS2 forwarding into store"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__92__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__74__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__92__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__74__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__74__count);
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__92__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__92__count);
                 }
-                __Vtask_pipeline_tb__DOT__require_event__75__count 
+                __Vtask_pipeline_tb__DOT__require_event__93__count 
                     = vlSelfRef.pipeline_tb__DOT__store_data_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__75__name = "Correct store data reached Memory"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__75__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__93__name = "Correct store data reached Memory"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__93__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__75__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__93__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__75__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__75__count);
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__93__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__93__count);
                 }
-                __Vtask_pipeline_tb__DOT__require_event__76__count 
+                __Vtask_pipeline_tb__DOT__require_event__94__count 
                     = vlSelfRef.pipeline_tb__DOT__load_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__76__name = "Memory load"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__76__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__94__name = "Memory load"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__94__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__76__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__94__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__76__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__76__count);
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__94__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__94__count);
                 }
                 if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__stalls)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:363: Assertion failed in %m: FAIL: Store forwarding had %0d unexpected stalls\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wm_rs2_mem", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:405: Assertion failed in %m: FAIL: Store forwarding had %0d unexpected stalls\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wm_rs2_mem", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,vlSelfRef.pipeline_tb__DOT__stalls);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 363, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 405, "", false);
                 }
                 if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__squashes)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:366: Assertion failed in %m: FAIL: Store forwarding had %0d unexpected squashes\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wm_rs2_mem", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:408: Assertion failed in %m: FAIL: Store forwarding had %0d unexpected squashes\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wm_rs2_mem", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,vlSelfRef.pipeline_tb__DOT__squashes);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 366, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 408, "", false);
                 }
                 VL_WRITEF_NX("PASS: Store data correctly forwarded\nPASS: Memory returned the stored value\nPASS: Store forwarding works\n",0);
             } else if (VL_LIKELY((("wd-stall"s == vlSelfRef.pipeline_tb__DOT__test_case)))) {
-                __Vtask_pipeline_tb__DOT__expect_reg__78__expected_value = 0x0000000aU;
-                __Vtask_pipeline_tb__DOT__expect_reg__78__reg_number = 1U;
+                __Vtask_pipeline_tb__DOT__expect_reg__96__expected_value = 0x0000000aU;
+                __Vtask_pipeline_tb__DOT__expect_reg__96__reg_number = 1U;
                 if (VL_UNLIKELY(((0x0000000aU != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[1U])))) {
                     VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__78__reg_number
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__96__reg_number
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__78__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__78__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__96__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__96__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__78__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__78__expected_value);
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__96__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__96__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__expect_reg__79__expected_value = 0x00000014U;
-                __Vtask_pipeline_tb__DOT__expect_reg__79__reg_number = 2U;
+                __Vtask_pipeline_tb__DOT__expect_reg__97__expected_value = 0x00000014U;
+                __Vtask_pipeline_tb__DOT__expect_reg__97__reg_number = 2U;
                 if (VL_UNLIKELY(((0x00000014U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[2U])))) {
                     VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__79__reg_number
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__97__reg_number
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__79__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__79__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__97__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__97__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__79__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__79__expected_value);
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__97__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__97__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__expect_reg__80__expected_value = 0x00000032U;
-                __Vtask_pipeline_tb__DOT__expect_reg__80__reg_number = 3U;
+                __Vtask_pipeline_tb__DOT__expect_reg__98__expected_value = 0x00000032U;
+                __Vtask_pipeline_tb__DOT__expect_reg__98__reg_number = 3U;
                 if (VL_UNLIKELY(((0x00000032U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[3U])))) {
                     VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:11: Assertion failed in %m: FAIL: x%0d = %h, expected %h\n",6, 'M',vlSymsp->name(),"pipeline_tb.expect_reg", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__80__reg_number
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__98__reg_number
                                  , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__80__reg_number)]
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__80__expected_value);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 11, "", false);
+                                 [(0x0000001fU & __Vtask_pipeline_tb__DOT__expect_reg__98__reg_number)]
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__98__expected_value);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 11, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: x%0d = %h\n",2
-                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__80__reg_number
-                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__80__expected_value);
+                                 , '~',32,__Vtask_pipeline_tb__DOT__expect_reg__98__reg_number
+                                 , '#',32,__Vtask_pipeline_tb__DOT__expect_reg__98__expected_value);
                 }
-                __Vtask_pipeline_tb__DOT__require_event__81__count 
+                __Vtask_pipeline_tb__DOT__require_event__99__count 
                     = vlSelfRef.pipeline_tb__DOT__wd_rs1_events;
-                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__81__name = "Writeback -> Decode RS1 bypass"s;
-                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__81__count)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:460: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
+                vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__99__name = "Writeback -> Decode RS1 bypass"s;
+                if (VL_UNLIKELY((VL_GTES_III(32, 0U, __Vtask_pipeline_tb__DOT__require_event__99__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:506: Assertion failed in %m: FAIL: Expected event did not occur: %s\n",4, 'M',vlSymsp->name(),"pipeline_tb.require_event", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__81__name));
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 460, "", false);
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__99__name));
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 506, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: %s occurred (%0d time(s))\n",2
-                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__81__name)
-                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__81__count);
+                                 , 'S',&(vlSelfRef.__Vtask_pipeline_tb__DOT__require_event__99__name)
+                                 , '~',32,__Vtask_pipeline_tb__DOT__require_event__99__count);
                 }
                 if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__stalls)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:383: Assertion failed in %m: FAIL: Unexpected stalls: %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wd_stall", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:425: Assertion failed in %m: FAIL: Unexpected stalls: %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wd_stall", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,vlSelfRef.pipeline_tb__DOT__stalls);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 383, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 425, "", false);
                 } else {
                     VL_WRITEF_NX("PASS: Dependency resolved without stalling\n",0);
                 }
                 if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__squashes)))) {
-                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:388: Assertion failed in %m: FAIL: Unexpected squashes: %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wd_stall", 'T',-9
+                    VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:430: Assertion failed in %m: FAIL: Unexpected squashes: %0d\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_wd_stall", 'T',-9
                                  , '#',64,VL_TIME_UNITED_Q(1000)
                                  , '~',32,vlSelfRef.pipeline_tb__DOT__squashes);
-                    VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 388, "", false);
+                    VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 430, "", false);
                 }
                 VL_WRITEF_NX("PASS: Writeback -> Decode dependency handled correctly\n",0);
             } else {
-                VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:425: Assertion failed in %m: FAIL: TEST_CASE '%s' has not been implemented yet\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_selected_test", 'T',-9
+                VL_WRITEF_NX("[%0t] %%Fatal: pipeline_checks.svh:471: Assertion failed in %m: FAIL: TEST_CASE '%s' has not been implemented yet\n",4, 'M',vlSymsp->name(),"pipeline_tb.check_selected_test", 'T',-9
                              , '#',64,VL_TIME_UNITED_Q(1000)
                              , 'S',&(vlSelfRef.pipeline_tb__DOT__test_case));
-                VL_STOP_MT("pipeline_tb/pipeline_checks.svh", 425, "", false);
+                VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_checks.svh", 471, "", false);
             }
             VL_WRITEF_NX("\n===========================================\n       PIPELINE COVERAGE SUMMARY\n===========================================\nTest Case     : %s\nStalls Seen   : %0d\nSquashes Seen : %0d\n===========================================\n\n",3
                          , 'S',&(vlSelfRef.pipeline_tb__DOT__test_case)
                          , '~',32,vlSelfRef.pipeline_tb__DOT__stalls
                          , '~',32,vlSelfRef.pipeline_tb__DOT__squashes);
-            vlSelfRef.pipeline_tb__DOT__cpi = (VL_LTS_III(32, 0U, 
-                                                          ((vlSelfRef.pipeline_tb__DOT__total_cycles 
-                                                            - vlSelfRef.pipeline_tb__DOT__stalls) 
-                                                           - vlSelfRef.pipeline_tb__DOT__squashes))
+            vlSelfRef.pipeline_tb__DOT__cpi = (VL_LTS_III(32, 0U, vlSelfRef.pipeline_tb__DOT__insn_exe)
                                                 ? (
                                                    VL_ISTOR_D_I(32, vlSelfRef.pipeline_tb__DOT__total_cycles) 
                                                    / 
@@ -1858,18 +2440,20 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
                          , '~',32,vlSelfRef.pipeline_tb__DOT__squashes
                          , '~',32,vlSelfRef.pipeline_tb__DOT__insn_exe
                          , 'D',vlSelfRef.pipeline_tb__DOT__cpi);
-            VL_FINISH_MT("pipeline_tb.sv", 116, "");
+            VL_FINISH_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb.sv", 116, "");
         }
     }
     if ((1U & (~ (IData)(vlSelfRef.pipeline_tb__DOT__rst)))) {
         if (VL_UNLIKELY(((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[0U])))) {
             VL_WRITEF_NX("[%0t] %%Fatal: pipeline_monitors.svh:56: Assertion failed in %m: FAIL: x0 was modified\n",3, 'M',vlSymsp->name(),"pipeline_tb", 'T',-9
                          , '#',64,VL_TIME_UNITED_Q(1000));
-            VL_STOP_MT("pipeline_tb/pipeline_monitors.svh", 56, "", false);
+            VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_monitors.svh", 56, "", false);
         }
-        if (vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall) {
+        if (vlSelfRef.pipeline_tb__DOT__dut__DOT__load_hazard) {
             vlSelfRef.pipeline_tb__DOT__load_hazard_events 
                 = ((IData)(1U) + vlSelfRef.pipeline_tb__DOT__load_hazard_events);
+        }
+        if (vlSelfRef.pipeline_tb__DOT__dut__DOT__stall) {
             vlSelfRef.pipeline_tb__DOT__stall_events 
                 = ((IData)(1U) + vlSelfRef.pipeline_tb__DOT__stall_events);
         }
@@ -1900,7 +2484,7 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
             VL_WRITEF_NX("[%0t] %%Fatal: pipeline_monitors.svh:63: Assertion failed in %m: FAIL: PC became misaligned: %h\n",4, 'M',vlSymsp->name(),"pipeline_tb", 'T',-9
                          , '#',64,VL_TIME_UNITED_Q(1000)
                          , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__fetch1__DOT__pc_o);
-            VL_STOP_MT("pipeline_tb/pipeline_monitors.svh", 63, "", false);
+            VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_monitors.svh", 63, "", false);
         }
         if ((0U == vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc)) {
             if (VL_UNLIKELY(((((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_memren) 
@@ -1908,58 +2492,58 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
                               | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pcsel))))) {
                 VL_WRITEF_NX("[%0t] %%Fatal: pipeline_monitors.svh:72: Assertion failed in %m: FAIL: D/X bubble has memory/control side effects\n",3, 'M',vlSymsp->name(),"pipeline_tb", 'T',-9
                              , '#',64,VL_TIME_UNITED_Q(1000));
-                VL_STOP_MT("pipeline_tb/pipeline_monitors.svh", 72, "", false);
+                VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_monitors.svh", 72, "", false);
             }
             if (VL_UNLIKELY((((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_regwren) 
                               & (0U != (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rd)))))) {
                 VL_WRITEF_NX("[%0t] %%Fatal: pipeline_monitors.svh:76: Assertion failed in %m: FAIL: D/X bubble writes register x%0d\n",4, 'M',vlSymsp->name(),"pipeline_tb", 'T',-9
                              , '#',64,VL_TIME_UNITED_Q(1000)
                              , '#',5,(IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rd));
-                VL_STOP_MT("pipeline_tb/pipeline_monitors.svh", 76, "", false);
+                VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_monitors.svh", 76, "", false);
             }
         }
         if (((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc) 
              & (1U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__rs1_sel_o)))) {
             vlSelfRef.pipeline_tb__DOT__mx_rs1_events 
                 = ((IData)(1U) + vlSelfRef.pipeline_tb__DOT__mx_rs1_events);
-            if (VL_UNLIKELY(((vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass_rs1_data 
+            if (VL_UNLIKELY(((vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__dividend_i 
                               != vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_bypass_data)))) {
                 VL_WRITEF_NX("[%0t] %%Fatal: pipeline_monitors.svh:91: Assertion failed in %m: FAIL: MX RS1 forwarded data is incorrect\n",3, 'M',vlSymsp->name(),"pipeline_tb", 'T',-9
                              , '#',64,VL_TIME_UNITED_Q(1000));
-                VL_STOP_MT("pipeline_tb/pipeline_monitors.svh", 91, "", false);
+                VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_monitors.svh", 91, "", false);
             }
         }
         if (((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc) 
              & (1U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__rs2_sel_o)))) {
             vlSelfRef.pipeline_tb__DOT__mx_rs2_events 
                 = ((IData)(1U) + vlSelfRef.pipeline_tb__DOT__mx_rs2_events);
-            if (VL_UNLIKELY(((vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass_rs2_data 
+            if (VL_UNLIKELY(((vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_i 
                               != vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_bypass_data)))) {
                 VL_WRITEF_NX("[%0t] %%Fatal: pipeline_monitors.svh:101: Assertion failed in %m: FAIL: MX RS2 forwarded data is incorrect\n",3, 'M',vlSymsp->name(),"pipeline_tb", 'T',-9
                              , '#',64,VL_TIME_UNITED_Q(1000));
-                VL_STOP_MT("pipeline_tb/pipeline_monitors.svh", 101, "", false);
+                VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_monitors.svh", 101, "", false);
             }
         }
         if (((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc) 
              & (2U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__rs1_sel_o)))) {
             vlSelfRef.pipeline_tb__DOT__wx_rs1_events 
                 = ((IData)(1U) + vlSelfRef.pipeline_tb__DOT__wx_rs1_events);
-            if (VL_UNLIKELY(((vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass_rs1_data 
+            if (VL_UNLIKELY(((vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__dividend_i 
                               != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__datawb_i)))) {
                 VL_WRITEF_NX("[%0t] %%Fatal: pipeline_monitors.svh:116: Assertion failed in %m: FAIL: WX RS1 forwarded data is incorrect\n",3, 'M',vlSymsp->name(),"pipeline_tb", 'T',-9
                              , '#',64,VL_TIME_UNITED_Q(1000));
-                VL_STOP_MT("pipeline_tb/pipeline_monitors.svh", 116, "", false);
+                VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_monitors.svh", 116, "", false);
             }
         }
         if (((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc) 
              & (2U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__rs2_sel_o)))) {
             vlSelfRef.pipeline_tb__DOT__wx_rs2_events 
                 = ((IData)(1U) + vlSelfRef.pipeline_tb__DOT__wx_rs2_events);
-            if (VL_UNLIKELY(((vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass_rs2_data 
+            if (VL_UNLIKELY(((vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_i 
                               != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__datawb_i)))) {
                 VL_WRITEF_NX("[%0t] %%Fatal: pipeline_monitors.svh:126: Assertion failed in %m: FAIL: WX RS2 forwarded data is incorrect\n",3, 'M',vlSymsp->name(),"pipeline_tb", 'T',-9
                              , '#',64,VL_TIME_UNITED_Q(1000));
-                VL_STOP_MT("pipeline_tb/pipeline_monitors.svh", 126, "", false);
+                VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_monitors.svh", 126, "", false);
             }
         }
         if (VL_UNLIKELY(((((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc) 
@@ -1967,25 +2551,25 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
                           & (0U != (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__rs1_sel_o)))))) {
             VL_WRITEF_NX("[%0t] %%Fatal: pipeline_monitors.svh:137: Assertion failed in %m: FAIL: False forwarding detected for x0 on RS1\n",3, 'M',vlSymsp->name(),"pipeline_tb", 'T',-9
                          , '#',64,VL_TIME_UNITED_Q(1000));
-            VL_STOP_MT("pipeline_tb/pipeline_monitors.svh", 137, "", false);
+            VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_monitors.svh", 137, "", false);
         }
         if (VL_UNLIKELY(((((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc) 
                            & (0U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2))) 
                           & (0U != (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__rs2_sel_o)))))) {
             VL_WRITEF_NX("[%0t] %%Fatal: pipeline_monitors.svh:141: Assertion failed in %m: FAIL: False forwarding detected for x0 on RS2\n",3, 'M',vlSymsp->name(),"pipeline_tb", 'T',-9
                          , '#',64,VL_TIME_UNITED_Q(1000));
-            VL_STOP_MT("pipeline_tb/pipeline_monitors.svh", 141, "", false);
+            VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_monitors.svh", 141, "", false);
         }
         if ((((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc) 
               & (0x63U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_opcode))) 
              & (2U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__rs1_sel_o)))) {
             vlSelfRef.pipeline_tb__DOT__wx_rs1_brcomp_events 
                 = ((IData)(1U) + vlSelfRef.pipeline_tb__DOT__wx_rs1_brcomp_events);
-            if (VL_UNLIKELY(((vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass_rs1_data 
+            if (VL_UNLIKELY(((vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__dividend_i 
                               != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__datawb_i)))) {
                 VL_WRITEF_NX("[%0t] %%Fatal: pipeline_monitors.svh:187: Assertion failed in %m: FAIL: WX RS1 branch forwarding data incorrect\n",3, 'M',vlSymsp->name(),"pipeline_tb", 'T',-9
                              , '#',64,VL_TIME_UNITED_Q(1000));
-                VL_STOP_MT("pipeline_tb/pipeline_monitors.svh", 187, "", false);
+                VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_monitors.svh", 187, "", false);
             }
         }
         if ((((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc) 
@@ -1993,11 +2577,11 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
              & (2U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__rs2_sel_o)))) {
             vlSelfRef.pipeline_tb__DOT__wx_rs2_brcomp_events 
                 = ((IData)(1U) + vlSelfRef.pipeline_tb__DOT__wx_rs2_brcomp_events);
-            if (VL_UNLIKELY(((vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass_rs2_data 
+            if (VL_UNLIKELY(((vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_i 
                               != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__datawb_i)))) {
                 VL_WRITEF_NX("[%0t] %%Fatal: pipeline_monitors.svh:201: Assertion failed in %m: FAIL: WX RS2 branch forwarding data incorrect\n",3, 'M',vlSymsp->name(),"pipeline_tb", 'T',-9
                              , '#',64,VL_TIME_UNITED_Q(1000));
-                VL_STOP_MT("pipeline_tb/pipeline_monitors.svh", 201, "", false);
+                VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_monitors.svh", 201, "", false);
             }
         }
         if (((((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__d_pc) 
@@ -2011,7 +2595,7 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
                               != vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__datawb_i)))) {
                 VL_WRITEF_NX("[%0t] %%Fatal: pipeline_monitors.svh:218: Assertion failed in %m: FAIL: Writeback -> Decode RS1 data incorrect\n",3, 'M',vlSymsp->name(),"pipeline_tb", 'T',-9
                              , '#',64,VL_TIME_UNITED_Q(1000));
-                VL_STOP_MT("pipeline_tb/pipeline_monitors.svh", 218, "", false);
+                VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_monitors.svh", 218, "", false);
             }
         }
         if ((((0U != vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc) 
@@ -2019,11 +2603,11 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
              & (1U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__rs2_sel_o)))) {
             vlSelfRef.pipeline_tb__DOT__store_rs2_forward_events 
                 = ((IData)(1U) + vlSelfRef.pipeline_tb__DOT__store_rs2_forward_events);
-            if (VL_UNLIKELY(((vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass_rs2_data 
+            if (VL_UNLIKELY(((vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_i 
                               != vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_bypass_data)))) {
                 VL_WRITEF_NX("[%0t] %%Fatal: pipeline_monitors.svh:235: Assertion failed in %m: FAIL: Store RS2 forwarding incorrect\n",3, 'M',vlSymsp->name(),"pipeline_tb", 'T',-9
                              , '#',64,VL_TIME_UNITED_Q(1000));
-                VL_STOP_MT("pipeline_tb/pipeline_monitors.svh", 235, "", false);
+                VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_monitors.svh", 235, "", false);
             }
         }
         if ((("wm-bypass-rs2-mem"s == vlSelfRef.pipeline_tb__DOT__test_case) 
@@ -2034,11 +2618,11 @@ void Vpipeline_tb___024root___nba_sequent__TOP__2(Vpipeline_tb___024root* vlSelf
                 VL_WRITEF_NX("[%0t] %%Fatal: pipeline_monitors.svh:252: Assertion failed in %m: FAIL: Store data = %0d, expected 10\n",4, 'M',vlSymsp->name(),"pipeline_tb", 'T',-9
                              , '#',64,VL_TIME_UNITED_Q(1000)
                              , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_rs2data);
-                VL_STOP_MT("pipeline_tb/pipeline_monitors.svh", 252, "", false);
+                VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_monitors.svh", 252, "", false);
                 VL_WRITEF_NX("[%0t] %%Fatal: pipeline_monitors.svh:255: Assertion failed in %m: FAIL: Memory store input = %0d, expected 10\n",4, 'M',vlSymsp->name(),"pipeline_tb", 'T',-9
                              , '#',64,VL_TIME_UNITED_Q(1000)
                              , '#',32,vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_rs2data);
-                VL_STOP_MT("pipeline_tb/pipeline_monitors.svh", 255, "", false);
+                VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb/pipeline_monitors.svh", 255, "", false);
             }
         }
     }
@@ -2049,6 +2633,8 @@ void Vpipeline_tb___024root___nba_sequent__TOP__3(Vpipeline_tb___024root* vlSelf
     Vpipeline_tb__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__iter 
+        = vlSelfRef.__Vdly__pipeline_tb__DOT__dut__DOT__div1__DOT__iter;
     if (vlSelfRef.__VdlySet__pipeline_tb__DOT__dut__DOT__register_file1__DOT__x__v0) {
         vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[0U] = 0U;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x[1U] = 0U;
@@ -2118,79 +2704,103 @@ void Vpipeline_tb___024root___nba_sequent__TOP__4(Vpipeline_tb___024root* vlSelf
     Vpipeline_tb__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Locals
-    IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_3;
-    __VdfgRegularize_h6e95ff9d_0_3 = 0;
-    IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_10;
-    __VdfgRegularize_h6e95ff9d_0_10 = 0;
+    IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_4;
+    __VdfgRegularize_h6e95ff9d_0_4 = 0;
+    IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_12;
+    __VdfgRegularize_h6e95ff9d_0_12 = 0;
     // Body
     if (vlSelfRef.pipeline_tb__DOT__rst) {
-        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2 = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_insn = 0x00000013U;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs1 = 0U;
-        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_opcode = 0U;
-        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc = 0U;
-        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rd = 0U;
-    } else if (((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
-                | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) {
         vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2 = 0U;
-        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs1 = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pcsel = 0U;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_opcode = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_memren = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_memwren = 0U;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc = 0U;
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_regwren = 0U;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rd = 0U;
-    } else {
-        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2 
-            = vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__rs2_o;
-        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs1 
-            = vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__rs1_o;
-        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_opcode 
-            = (0x0000007fU & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn);
-        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc 
-            = vlSelfRef.pipeline_tb__DOT__dut__DOT__d_pc;
-        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rd 
-            = (0x0000001fU & ((vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
-                               >> 7U) & (- (IData)(
-                                                   ((0x23U 
-                                                     != 
-                                                     (0x0000007fU 
-                                                      & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) 
-                                                    & (0x63U 
-                                                       != 
-                                                       (0x0000007fU 
-                                                        & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)))))));
-    }
-    vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pcsel 
-        = ((~ (IData)(vlSelfRef.pipeline_tb__DOT__rst)) 
-           & ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
-                  | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) 
-              & ((0x6fU == (0x0000007fU & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) 
-                 | (0x67U == (0x0000007fU & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)))));
-    vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_memren 
-        = ((1U & (~ (IData)(vlSelfRef.pipeline_tb__DOT__rst))) 
-           && ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
-                   | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) 
-               & (3U == (0x0000007fU & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn))));
-    vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_memwren 
-        = ((1U & (~ (IData)(vlSelfRef.pipeline_tb__DOT__rst))) 
-           && ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
-                   | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) 
-               & (0x23U == (0x0000007fU & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn))));
-    vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_regwren 
-        = ((1U & (~ (IData)(vlSelfRef.pipeline_tb__DOT__rst))) 
-           && ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
-                   | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) 
-               & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__c_regwren)));
-    if (((IData)(vlSelfRef.pipeline_tb__DOT__rst) | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush))) {
         vlSelfRef.pipeline_tb__DOT__dut__DOT__d_pc = 0U;
         vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn = 0x00000013U;
-    } else if ((1U & (~ (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall)))) {
-        vlSelfRef.pipeline_tb__DOT__dut__DOT__d_pc 
-            = vlSelfRef.pipeline_tb__DOT__dut__DOT__fetch1__DOT__pc_o;
-        vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
-            = vlSelfRef.pipeline_tb__DOT__dut__DOT__f_insn;
+    } else {
+        if ((1U & ((~ (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__hold)) 
+                   | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush)))) {
+            if (((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
+                 | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) {
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_insn = 0x00000013U;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs1 = 0U;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2 = 0U;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_opcode = 0U;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc = 0U;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rd = 0U;
+            } else {
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_insn 
+                    = vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs1 
+                    = vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__rs1_o;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2 
+                    = vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__rs2_o;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_opcode 
+                    = (0x0000007fU & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn);
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc 
+                    = vlSelfRef.pipeline_tb__DOT__dut__DOT__d_pc;
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rd 
+                    = (0x0000001fU & ((vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                                       >> 7U) & (- (IData)(
+                                                           ((0x23U 
+                                                             != 
+                                                             (0x0000007fU 
+                                                              & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) 
+                                                            & (0x63U 
+                                                               != 
+                                                               (0x0000007fU 
+                                                                & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)))))));
+            }
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pcsel 
+                = ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
+                       | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) 
+                   & ((0x6fU == (0x0000007fU & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) 
+                      | (0x67U == (0x0000007fU & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn))));
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_memren 
+                = ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
+                       | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) 
+                   & (3U == (0x0000007fU & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)));
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_memwren 
+                = ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
+                       | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) 
+                   & (0x23U == (0x0000007fU & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)));
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_regwren 
+                = ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
+                       | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) 
+                   & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__c_regwren));
+        }
+        if (vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) {
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__d_pc = 0U;
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn = 0x00000013U;
+        } else if ((1U & (~ (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__stall)))) {
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__d_pc 
+                = vlSelfRef.pipeline_tb__DOT__dut__DOT__fetch1__DOT__pc_o;
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                = vlSelfRef.pipeline_tb__DOT__dut__DOT__f_insn;
+        }
     }
-    vlSelfRef.pipeline_tb__DOT__dut__DOT__c_wbsel = 0U;
-    vlSelfRef.pipeline_tb__DOT__dut__DOT__c_regwren = 0U;
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_is_m = 
+        ((0x33U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_opcode)) 
+         & (1U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct7)));
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_is_div 
+        = (((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3) 
+            >> 2U) & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_is_m));
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__start 
+        = ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div_busy_o) 
+               | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div_done))) 
+           & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_is_div));
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__c_mul_en = 0U;
     vlSelfRef.pipeline_tb__DOT__dut__DOT__c_rs1sel = 0U;
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__c_regwren = 0U;
     vlSelfRef.pipeline_tb__DOT__dut__DOT__c_rs2sel = 0U;
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__c_wbsel = 0U;
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel = 0x0fU;
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__control1__DOT__mul_op_o = 0U;
     if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
                   >> 6U)))) {
         if ((0x00000020U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
@@ -2201,6 +2811,26 @@ void Vpipeline_tb___024root___nba_sequent__TOP__4(Vpipeline_tb___024root* vlSelf
                                   >> 2U)))) {
                         if ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
                             if ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                                if ((1U == (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                                            >> 0x00000019U))) {
+                                    if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                                                  >> 0x0000000eU)))) {
+                                        vlSelfRef.pipeline_tb__DOT__dut__DOT__c_mul_en = 1U;
+                                        vlSelfRef.pipeline_tb__DOT__dut__DOT__control1__DOT__mul_op_o 
+                                            = ((0x00002000U 
+                                                & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
+                                                ? (
+                                                   (0x00001000U 
+                                                    & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
+                                                    ? 3U
+                                                    : 2U)
+                                                : (
+                                                   (0x00001000U 
+                                                    & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
+                                                    ? 1U
+                                                    : 0U));
+                                    }
+                                }
                                 vlSelfRef.pipeline_tb__DOT__dut__DOT__c_rs2sel = 0U;
                             }
                         }
@@ -2209,8 +2839,7 @@ void Vpipeline_tb___024root___nba_sequent__TOP__4(Vpipeline_tb___024root* vlSelf
             }
         }
     }
-    vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel = 0x0fU;
-    __VdfgRegularize_h6e95ff9d_0_3 = ((((- (IData)(
+    __VdfgRegularize_h6e95ff9d_0_4 = ((((- (IData)(
                                                    (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
                                                     >> 0x0000001fU))) 
                                         << 0x0000000cU) 
@@ -2221,7 +2850,7 @@ void Vpipeline_tb___024root___nba_sequent__TOP__4(Vpipeline_tb___024root* vlSelf
                                                     == 
                                                     (3U 
                                                      & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)))));
-    __VdfgRegularize_h6e95ff9d_0_10 = (0xfffff000U 
+    __VdfgRegularize_h6e95ff9d_0_12 = (0xfffff000U 
                                        & (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
                                           & (- (IData)(
                                                        (3U 
@@ -2230,6 +2859,32 @@ void Vpipeline_tb___024root___nba_sequent__TOP__4(Vpipeline_tb___024root* vlSelf
                                                          & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn))))));
     if ((0x00000040U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
         if ((0x00000020U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+            if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                          >> 4U)))) {
+                if ((8U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                    if ((4U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                        if ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                            if ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                                vlSelfRef.pipeline_tb__DOT__dut__DOT__c_rs1sel = 1U;
+                            }
+                        }
+                    }
+                } else if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                                     >> 2U)))) {
+                    if ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                        if ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                            vlSelfRef.pipeline_tb__DOT__dut__DOT__c_rs1sel = 0U;
+                        }
+                    }
+                }
+                if ((4U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                    if ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                        if ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                            vlSelfRef.pipeline_tb__DOT__dut__DOT__c_regwren = 1U;
+                        }
+                    }
+                }
+            }
             if ((0x00000010U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
                 vlSelfRef.pipeline_tb__DOT__dut__DOT__c_wbsel = 0U;
                 vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel = 0x0fU;
@@ -2275,37 +2930,11 @@ void Vpipeline_tb___024root___nba_sequent__TOP__4(Vpipeline_tb___024root* vlSelf
                 vlSelfRef.pipeline_tb__DOT__dut__DOT__c_wbsel = 0U;
                 vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel = 0x0fU;
             }
-            if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
-                          >> 4U)))) {
-                if ((4U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                    if ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                        if ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                            vlSelfRef.pipeline_tb__DOT__dut__DOT__c_regwren = 1U;
-                        }
-                    }
-                }
-                if ((8U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                    if ((4U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                        if ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                            if ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                                vlSelfRef.pipeline_tb__DOT__dut__DOT__c_rs1sel = 1U;
-                            }
-                        }
-                    }
-                } else if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
-                                     >> 2U)))) {
-                    if ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                        if ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                            vlSelfRef.pipeline_tb__DOT__dut__DOT__c_rs1sel = 0U;
-                        }
-                    }
-                }
-            }
         } else {
             vlSelfRef.pipeline_tb__DOT__dut__DOT__c_wbsel = 0U;
             vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel = 0x0fU;
         }
-        vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__imm_o 
+        vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__dx_imm_i 
             = ((- (IData)((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
                                     >> 4U))))) & ((
                                                    (8U 
@@ -2337,7 +2966,7 @@ void Vpipeline_tb___024root___nba_sequent__TOP__4(Vpipeline_tb___024root* vlSelf
                                                     : 
                                                    ((4U 
                                                      & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
-                                                     ? __VdfgRegularize_h6e95ff9d_0_3
+                                                     ? __VdfgRegularize_h6e95ff9d_0_4
                                                      : 
                                                     ((((- (IData)(
                                                                   (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
@@ -2366,8 +2995,43 @@ void Vpipeline_tb___024root___nba_sequent__TOP__4(Vpipeline_tb___024root* vlSelf
                                                                 & (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
                                                                    >> 5U))))));
     } else {
+        if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                      >> 5U)))) {
+            if ((0x00000010U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                              >> 3U)))) {
+                    if ((4U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                        if ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                            if ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                                vlSelfRef.pipeline_tb__DOT__dut__DOT__c_rs1sel = 1U;
+                            }
+                        }
+                    }
+                }
+            }
+        }
         if ((0x00000020U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
             if ((0x00000010U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                              >> 3U)))) {
+                    if ((4U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                        if ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                            if ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                                vlSelfRef.pipeline_tb__DOT__dut__DOT__c_regwren = 1U;
+                            }
+                        }
+                    } else if ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                        if ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                            vlSelfRef.pipeline_tb__DOT__dut__DOT__c_regwren = 1U;
+                            if ((1U == (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                                        >> 0x00000019U))) {
+                                if ((0x00004000U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                                    vlSelfRef.pipeline_tb__DOT__dut__DOT__c_regwren = 1U;
+                                }
+                            }
+                        }
+                    }
+                }
                 if ((8U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
                     vlSelfRef.pipeline_tb__DOT__dut__DOT__c_wbsel = 0U;
                     vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel = 0x0fU;
@@ -2385,51 +3049,73 @@ void Vpipeline_tb___024root___nba_sequent__TOP__4(Vpipeline_tb___024root* vlSelf
                     }
                 } else {
                     vlSelfRef.pipeline_tb__DOT__dut__DOT__c_wbsel = 0U;
-                    vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel 
-                        = ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
-                            ? ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
-                                ? ((0x00004000U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
-                                    ? ((0x00002000U 
-                                        & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
-                                        ? ((0x00001000U 
-                                            & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
-                                            ? 2U : 3U)
-                                        : ((0x00001000U 
-                                            & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
-                                            ? ((0x20U 
-                                                == 
-                                                (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
-                                                 >> 0x00000019U))
-                                                ? 7U
-                                                : 6U)
-                                            : 4U)) : 
-                                   ((0x00002000U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
-                                     ? ((0x00001000U 
-                                         & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
-                                         ? 9U : 8U)
-                                     : ((0x00001000U 
-                                         & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
-                                         ? 5U : ((0x20U 
-                                                  == 
-                                                  (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
-                                                   >> 0x00000019U))
-                                                  ? 1U
-                                                  : 0U))))
-                                : 0x0fU) : 0x0fU);
-                }
-                if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
-                              >> 3U)))) {
                     if ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
                         if ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                            vlSelfRef.pipeline_tb__DOT__dut__DOT__c_regwren = 1U;
+                            if ((1U == (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                                        >> 0x00000019U))) {
+                                if ((0x00004000U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                                    vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel = 0x0fU;
+                                }
+                            } else {
+                                vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel 
+                                    = ((0x00004000U 
+                                        & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
+                                        ? ((0x00002000U 
+                                            & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
+                                            ? ((0x00001000U 
+                                                & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
+                                                ? 2U
+                                                : 3U)
+                                            : ((0x00001000U 
+                                                & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
+                                                ? (
+                                                   (0x20U 
+                                                    == 
+                                                    (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                                                     >> 0x00000019U))
+                                                    ? 7U
+                                                    : 6U)
+                                                : 4U))
+                                        : ((0x00002000U 
+                                            & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
+                                            ? ((0x00001000U 
+                                                & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
+                                                ? 9U
+                                                : 8U)
+                                            : ((0x00001000U 
+                                                & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
+                                                ? 5U
+                                                : (
+                                                   (0x20U 
+                                                    == 
+                                                    (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                                                     >> 0x00000019U))
+                                                    ? 1U
+                                                    : 0U))));
+                            }
+                        } else {
+                            vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel = 0x0fU;
+                        }
+                    } else {
+                        vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel = 0x0fU;
+                    }
+                }
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__dx_imm_i 
+                    = ((- (IData)((IData)((4U == (0x0000000cU 
+                                                  & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn))))) 
+                       & __VdfgRegularize_h6e95ff9d_0_12);
+            } else {
+                if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                              >> 3U)))) {
+                    if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                                  >> 2U)))) {
+                        if ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                            if ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                                vlSelfRef.pipeline_tb__DOT__dut__DOT__c_regwren = 0U;
+                            }
                         }
                     }
                 }
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__imm_o 
-                    = ((- (IData)((IData)((4U == (0x0000000cU 
-                                                  & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn))))) 
-                       & __VdfgRegularize_h6e95ff9d_0_10);
-            } else {
                 if ((8U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
                     vlSelfRef.pipeline_tb__DOT__dut__DOT__c_wbsel = 0U;
                     vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel = 0x0fU;
@@ -2447,18 +3133,7 @@ void Vpipeline_tb___024root___nba_sequent__TOP__4(Vpipeline_tb___024root* vlSelf
                     vlSelfRef.pipeline_tb__DOT__dut__DOT__c_wbsel = 0U;
                     vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel = 0x0fU;
                 }
-                if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
-                              >> 3U)))) {
-                    if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
-                                  >> 2U)))) {
-                        if ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                            if ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                                vlSelfRef.pipeline_tb__DOT__dut__DOT__c_regwren = 0U;
-                            }
-                        }
-                    }
-                }
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__imm_o 
+                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__dx_imm_i 
                     = ((((- (IData)((vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
                                      >> 0x0000001fU))) 
                          << 0x0000000cU) | ((0x00000fe0U 
@@ -2472,6 +3147,14 @@ void Vpipeline_tb___024root___nba_sequent__TOP__4(Vpipeline_tb___024root* vlSelf
                                               & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn))))));
             }
         } else if ((0x00000010U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+            if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                          >> 3U)))) {
+                if ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                    if ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                        vlSelfRef.pipeline_tb__DOT__dut__DOT__c_regwren = 1U;
+                    }
+                }
+            }
             if ((8U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
                 vlSelfRef.pipeline_tb__DOT__dut__DOT__c_wbsel = 0U;
                 vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel = 0x0fU;
@@ -2511,21 +3194,24 @@ void Vpipeline_tb___024root___nba_sequent__TOP__4(Vpipeline_tb___024root* vlSelf
                 vlSelfRef.pipeline_tb__DOT__dut__DOT__c_wbsel = 0U;
                 vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel = 0x0fU;
             }
-            if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
-                          >> 3U)))) {
-                if ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                    if ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                        vlSelfRef.pipeline_tb__DOT__dut__DOT__c_regwren = 1U;
-                    }
-                }
-            }
-            vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__imm_o 
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__dx_imm_i 
                 = (((4U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)
-                     ? __VdfgRegularize_h6e95ff9d_0_10
-                     : __VdfgRegularize_h6e95ff9d_0_3) 
+                     ? __VdfgRegularize_h6e95ff9d_0_12
+                     : __VdfgRegularize_h6e95ff9d_0_4) 
                    & (- (IData)((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
                                           >> 3U))))));
         } else {
+            if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                          >> 3U)))) {
+                if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
+                              >> 2U)))) {
+                    if ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                        if ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
+                            vlSelfRef.pipeline_tb__DOT__dut__DOT__c_regwren = 1U;
+                        }
+                    }
+                }
+            }
             if ((8U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
                 vlSelfRef.pipeline_tb__DOT__dut__DOT__c_wbsel = 0U;
                 vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel = 0x0fU;
@@ -2544,41 +3230,15 @@ void Vpipeline_tb___024root___nba_sequent__TOP__4(Vpipeline_tb___024root* vlSelf
                 vlSelfRef.pipeline_tb__DOT__dut__DOT__c_wbsel = 0U;
                 vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel = 0x0fU;
             }
-            if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
-                          >> 3U)))) {
-                if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
-                              >> 2U)))) {
-                    if ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                        if ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                            vlSelfRef.pipeline_tb__DOT__dut__DOT__c_regwren = 1U;
-                        }
-                    }
-                }
-            }
-            vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__imm_o 
-                = (__VdfgRegularize_h6e95ff9d_0_3 & 
+            vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__dx_imm_i 
+                = (__VdfgRegularize_h6e95ff9d_0_4 & 
                    ((- (IData)((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
                                          >> 3U))))) 
                     & (- (IData)((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
                                            >> 2U)))))));
         }
-        if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
-                      >> 5U)))) {
-            if ((0x00000010U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                if ((1U & (~ (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
-                              >> 3U)))) {
-                    if ((4U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                        if ((2U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                            if ((1U & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) {
-                                vlSelfRef.pipeline_tb__DOT__dut__DOT__c_rs1sel = 1U;
-                            }
-                        }
-                    }
-                }
-            }
-        }
     }
-    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_6 = ((0x33U 
+    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_8 = ((0x33U 
                                                  == 
                                                  (0x0000007fU 
                                                   & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) 
@@ -2608,31 +3268,21 @@ void Vpipeline_tb___024root___nba_sequent__TOP__4(Vpipeline_tb___024root* vlSelf
                                                           == 
                                                           (0x0000007fU 
                                                            & vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn)) 
-                                                         | (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_6))))));
-    vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall 
+                                                         | (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_8))))));
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__load_hazard 
         = ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_memren) 
            & ((0U != (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rd)) 
               & (((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rd) 
-                  == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__rs2_o)) 
+                  == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__rs1_o)) 
                  | ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rd) 
-                    == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__rs1_o)))));
+                    == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__rs2_o)))));
 }
 
 void Vpipeline_tb___024root___nba_comb__TOP__0(Vpipeline_tb___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vpipeline_tb___024root___nba_comb__TOP__0\n"); );
     Vpipeline_tb__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
-    // Locals
-    CData/*0:0*/ __VdfgRegularize_h6e95ff9d_0_4;
-    __VdfgRegularize_h6e95ff9d_0_4 = 0;
     // Body
-    vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__rs2_sel_o 
-        = ((((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2) 
-             == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_rd)) 
-            & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__xm_open))
-            ? 1U : (2U & (- (IData)((((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2) 
-                                      == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_rd)) 
-                                     & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__mw_open))))));
     vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__rs1_sel_o 
         = ((((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs1) 
              == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_rd)) 
@@ -2640,6 +3290,23 @@ void Vpipeline_tb___024root___nba_comb__TOP__0(Vpipeline_tb___024root* vlSelf) {
             ? 1U : (2U & (- (IData)((((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs1) 
                                       == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_rd)) 
                                      & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__mw_open))))));
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__rs2_sel_o 
+        = ((((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2) 
+             == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_rd)) 
+            & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__xm_open))
+            ? 1U : (2U & (- (IData)((((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2) 
+                                      == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_rd)) 
+                                     & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__mw_open))))));
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__start_i 
+        = ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__mul_busy_o) 
+               | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__mul_done))) 
+           & ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3) 
+                  >> 2U)) & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_is_m)));
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__hold 
+        = ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_is_div)
+                ? (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div_done)
+                : (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__mul_done))) 
+           & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_is_m));
     vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__dx_rs1data_i 
         = ((((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_rd) 
              == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__rs1_o)) 
@@ -2647,86 +3314,168 @@ void Vpipeline_tb___024root___nba_comb__TOP__0(Vpipeline_tb___024root* vlSelf) {
             ? vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__datawb_i
             : vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
            [vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__rs1_o]);
-    vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass_rs2_data 
-        = ((1U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__rs2_sel_o))
-            ? vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_bypass_data
-            : ((2U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__rs2_sel_o))
-                ? vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__datawb_i
-                : vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2data));
-    vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass_rs1_data 
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__dividend_i 
         = ((1U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__rs1_sel_o))
             ? vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_bypass_data
             : ((2U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__rs1_sel_o))
                 ? vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__datawb_i
                 : vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs1data));
-    vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i 
-        = ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_immsel)
-            ? vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_imm
-            : vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass_rs2_data);
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_i 
+        = ((1U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__rs2_sel_o))
+            ? vlSelfRef.pipeline_tb__DOT__dut__DOT__xm_bypass_data
+            : ((2U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__rs2_sel_o))
+                ? vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__datawb_i
+                : vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2data));
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall 
+        = ((~ (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__hold)) 
+           & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__load_hazard));
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__stall = ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__hold) 
+                                                   | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__load_hazard));
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__dvd_neg 
+        = ((~ (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3)) 
+           & (vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__dividend_i 
+              >> 0x0000001fU));
     vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
         = ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs1sel)
             ? vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc
-            : vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass_rs1_data);
-    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_5 = (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
+            : vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__dividend_i);
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__dvs_neg 
+        = ((~ (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3)) 
+           & (vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_i 
+              >> 0x0000001fU));
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i 
+        = ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_immsel)
+            ? vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_imm
+            : vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_i);
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_mag 
+        = ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__dvs_neg)
+            ? (- vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_i)
+            : vlSelfRef.pipeline_tb__DOT__dut__DOT__div1__DOT__divisor_i);
+    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_6 = (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
                                                 == vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i);
-    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0 = (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
+    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_1 = (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
                                                 < vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i);
-    __VdfgRegularize_h6e95ff9d_0_4 = VL_LTS_III(32, vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i, vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i);
-    if ((0x63U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_opcode))) {
-        vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__res_o 
-            = (vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc 
-               + vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_imm);
-        vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__brtaken_o 
-            = (1U & ((4U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3))
-                      ? ((2U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3))
-                          ? ((1U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3))
-                              ? (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
-                                 >= vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i)
-                              : (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0))
-                          : ((1U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3))
-                              ? VL_GTES_III(32, vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i, vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i)
-                              : (IData)(__VdfgRegularize_h6e95ff9d_0_4)))
-                      : ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3) 
-                             >> 1U)) & ((1U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3))
-                                         ? (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
-                                            != vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i)
-                                         : (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_5)))));
-    } else {
-        vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__res_o 
-            = ((8U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel))
-                ? ((- (IData)((1U & (~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel) 
-                                        >> 1U))))) 
-                   & (((1U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel))
-                        ? (1U & (- (IData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_0))))
-                        : (1U & (- (IData)((IData)(__VdfgRegularize_h6e95ff9d_0_4))))) 
-                      & (- (IData)((1U & (~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel) 
-                                             >> 2U)))))))
-                : ((4U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel))
-                    ? ((2U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel))
-                        ? ((1U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel))
-                            ? VL_SHIFTRS_III(32,32,5, vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i, 
-                                             (0x0000001fU 
-                                              & vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i))
-                            : (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
-                               >> (0x0000001fU & vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i)))
-                        : ((1U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel))
-                            ? (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
-                               << (0x0000001fU & vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i))
-                            : (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
-                               ^ vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i)))
-                    : ((2U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel))
-                        ? ((1U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel))
-                            ? (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
-                               | vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i)
-                            : (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
-                               & vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i))
-                        : ((1U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel))
-                            ? (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
-                               - vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i)
-                            : (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
-                               + vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i)))));
-        vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__brtaken_o = 0U;
-    }
+    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_5 = VL_LTS_III(32, vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i, vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i);
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__brtaken_o 
+        = ((0x63U == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_opcode)) 
+           & ((4U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3))
+               ? ((2U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3))
+                   ? ((1U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3))
+                       ? (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
+                          >= vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i)
+                       : (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_1))
+                   : ((1U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3))
+                       ? VL_GTES_III(32, vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i, vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i)
+                       : (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_5)))
+               : ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3) 
+                      >> 1U)) & ((1U & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3))
+                                  ? (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
+                                     != vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i)
+                                  : (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_6)))));
+    vlSelfRef.pipeline_tb__DOT__dut__DOT__e_res = ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_is_m)
+                                                    ? 
+                                                   ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_is_div)
+                                                     ? 
+                                                    ((2U 
+                                                      & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3))
+                                                      ? vlSelfRef.pipeline_tb__DOT__dut__DOT__div_rem
+                                                      : vlSelfRef.pipeline_tb__DOT__dut__DOT__div_quo)
+                                                     : 
+                                                    (((2U 
+                                                       & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__op_mul))
+                                                       ? (IData)(
+                                                                 (vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__product_q 
+                                                                  >> 0x00000020U))
+                                                       : 
+                                                      ((1U 
+                                                        & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__op_mul))
+                                                        ? (IData)(
+                                                                  (vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__product_q 
+                                                                   >> 0x00000020U))
+                                                        : (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__product_q))) 
+                                                     & (- (IData)(
+                                                                  (1U 
+                                                                   & (~ 
+                                                                      ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__multiplication1__DOT__op_mul) 
+                                                                       >> 2U)))))))
+                                                    : 
+                                                   ((0x63U 
+                                                     == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_opcode))
+                                                     ? 
+                                                    (vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pc 
+                                                     + vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_imm)
+                                                     : 
+                                                    ((8U 
+                                                      & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel))
+                                                      ? 
+                                                     ((- (IData)(
+                                                                 (1U 
+                                                                  & (~ 
+                                                                     ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel) 
+                                                                      >> 1U))))) 
+                                                      & (((1U 
+                                                           & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel))
+                                                           ? 
+                                                          (1U 
+                                                           & (- (IData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_1))))
+                                                           : 
+                                                          (1U 
+                                                           & (- (IData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_5))))) 
+                                                         & (- (IData)(
+                                                                      (1U 
+                                                                       & (~ 
+                                                                          ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel) 
+                                                                           >> 2U)))))))
+                                                      : 
+                                                     ((4U 
+                                                       & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel))
+                                                       ? 
+                                                      ((2U 
+                                                        & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel))
+                                                        ? 
+                                                       ((1U 
+                                                         & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel))
+                                                         ? 
+                                                        VL_SHIFTRS_III(32,32,5, vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i, 
+                                                                       (0x0000001fU 
+                                                                        & vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i))
+                                                         : 
+                                                        (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
+                                                         >> 
+                                                         (0x0000001fU 
+                                                          & vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i)))
+                                                        : 
+                                                       ((1U 
+                                                         & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel))
+                                                         ? 
+                                                        (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
+                                                         << 
+                                                         (0x0000001fU 
+                                                          & vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i))
+                                                         : 
+                                                        (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
+                                                         ^ vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i)))
+                                                       : 
+                                                      ((2U 
+                                                        & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel))
+                                                        ? 
+                                                       ((1U 
+                                                         & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel))
+                                                         ? 
+                                                        (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
+                                                         | vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i)
+                                                         : 
+                                                        (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
+                                                         & vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i))
+                                                        : 
+                                                       ((1U 
+                                                         & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel))
+                                                         ? 
+                                                        (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
+                                                         - vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i)
+                                                         : 
+                                                        (vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs1_i 
+                                                         + vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__bc__DOT__rs2_i)))))));
     vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush 
         = ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_pcsel) 
            | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__brtaken_o));
@@ -2739,92 +3488,27 @@ void Vpipeline_tb___024root___eval_nba(Vpipeline_tb___024root* vlSelf) {
     // Body
     if ((1ULL & vlSelfRef.__VnbaTriggered[0U])) {
         Vpipeline_tb___024root___nba_sequent__TOP__0(vlSelf);
-        vlSelfRef.__Vm_traceActivity[2U] = 1U;
+        vlSelfRef.__Vm_traceActivity[4U] = 1U;
     }
     if ((5ULL & vlSelfRef.__VnbaTriggered[0U])) {
-        {
-            // Inlined CFunc: _nba_sequent__TOP__1
-            vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2sel 
-                = ((1U & (~ (IData)(vlSelfRef.pipeline_tb__DOT__rst))) 
-                   && ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
-                           | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) 
-                       & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__c_rs2sel)));
-            if (vlSelfRef.pipeline_tb__DOT__rst) {
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_shamt = 0U;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel = 0U;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs1data = 0U;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_insn = 0x00000013U;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct7 = 0U;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2data = 0U;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3 = 0U;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_wbsel = 0U;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_imm = 0U;
-            } else if (((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
-                        | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) {
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_shamt = 0U;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel = 0U;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs1data = 0U;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_insn = 0x00000013U;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct7 = 0U;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2data = 0U;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3 = 0U;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_wbsel = 0U;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_imm = 0U;
-            } else {
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_shamt 
-                    = (0x0000001fU & vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__imm_o);
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_alusel 
-                    = vlSelfRef.pipeline_tb__DOT__dut__DOT__c_alusel;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs1data 
-                    = vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__dx_rs1data_i;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_insn 
-                    = vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct7 
-                    = (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
-                       >> 0x00000019U);
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs2data 
-                    = ((((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__mw_rd) 
-                         == (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__rs2_o)) 
-                        & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__bypass1__DOT__mw_open))
-                        ? vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__datawb_i
-                        : vlSelfRef.pipeline_tb__DOT__dut__DOT__register_file1__DOT__x
-                       [vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__rs2_o]);
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_funct3 
-                    = (7U & (vlSelfRef.pipeline_tb__DOT__dut__DOT__d_insn 
-                             >> 0x0000000cU));
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_wbsel 
-                    = vlSelfRef.pipeline_tb__DOT__dut__DOT__c_wbsel;
-                vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_imm 
-                    = vlSelfRef.pipeline_tb__DOT__dut__DOT__decode1__DOT__imm_o;
-            }
-            vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_rs1sel 
-                = ((1U & (~ (IData)(vlSelfRef.pipeline_tb__DOT__rst))) 
-                   && ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
-                           | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) 
-                       & (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__c_rs1sel)));
-            vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_immsel 
-                = ((1U & (~ (IData)(vlSelfRef.pipeline_tb__DOT__rst))) 
-                   && (1U & ((~ ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush) 
-                                 | (IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__stall))) 
-                             & (~ (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_6)))));
-        }
-        vlSelfRef.__Vm_traceActivity[3U] = 1U;
+        Vpipeline_tb___024root___nba_sequent__TOP__1(vlSelf);
+        vlSelfRef.__Vm_traceActivity[5U] = 1U;
     }
     if ((2ULL & vlSelfRef.__VnbaTriggered[0U])) {
         Vpipeline_tb___024root___nba_sequent__TOP__2(vlSelf);
-        vlSelfRef.__Vm_traceActivity[4U] = 1U;
+        vlSelfRef.__Vm_traceActivity[6U] = 1U;
     }
     if ((1ULL & vlSelfRef.__VnbaTriggered[0U])) {
         Vpipeline_tb___024root___nba_sequent__TOP__3(vlSelf);
-        vlSelfRef.__Vm_traceActivity[5U] = 1U;
+        vlSelfRef.__Vm_traceActivity[7U] = 1U;
     }
     if ((5ULL & vlSelfRef.__VnbaTriggered[0U])) {
         Vpipeline_tb___024root___nba_sequent__TOP__4(vlSelf);
-        vlSelfRef.__Vm_traceActivity[6U] = 1U;
+        vlSelfRef.__Vm_traceActivity[8U] = 1U;
     }
     if ((5ULL & vlSelfRef.__VnbaTriggered[0U])) {
         Vpipeline_tb___024root___nba_comb__TOP__0(vlSelf);
-        vlSelfRef.__Vm_traceActivity[7U] = 1U;
+        vlSelfRef.__Vm_traceActivity[9U] = 1U;
     }
     if ((1ULL & vlSelfRef.__VnbaTriggered[0U])) {
         {
@@ -2837,7 +3521,7 @@ void Vpipeline_tb___024root___eval_nba(Vpipeline_tb___024root* vlSelf) {
             if (VL_UNLIKELY(((0x00002710U <= vlSelfRef.pipeline_tb__DOT__counter)))) {
                 VL_WRITEF_NX("[%0t] %%Fatal: pipeline_tb.sv:73: Assertion failed in %m: FAIL: Simulation timeout\n",3, 'M',vlSymsp->name(),"pipeline_tb", 'T',-9
                              , '#',64,VL_TIME_UNITED_Q(1000));
-                VL_STOP_MT("pipeline_tb.sv", 73, "", false);
+                VL_STOP_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb.sv", 73, "", false);
             }
             vlSelfRef.pipeline_tb__DOT__counter = __Vinline_0__nba_sequent__TOP__5___Vdly__pipeline_tb__DOT__counter;
             vlSelfRef.pipeline_tb__DOT__dut__DOT__fetch1__DOT__pc_o 
@@ -2907,14 +3591,14 @@ void Vpipeline_tb___024root___eval_nba(Vpipeline_tb___024root* vlSelf) {
                 }
             }
         }
-        vlSelfRef.__Vm_traceActivity[8U] = 1U;
+        vlSelfRef.__Vm_traceActivity[10U] = 1U;
     }
     if ((5ULL & vlSelfRef.__VnbaTriggered[0U])) {
         {
             // Inlined CFunc: _nba_comb__TOP__1
             vlSelfRef.pipeline_tb__DOT__dut__DOT__fetch1__DOT__next_pc_i 
                 = ((IData)(vlSelfRef.pipeline_tb__DOT__dut__DOT__dx_reg1__DOT__flush)
-                    ? vlSelfRef.pipeline_tb__DOT__dut__DOT__e_alu1__DOT__res_o
+                    ? vlSelfRef.pipeline_tb__DOT__dut__DOT__e_res
                     : vlSelfRef.pipeline_tb__DOT__dut__DOT__fetch1__DOT__pc_o);
         }
     }
@@ -3023,7 +3707,7 @@ bool Vpipeline_tb___024root___eval_phase__inact(Vpipeline_tb___024root* vlSelf) 
     // Body
     __VinactExecute = vlSelfRef.__VdlySched.awaitingZeroDelay();
     if (__VinactExecute) {
-        VL_FATAL_MT("pipeline_tb.sv", 12, "", "ZERODLY: Design Verilated with '--no-sched-zero-delay', but #0 delay executed at runtime");
+        VL_FATAL_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb.sv", 12, "", "ZERODLY: Design Verilated with '--no-sched-zero-delay', but #0 delay executed at runtime");
     }
     return (__VinactExecute);
 }
@@ -3068,13 +3752,13 @@ void Vpipeline_tb___024root___eval(Vpipeline_tb___024root* vlSelf) {
 #ifdef VL_DEBUG
             Vpipeline_tb___024root___dump_triggers__act(vlSelfRef.__VnbaTriggered, "nba"s);
 #endif
-            VL_FATAL_MT("pipeline_tb.sv", 12, "", "DIDNOTCONVERGE: NBA region did not converge after '--converge-limit' of 10000 tries");
+            VL_FATAL_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb.sv", 12, "", "DIDNOTCONVERGE: NBA region did not converge after '--converge-limit' of 10000 tries");
         }
         __VnbaIterCount = ((IData)(1U) + __VnbaIterCount);
         vlSelfRef.__VinactIterCount = 0U;
         do {
             if (VL_UNLIKELY(((0x00002710U < vlSelfRef.__VinactIterCount)))) {
-                VL_FATAL_MT("pipeline_tb.sv", 12, "", "DIDNOTCONVERGE: Inactive region did not converge after '--converge-limit' of 10000 tries");
+                VL_FATAL_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb.sv", 12, "", "DIDNOTCONVERGE: Inactive region did not converge after '--converge-limit' of 10000 tries");
             }
             vlSelfRef.__VinactIterCount = ((IData)(1U) 
                                            + vlSelfRef.__VinactIterCount);
@@ -3084,7 +3768,7 @@ void Vpipeline_tb___024root___eval(Vpipeline_tb___024root* vlSelf) {
 #ifdef VL_DEBUG
                     Vpipeline_tb___024root___dump_triggers__act(vlSelfRef.__VactTriggered, "act"s);
 #endif
-                    VL_FATAL_MT("pipeline_tb.sv", 12, "", "DIDNOTCONVERGE: Active region did not converge after '--converge-limit' of 10000 tries");
+                    VL_FATAL_MT("/eecs/home/ailiyazj/repos/EECS4201_Project/verif/pipeline_tb.sv", 12, "", "DIDNOTCONVERGE: Active region did not converge after '--converge-limit' of 10000 tries");
                 }
                 vlSelfRef.__VactIterCount = ((IData)(1U) 
                                              + vlSelfRef.__VactIterCount);

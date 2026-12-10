@@ -69,6 +69,48 @@ task automatic check_basic_pipeline;
 
 endtask
 
+task automatic check_div_ops;
+
+    $display("");
+    $display("===========================================");
+    $display("       DIVISION OPERATIONS CHECK");
+    $display("===========================================");
+
+    expect_reg(1, 32'hffff_ff9c);
+    expect_reg(2, 32'd7);
+    expect_reg(3, 32'hffff_fff2);
+    expect_reg(4, 32'h2492_4916);
+    expect_reg(5, 32'hffff_fffe);
+    expect_reg(6, 32'd2);
+
+    if (insn_exe != 7)
+        $fatal(1, "FAIL: Expected 7 executed instructions, got %0d", insn_exe);
+    else
+        $display("PASS: Counted all 7 program instructions");
+
+    require_event("Divider-induced pipeline stall", stall_events);
+
+endtask
+
+task automatic check_mat_inv;
+
+    $display("");
+    $display("===========================================");
+    $display("       MATRIX INVERSION CHECK");
+    $display("===========================================");
+
+    expect_reg(4, 32'h0000_0038);
+    expect_reg(5, 32'h0000_0004);
+    expect_reg(6, 32'hffff_ffe6);
+    expect_reg(10, 32'hffff_ffeb);
+    expect_reg(11, 32'h0000_0020);
+    expect_reg(12, 32'h0000_0004);
+    expect_reg(16, 32'hffff_fff1);
+    expect_reg(17, 32'hffff_ffe7);
+    expect_reg(18, 32'h0000_0022);
+
+endtask
+
 task automatic check_mx_rs1_alu;
 
     $display("");
@@ -397,6 +439,10 @@ task automatic check_selected_test;
 
     if (test_case == "5-stage-pipeline") begin
         check_basic_pipeline();
+    end else if (test_case == "div-ops") begin
+        check_div_ops();
+    end else if (test_case == "mat-inv" || test_case == "mat-inv-softdiv") begin
+        check_mat_inv();
     end else if (test_case == "mx-bypass-rs1-alu") begin
         check_mx_rs1_alu();
     end else if (test_case == "mx-bypass-rs2-alu") begin

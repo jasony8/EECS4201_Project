@@ -90,7 +90,7 @@ module pipeline_tb;
         if (!rst) begin
 
             if (
-                dut.f_insn == ECALL &&
+                dut.dx_insn == ECALL &&
                 ecall_delay_cnt == 0
             )
                 ecall_delay_cnt = 5;

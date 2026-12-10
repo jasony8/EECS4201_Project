@@ -84,12 +84,28 @@ module control_mul_tb;
         end else begin
             $display("Test case 3 passed: MUL operation");
         end
-        
+
+        // DIV, DIVU, REM, and REMU use the divider path and still write rd.
+        for (int div_funct3 = 4; div_funct3 < 8; div_funct3++) begin
+            opcode_i = `R_TYPE;
+            funct7_i = `F7_MEXT;
+            funct3_i = 3'(div_funct3);
+
+            #1;
+            if (mul_en_o !== 1'b0 || regwren_o !== 1'b1 ||
+                wbsel_o !== `WB_ALU || alusel_o !== `ALU_NOP) begin
+                $display("Test failed: M-extension funct3=%0d", div_funct3);
+                error++;
+            end else begin
+                $display("Test passed: M-extension funct3=%0d", div_funct3);
+            end
+        end
+
         #1;
         if (error == 0) begin
             $display("All test cases passed.");
         end else begin
-            $display("%0d test cases failed.", error);
+            $fatal(1, "%0d test cases failed.", error);
         end
         $finish;
 

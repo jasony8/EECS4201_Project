@@ -7,7 +7,7 @@ VERIF_DIR      := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 DESIGN_DIR     := $(abspath $(VERIF_DIR)/../code)
 TESTS_BASE_DIR := $(VERIF_DIR)/tests
 SIM_DIR        := $(VERIF_DIR)/Sim
-OBJ_DIR        := $(VERIF_DIR)/obj_dir
+OBJ_DIR        = $(VERIF_DIR)/obj_dir_$(TOP_MODULE)
 
 # --- COMPILER CONFIG ---
 VERILATOR ?= verilator
@@ -36,13 +36,7 @@ LINE_COUNT := $(strip $(shell [ -f "$(FULL_PATH)" ] && grep -c '[^[:space:]]' "$
 # Automatically collect all .sv files in design/code/
 DESIGN_SRCS := $(wildcard $(DESIGN_DIR)/*.sv)
 
-# Automatically inspect hut.sv for signals before compiling
-HAS_STALL := $(shell grep -E -q '\bstall\b'  path/to/hut.sv && echo "-DHAS_STALL_SIGNAL")
-HAS_FLUSH := $(shell grep -E -q '\bflush\b'  path/to/hut.sv && echo "-DHAS_FLUSH_SIGNAL")
-
-EXTRA_FLAGS += $(HAS_FLUSH) $(HAS_STALL)
-
-.PHONY: all clean help run run-all sim sim-all $(SIM_DIR)
+.PHONY: all clean help run run-all sim sim-all compare-mat-inv $(SIM_DIR)
 
 all: sim-all
 
@@ -53,6 +47,9 @@ $(SIM_DIR):
 ifeq ($(findstring insn-bmarks,$(TEST_DIR)),insn-bmarks)
     TB_SRC := $(VERIF_DIR)/rv_official_tb.sv
     TOP_MODULE := rv_official_tb
+else ifeq ($(findstring pipeline_tests,$(TEST_DIR)),pipeline_tests)
+    TB_SRC := $(VERIF_DIR)/pipeline_tb.sv
+    TOP_MODULE := pipeline_tb
 else
     TB_SRC := $(VERIF_DIR)/top_tb.sv
     TOP_MODULE := top_tb
@@ -99,7 +96,7 @@ compile-tb: $(SIM_DIR)
 # --- SIMULATION EXECUTION ---
 run: compile-tb
 	@LOG_FILE="$(VERIF_DIR)/_results.txt"; \
-	$(OBJ_DIR)/Vtop_tb > sim_out.tmp 2>&1; \
+	$(OBJ_DIR)/Vtop_tb "+MEM_PATH=$(FULL_PATH)" "+TEST_CASE=$(MEM_NAME)" > sim_out.tmp 2>&1; \
 	TIMESTAMP=$$(date '+%Y-%m-%d %H:%M:%S'); \
 	CYCLES=$$(sed -n 's/.*Total Cycles[[:space:]]*:[[:space:]]*\([0-9]*\).*/\1/p' sim_out.tmp | tail -n1); \
 	STALLS=$$(sed -n 's/.*Stalls[[:space:]]*:[[:space:]]*\([0-9]*\).*/\1/p' sim_out.tmp | tail -n1); \
@@ -109,13 +106,13 @@ run: compile-tb
 	STALLS=$${STALLS:-N/A}; \
 	SQUASHES=$${SQUASHES:-N/A}; \
 	CPI=$${CPI:-N/A}; \
-	if grep -q "Test Passed" sim_out.tmp; then \
+	if grep -qi "Test Passed" sim_out.tmp; then \
 		printf "%-30s %-20s %-8s %-12s %-8s %-10s %-6s\n" "$(MEM_NAME)" "$$TIMESTAMP" "PASS" "$$CYCLES" "$$STALLS" "$$SQUASHES" "$$CPI" >> $$LOG_FILE; \
 	else \
 		printf "%-30s %-20s %-8s %-12s %-8s %-10s %-6s\n" "$(MEM_NAME)" "$$TIMESTAMP" "FAIL" "$$CYCLES" "$$STALLS" "$$SQUASHES" "$$CPI" >> $$LOG_FILE; \
 	fi; \
 	cat sim_out.tmp; rm -f sim_out.tmp; \
-	for vcd in dump.vcd top_tb.vcd wave.vcd vlt_dump.vcd; do \
+	for vcd in dump.vcd pipeline_tb.vcd top_tb.vcd wave.vcd vlt_dump.vcd; do \
 		if [ -f "$$vcd" ]; then mv "$$vcd" $(SIM_DIR)/$(MEM_NAME).vcd; break; fi; \
 	done
 
@@ -150,6 +147,45 @@ endif
 		$(MAKE) run TEST_DIR=$(TEST_DIR) TEST=$(TEST) DT=$(DT) QUIET_BUILD=1; \
 	fi
 
+compare-mat-inv:
+	@set -eu; \
+	tmp_dir=$$(mktemp -d /tmp/eecs4201-mat-inv-compare.XXXXXX); \
+	trap 'rm -rf "$$tmp_dir"' EXIT; \
+	run_benchmark() { \
+		label=$$1; test_name=$$2; \
+		obj_dir="$$tmp_dir/$$label/obj"; run_dir="$$tmp_dir/$$label/run"; \
+		mkdir -p "$$run_dir"; \
+		if ! $(MAKE) --no-print-directory compile-tb TEST_DIR=pipeline_tests TEST=$$test_name OBJ_DIR="$$obj_dir" SIM_DIR="$$tmp_dir/sim" QUIET_BUILD=1 > "$$tmp_dir/$$label.build.log" 2>&1; then \
+			cat "$$tmp_dir/$$label.build.log"; return 1; \
+		fi; \
+		if ! (cd "$$run_dir" && "$$obj_dir/Vtop_tb" "+MEM_PATH=$(TESTS_BASE_DIR)/pipeline_tests/$$test_name.x" "+TEST_CASE=$$test_name") > "$$tmp_dir/$$label.log" 2>&1; then \
+			cat "$$tmp_dir/$$label.log"; return 1; \
+		fi; \
+		if ! grep -qi "TEST PASSED" "$$tmp_dir/$$label.log"; then \
+			cat "$$tmp_dir/$$label.log"; return 1; \
+		fi; \
+	}; \
+	run_benchmark hardware mat-inv; \
+	run_benchmark software mat-inv-softdiv; \
+	read_metric() { \
+		sed -n "s/.*$$2[[:space:]]*:[[:space:]]*\\([0-9.]*\\).*/\\1/p" "$$1" | tail -n 1; \
+	}; \
+	printf "\n%-22s %10s %10s %12s %10s %8s %8s\n" "Benchmark" "Instructions" "Cycles" "Latency (ns)" "Stalls" "Squashes" "CPI"; \
+	for label in hardware software; do \
+		log="$$tmp_dir/$$label.log"; \
+		if [ "$$label" = hardware ]; then test_name=mat-inv; display="Hardware DIV"; else test_name=mat-inv-softdiv; display="Software DIV"; fi; \
+		instructions=$$(read_metric "$$log" "Executed Instructions"); \
+		cycles=$$(read_metric "$$log" "Total Latency"); \
+		latency_ns=$$((cycles * 2)); \
+		stalls=$$(read_metric "$$log" "Stalls"); \
+		squashes=$$(read_metric "$$log" "Squashes"); \
+		cpi=$$(sed -n 's/.*Final CPI[[:space:]]*:[[:space:]]*\\([0-9.]*\\).*/\\1/p' "$$log" | tail -n 1); \
+		printf "%-22s %10s %10s %12s %10s %8s %8s\n" "$$display" "$$instructions" "$$cycles" "$$latency_ns" "$$stalls" "$$squashes" "$$cpi"; \
+	done; \
+	hardware_cycles=$$(read_metric "$$tmp_dir/hardware.log" "Total Latency"); \
+	software_cycles=$$(read_metric "$$tmp_dir/software.log" "Total Latency"); \
+	awk -v hw="$$hardware_cycles" -v sw="$$software_cycles" 'BEGIN { if (hw > 0) printf "Software-divider run took %.2fx the hardware-divider latency\n\n", sw / hw; }'
+
 sim-all:
 	@echo "------------------------------------------------------------"
 	@echo "Running all tests across subdirectories in $(TESTS_BASE_DIR)"
@@ -157,7 +193,6 @@ sim-all:
 	@for dir in $(ALL_TEST_DIRS); do \
 		echo $$dir; \
 		$(MAKE) run-all TEST_DIR=$$dir DT=$(DT); \
-		mv obj_dir obj_dir_$$dir; \
 	done
 
 # ==============================================================================

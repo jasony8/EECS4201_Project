@@ -11,7 +11,7 @@ Vrv_official_tb__Syms::Vrv_official_tb__Syms(VerilatedContext* contextp, const c
     , TOP{this, namep}
 {
     // Check resources
-    Verilated::stackCheck(397);
+    Verilated::stackCheck(409);
     // Setup sub module instances
     // Configure time unit / time precision
     _vm_contextp__->timeunit(-9);

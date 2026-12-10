@@ -102,13 +102,16 @@ always_comb begin
             mul_en_o = 1'b1;
             mul_op_o = `F3_MULHU;
           end
+          `F3_DIV, `F3_DIVU, `F3_REM, `F3_REMU: begin
+            regwren_o = 1'b1;
+            alusel_o = `ALU_NOP;
+          end
           default: begin
             mul_en_o = 1'b0;      // Default to no multiplication operation for unsupported funct3 values
             regwren_o = 1'b0;     // Disable register write for unsupported M-extension instructions
             alusel_o = `ALU_NOP;  // Set ALU operation to NOP for unsupported M-extension instructions
           end
         endcase
-        
       end else begin
       //3. Existing ALU
         case (funct3_i)

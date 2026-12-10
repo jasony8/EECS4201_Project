@@ -29,7 +29,6 @@ VM_VPI = 0
 VM_CLASSES_FAST += \
   Vpipeline_tb \
   Vpipeline_tb___024root__0 \
-  Vpipeline_tb__main \
 
 # Generated module classes, non-fast-path, compile with low/medium optimization
 VM_CLASSES_SLOW += \

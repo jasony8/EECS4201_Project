@@ -1,5 +1,5 @@
 tb_main_verilator.o: \
- /eecs/home/kevind12/EECS4201-Project/verif/tb_main_verilator.cpp \
+ /eecs/home/ailiyazj/repos/EECS4201_Project/verif/tb_main_verilator.cpp \
  /eecs/local/share/verilator/include/verilated.h \
  /eecs/local/share/verilator/include/verilated_config.h \
  /eecs/local/share/verilator/include/verilatedos.h \
