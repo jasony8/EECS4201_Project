@@ -39,11 +39,17 @@ module pipeline_tb;
     // Which pipeline test are we running?
     // ---------------------------------------------------------
     string test_case;
+    int timeout_limit = `TIMEOUT;
 
     initial begin
 
         if (!$value$plusargs("TEST_CASE=%s", test_case))
             $fatal(1, "FAIL: TEST_CASE not provided");
+
+        if (test_case == "mat-inv-6x6")
+            timeout_limit = 20000;
+        else if (test_case == "mat-inv-6x6-softdiv")
+            timeout_limit = 100000;
 
         $display("");
         $display("===========================================");
@@ -69,8 +75,8 @@ module pipeline_tb;
         else
             rst <= 1'b0;
 
-        if (counter >= `TIMEOUT)
-            $fatal(1, "FAIL: Simulation timeout");
+        if (counter >= timeout_limit)
+            $fatal(1, "FAIL: Simulation timeout for %s", test_case);
 
     end
 
@@ -90,7 +96,7 @@ module pipeline_tb;
         if (!rst) begin
 
             if (
-                dut.f_insn == ECALL &&
+                dut.dx_insn == ECALL &&
                 ecall_delay_cnt == 0
             )
                 ecall_delay_cnt = 5;

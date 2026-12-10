@@ -2,7 +2,6 @@
 #define VL_INCLUDE_OPT include
 #include "Vpipeline_tb.cpp"
 #include "Vpipeline_tb___024root__0.cpp"
-#include "Vpipeline_tb__main.cpp"
 #include "Vpipeline_tb__Trace__0.cpp"
 #include "Vpipeline_tb___024root__Slow.cpp"
 #include "Vpipeline_tb___024root__0__Slow.cpp"
