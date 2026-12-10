@@ -105,6 +105,7 @@ always_comb begin
           `F3_DIV, `F3_DIVU, `F3_REM, `F3_REMU: begin
             regwren_o = 1'b1;
             alusel_o = `ALU_NOP;
+            // mul_en_o  = 1'b0;
           end
           default: begin
             mul_en_o = 1'b0;      // Default to no multiplication operation for unsupported funct3 values

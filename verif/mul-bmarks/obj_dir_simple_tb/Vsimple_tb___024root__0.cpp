@@ -26,393 +26,819 @@ VlCoroutine Vsimple_tb___024root___eval_initial__TOP__Vtiming__0(Vsimple_tb___02
     Vsimple_tb__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Locals
-    IData/*31:0*/ simple_tb__DOT____VlemExpr_0;
-    IData/*31:0*/ simple_tb__DOT__unnamedblk1__DOT__unnamedblk1_1__DOT____Vrepeat0;
-    simple_tb__DOT__unnamedblk1__DOT__unnamedblk1_1__DOT____Vrepeat0 = 0;
-    IData/*31:0*/ simple_tb__DOT__unnamedblk1__DOT__unnamedblk1_2__DOT____Vrepeat1;
-    simple_tb__DOT__unnamedblk1__DOT__unnamedblk1_2__DOT____Vrepeat1 = 0;
-    CData/*4:0*/ __Vtask_simple_tb__DOT__expect_write__0__rd;
-    __Vtask_simple_tb__DOT__expect_write__0__rd = 0;
-    IData/*31:0*/ __Vtask_simple_tb__DOT__expect_write__0__value;
-    __Vtask_simple_tb__DOT__expect_write__0__value = 0;
-    CData/*4:0*/ __Vtask_simple_tb__DOT__expect_write__1__rd;
-    __Vtask_simple_tb__DOT__expect_write__1__rd = 0;
-    IData/*31:0*/ __Vtask_simple_tb__DOT__expect_write__1__value;
-    __Vtask_simple_tb__DOT__expect_write__1__value = 0;
-    CData/*4:0*/ __Vtask_simple_tb__DOT__expect_write__2__rd;
-    __Vtask_simple_tb__DOT__expect_write__2__rd = 0;
-    IData/*31:0*/ __Vtask_simple_tb__DOT__expect_write__2__value;
-    __Vtask_simple_tb__DOT__expect_write__2__value = 0;
-    CData/*4:0*/ __Vtask_simple_tb__DOT__expect_write__3__rd;
-    __Vtask_simple_tb__DOT__expect_write__3__rd = 0;
-    IData/*31:0*/ __Vtask_simple_tb__DOT__expect_write__3__value;
-    __Vtask_simple_tb__DOT__expect_write__3__value = 0;
-    CData/*4:0*/ __Vtask_simple_tb__DOT__expect_write__4__rd;
-    __Vtask_simple_tb__DOT__expect_write__4__rd = 0;
-    IData/*31:0*/ __Vtask_simple_tb__DOT__expect_write__4__value;
-    __Vtask_simple_tb__DOT__expect_write__4__value = 0;
-    CData/*4:0*/ __Vtask_simple_tb__DOT__expect_write__5__rd;
-    __Vtask_simple_tb__DOT__expect_write__5__rd = 0;
-    IData/*31:0*/ __Vtask_simple_tb__DOT__expect_write__5__value;
-    __Vtask_simple_tb__DOT__expect_write__5__value = 0;
-    CData/*4:0*/ __Vtask_simple_tb__DOT__expect_write__6__rd;
-    __Vtask_simple_tb__DOT__expect_write__6__rd = 0;
-    IData/*31:0*/ __Vtask_simple_tb__DOT__expect_write__6__value;
-    __Vtask_simple_tb__DOT__expect_write__6__value = 0;
-    double __Vtask_simple_tb__DOT__print_metrics__7__cpi;
-    __Vtask_simple_tb__DOT__print_metrics__7__cpi = 0;
+    IData/*31:0*/ simple_tb__DOT__unnamedblk9__DOT__unnamedblk10__DOT__i;
+    simple_tb__DOT__unnamedblk9__DOT__unnamedblk10__DOT__i = 0;
+    IData/*31:0*/ simple_tb__DOT__unnamedblk9__DOT__unnamedblk1_1__DOT____Vrepeat0;
+    simple_tb__DOT__unnamedblk9__DOT__unnamedblk1_1__DOT____Vrepeat0 = 0;
+    IData/*31:0*/ __Vtask_simple_tb__DOT__load_program__0____VlefExpr_1;
+    __Vtask_simple_tb__DOT__load_program__0____VlefExpr_1 = 0;
+    IData/*31:0*/ __Vtask_simple_tb__DOT__load_program__0____VlefExpr_0;
+    __Vtask_simple_tb__DOT__load_program__0____VlefExpr_0 = 0;
+    IData/*31:0*/ __Vtask_simple_tb__DOT__load_program__0__unnamedblk1__DOT__i;
+    __Vtask_simple_tb__DOT__load_program__0__unnamedblk1__DOT__i = 0;
+    IData/*31:0*/ __Vtask_simple_tb__DOT__load_program__0__unnamedblk2__DOT__i;
+    __Vtask_simple_tb__DOT__load_program__0__unnamedblk2__DOT__i = 0;
+    IData/*31:0*/ __Vtask_simple_tb__DOT__predict__1__i;
+    __Vtask_simple_tb__DOT__predict__1__i = 0;
+    IData/*31:0*/ __Vtask_simple_tb__DOT__predict__1__instruction;
+    __Vtask_simple_tb__DOT__predict__1__instruction = 0;
+    IData/*31:0*/ __Vtask_simple_tb__DOT__predict__1__a;
+    __Vtask_simple_tb__DOT__predict__1__a = 0;
+    IData/*31:0*/ __Vtask_simple_tb__DOT__predict__1__b;
+    __Vtask_simple_tb__DOT__predict__1__b = 0;
+    IData/*31:0*/ __Vtask_simple_tb__DOT__predict__1__immediate;
+    __Vtask_simple_tb__DOT__predict__1__immediate = 0;
+    IData/*31:0*/ __Vtask_simple_tb__DOT__predict__1__result;
+    __Vtask_simple_tb__DOT__predict__1__result = 0;
+    CData/*6:0*/ __Vtask_simple_tb__DOT__predict__1__opcode;
+    __Vtask_simple_tb__DOT__predict__1__opcode = 0;
+    CData/*6:0*/ __Vtask_simple_tb__DOT__predict__1__funct7;
+    __Vtask_simple_tb__DOT__predict__1__funct7 = 0;
+    CData/*4:0*/ __Vtask_simple_tb__DOT__predict__1__rd;
+    __Vtask_simple_tb__DOT__predict__1__rd = 0;
+    CData/*4:0*/ __Vtask_simple_tb__DOT__predict__1__rs1;
+    __Vtask_simple_tb__DOT__predict__1__rs1 = 0;
+    CData/*4:0*/ __Vtask_simple_tb__DOT__predict__1__rs2;
+    __Vtask_simple_tb__DOT__predict__1__rs2 = 0;
+    CData/*2:0*/ __Vtask_simple_tb__DOT__predict__1__funct3;
+    __Vtask_simple_tb__DOT__predict__1__funct3 = 0;
+    QData/*63:0*/ __Vtask_simple_tb__DOT__predict__1__left;
+    __Vtask_simple_tb__DOT__predict__1__left = 0;
+    QData/*63:0*/ __Vtask_simple_tb__DOT__predict__1__right;
+    __Vtask_simple_tb__DOT__predict__1__right = 0;
+    QData/*63:0*/ __Vtask_simple_tb__DOT__predict__1__product;
+    __Vtask_simple_tb__DOT__predict__1__product = 0;
+    IData/*31:0*/ __Vtask_simple_tb__DOT__predict__1__memory_index;
+    __Vtask_simple_tb__DOT__predict__1__memory_index = 0;
+    IData/*31:0*/ __Vtask_simple_tb__DOT__check_writeback__2__i;
+    __Vtask_simple_tb__DOT__check_writeback__2__i = 0;
+    CData/*4:0*/ __Vtask_simple_tb__DOT__check_writeback__2__rd;
+    __Vtask_simple_tb__DOT__check_writeback__2__rd = 0;
+    IData/*31:0*/ __Vtask_simple_tb__DOT__check_memory__3__i;
+    __Vtask_simple_tb__DOT__check_memory__3__i = 0;
+    IData/*31:0*/ __Vtask_simple_tb__DOT__check_register__4__i;
+    __Vtask_simple_tb__DOT__check_register__4__i = 0;
+    CData/*4:0*/ __Vtask_simple_tb__DOT__check_register__4__rd;
+    __Vtask_simple_tb__DOT__check_register__4__rd = 0;
+    IData/*31:0*/ __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__first;
+    __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__first = 0;
+    IData/*31:0*/ __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__unnamedblk7__DOT__cycle;
+    __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__unnamedblk7__DOT__cycle = 0;
+    IData/*31:0*/ __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__unnamedblk8__DOT__i;
+    __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__unnamedblk8__DOT__i = 0;
+    IData/*31:0*/ __Vtask_simple_tb__DOT__print_pipeline__5__last;
+    __Vtask_simple_tb__DOT__print_pipeline__5__last = 0;
+    double __Vtask_simple_tb__DOT__print_metrics__6__cpi;
+    __Vtask_simple_tb__DOT__print_metrics__6__cpi = 0;
+    std::string __Vtemp_1;
+    std::string __Vtemp_2;
+    std::string __Vtemp_3;
+    std::string __Vtemp_4;
+    std::string __Vtemp_5;
+    std::string __Vtemp_6;
+    std::string __Vtemp_7;
+    std::string __Vtemp_8;
+    std::string __Vtemp_9;
+    std::string __Vtemp_10;
+    std::string __Vtemp_11;
     // Body
-    simple_tb__DOT____VlemExpr_0 = VL_VALUEPLUSARGS_INN(64, "IMAGE=%s"s, 
-                                                        vlSelfRef.simple_tb__DOT__unnamedblk1__DOT__program_file);
-    if (VL_UNLIKELY(((! simple_tb__DOT____VlemExpr_0)))) {
-        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:91: Assertion failed in %m: Missing +IMAGE=<program.x>\n",3, 'M',vlSymsp->name(),"simple_tb.unnamedblk1", 'T',-9
-                     , '#',64,VL_TIME_UNITED_Q(1000));
-        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 91, "", false);
+    Vsimple_tb___024root____VbeforeTrig_h552975d8__0(vlSelf, 
+                                                     "@(negedge simple_tb.clk)");
+    co_await vlSelfRef.__VtrigSched_h552975d8__0.trigger(0U, 
+                                                         nullptr, 
+                                                         "@(negedge simple_tb.clk)", 
+                                                         "../multiplication_tb/simple_tb.sv", 
+                                                         438);
+    __Vtask_simple_tb__DOT__load_program__0____VlefExpr_0 
+        = VL_VALUEPLUSARGS_INN(64, "FILE=%s"s, vlSelfRef.simple_tb__DOT__program_file);
+    if ((! __Vtask_simple_tb__DOT__load_program__0____VlefExpr_0)) {
+        __Vtask_simple_tb__DOT__load_program__0____VlefExpr_1 
+            = VL_VALUEPLUSARGS_INN(64, "IMAGE=%s"s, 
+                                   vlSelfRef.simple_tb__DOT__program_file);
+        if (VL_UNLIKELY(((! __Vtask_simple_tb__DOT__load_program__0____VlefExpr_1)))) {
+            VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:57: Assertion failed in %m: Missing +FILE=<program.x> or +IMAGE=<program.x>\n",3, 'M',vlSymsp->name(),"simple_tb.load_program", 'T',-9
+                         , '#',64,VL_TIME_UNITED_Q(1000));
+            VL_STOP_MT("../multiplication_tb/simple_tb.sv", 57, "", false);
+        }
     }
-    VL_READMEM_N(true, 32, 256, 0, vlSelfRef.simple_tb__DOT__unnamedblk1__DOT__program_file
+    __Vtask_simple_tb__DOT__load_program__0__unnamedblk1__DOT__i = 0U;
+    __Vtask_simple_tb__DOT__load_program__0__unnamedblk1__DOT__i = 0U;
+    while (VL_GTS_III(32, 0x00000100U, __Vtask_simple_tb__DOT__load_program__0__unnamedblk1__DOT__i)) {
+        vlSelfRef.simple_tb__DOT__image[(0x000000ffU 
+                                         & __Vtask_simple_tb__DOT__load_program__0__unnamedblk1__DOT__i)] = 0U;
+        __Vtask_simple_tb__DOT__load_program__0__unnamedblk1__DOT__i 
+            = ((IData)(1U) + __Vtask_simple_tb__DOT__load_program__0__unnamedblk1__DOT__i);
+    }
+    VL_READMEM_N(true, 32, 256, 0, vlSelfRef.simple_tb__DOT__program_file
+                 ,  &(vlSelfRef.simple_tb__DOT__image)
+                 , 0, ~0ULL);
+    VL_READMEM_N(true, 32, 256, 0, vlSelfRef.simple_tb__DOT__program_file
                  ,  &(vlSelfRef.simple_tb__DOT__hut__DOT__memory1__DOT__ram__DOT__main_memory)
                  , 0, ~0ULL);
-    simple_tb__DOT__unnamedblk1__DOT__unnamedblk1_1__DOT____Vrepeat0 = 2U;
-    while (VL_LTS_III(32, 0U, simple_tb__DOT__unnamedblk1__DOT__unnamedblk1_1__DOT____Vrepeat0)) {
+    while ((VL_GTS_III(32, 0x00000100U, vlSelfRef.simple_tb__DOT__count) 
+            & (0x0000006fU != vlSelfRef.simple_tb__DOT__image
+               [(0x000000ffU & vlSelfRef.simple_tb__DOT__count)]))) {
+        vlSelfRef.simple_tb__DOT__count = ((IData)(1U) 
+                                           + vlSelfRef.simple_tb__DOT__count);
+    }
+    if (VL_UNLIKELY((((0U == vlSelfRef.simple_tb__DOT__count) 
+                      | (0x00000100U == vlSelfRef.simple_tb__DOT__count))))) {
+        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:68: Assertion failed in %m: Expected instructions followed by 0000006f in %s\n",4, 'M',vlSymsp->name(),"simple_tb.load_program", 'T',-9
+                     , '#',64,VL_TIME_UNITED_Q(1000)
+                     , 'S',&(vlSelfRef.simple_tb__DOT__program_file));
+        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 68, "", false);
+    }
+    __Vtask_simple_tb__DOT__load_program__0__unnamedblk2__DOT__i = 0U;
+    __Vtask_simple_tb__DOT__load_program__0__unnamedblk2__DOT__i = 0U;
+    while (VL_GTS_III(32, 0x00000100U, __Vtask_simple_tb__DOT__load_program__0__unnamedblk2__DOT__i)) {
+        vlSelfRef.simple_tb__DOT__model_mem[(0x000000ffU 
+                                             & __Vtask_simple_tb__DOT__load_program__0__unnamedblk2__DOT__i)] 
+            = vlSelfRef.simple_tb__DOT__image[(0x000000ffU 
+                                               & __Vtask_simple_tb__DOT__load_program__0__unnamedblk2__DOT__i)];
+        __Vtask_simple_tb__DOT__load_program__0__unnamedblk2__DOT__i 
+            = ((IData)(1U) + __Vtask_simple_tb__DOT__load_program__0__unnamedblk2__DOT__i);
+    }
+    vlSelfRef.simple_tb__DOT__model_regs[0U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[0U];
+    vlSelfRef.simple_tb__DOT__model_regs[1U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[1U];
+    vlSelfRef.simple_tb__DOT__model_regs[2U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[2U];
+    vlSelfRef.simple_tb__DOT__model_regs[3U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[3U];
+    vlSelfRef.simple_tb__DOT__model_regs[4U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[4U];
+    vlSelfRef.simple_tb__DOT__model_regs[5U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[5U];
+    vlSelfRef.simple_tb__DOT__model_regs[6U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[6U];
+    vlSelfRef.simple_tb__DOT__model_regs[7U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[7U];
+    vlSelfRef.simple_tb__DOT__model_regs[8U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[8U];
+    vlSelfRef.simple_tb__DOT__model_regs[9U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[9U];
+    vlSelfRef.simple_tb__DOT__model_regs[10U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[10U];
+    vlSelfRef.simple_tb__DOT__model_regs[11U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[11U];
+    vlSelfRef.simple_tb__DOT__model_regs[12U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[12U];
+    vlSelfRef.simple_tb__DOT__model_regs[13U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[13U];
+    vlSelfRef.simple_tb__DOT__model_regs[14U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[14U];
+    vlSelfRef.simple_tb__DOT__model_regs[15U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[15U];
+    vlSelfRef.simple_tb__DOT__model_regs[16U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[16U];
+    vlSelfRef.simple_tb__DOT__model_regs[17U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[17U];
+    vlSelfRef.simple_tb__DOT__model_regs[18U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[18U];
+    vlSelfRef.simple_tb__DOT__model_regs[19U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[19U];
+    vlSelfRef.simple_tb__DOT__model_regs[20U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[20U];
+    vlSelfRef.simple_tb__DOT__model_regs[21U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[21U];
+    vlSelfRef.simple_tb__DOT__model_regs[22U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[22U];
+    vlSelfRef.simple_tb__DOT__model_regs[23U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[23U];
+    vlSelfRef.simple_tb__DOT__model_regs[24U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[24U];
+    vlSelfRef.simple_tb__DOT__model_regs[25U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[25U];
+    vlSelfRef.simple_tb__DOT__model_regs[26U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[26U];
+    vlSelfRef.simple_tb__DOT__model_regs[27U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[27U];
+    vlSelfRef.simple_tb__DOT__model_regs[28U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[28U];
+    vlSelfRef.simple_tb__DOT__model_regs[29U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[29U];
+    vlSelfRef.simple_tb__DOT__model_regs[30U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[30U];
+    vlSelfRef.simple_tb__DOT__model_regs[31U] = vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[31U];
+    vlSelfRef.simple_tb__DOT__model_regs[0U] = 0U;
+    simple_tb__DOT__unnamedblk9__DOT__unnamedblk10__DOT__i = 0U;
+    while (VL_LTS_III(32, simple_tb__DOT__unnamedblk9__DOT__unnamedblk10__DOT__i, vlSelfRef.simple_tb__DOT__count)) {
+        __Vtask_simple_tb__DOT__predict__1__i = simple_tb__DOT__unnamedblk9__DOT__unnamedblk10__DOT__i;
+        __Vtask_simple_tb__DOT__predict__1__instruction = 0;
+        __Vtask_simple_tb__DOT__predict__1__a = 0;
+        __Vtask_simple_tb__DOT__predict__1__b = 0;
+        __Vtask_simple_tb__DOT__predict__1__immediate = 0;
+        __Vtask_simple_tb__DOT__predict__1__result = 0;
+        __Vtask_simple_tb__DOT__predict__1__opcode = 0;
+        __Vtask_simple_tb__DOT__predict__1__funct7 = 0;
+        __Vtask_simple_tb__DOT__predict__1__rd = 0;
+        __Vtask_simple_tb__DOT__predict__1__rs1 = 0;
+        __Vtask_simple_tb__DOT__predict__1__rs2 = 0;
+        __Vtask_simple_tb__DOT__predict__1__funct3 = 0;
+        __Vtask_simple_tb__DOT__predict__1__left = 0;
+        __Vtask_simple_tb__DOT__predict__1__right = 0;
+        __Vtask_simple_tb__DOT__predict__1__product = 0;
+        vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name = ""s;
+        __Vtask_simple_tb__DOT__predict__1__memory_index = 0U;
+        __Vtask_simple_tb__DOT__predict__1__instruction 
+            = vlSelfRef.simple_tb__DOT__image[(0x000000ffU 
+                                               & __Vtask_simple_tb__DOT__predict__1__i)];
+        __Vtask_simple_tb__DOT__predict__1__opcode 
+            = (0x0000007fU & __Vtask_simple_tb__DOT__predict__1__instruction);
+        __Vtask_simple_tb__DOT__predict__1__rd = (0x0000001fU 
+                                                  & (__Vtask_simple_tb__DOT__predict__1__instruction 
+                                                     >> 7U));
+        __Vtask_simple_tb__DOT__predict__1__funct3 
+            = (7U & (__Vtask_simple_tb__DOT__predict__1__instruction 
+                     >> 0x0cU));
+        __Vtask_simple_tb__DOT__predict__1__rs1 = (0x0000001fU 
+                                                   & (__Vtask_simple_tb__DOT__predict__1__instruction 
+                                                      >> 0x0fU));
+        __Vtask_simple_tb__DOT__predict__1__rs2 = (0x0000001fU 
+                                                   & (__Vtask_simple_tb__DOT__predict__1__instruction 
+                                                      >> 0x14U));
+        __Vtask_simple_tb__DOT__predict__1__funct7 
+            = (__Vtask_simple_tb__DOT__predict__1__instruction 
+               >> 0x19U);
+        __Vtask_simple_tb__DOT__predict__1__a = vlSelfRef.simple_tb__DOT__model_regs
+            [__Vtask_simple_tb__DOT__predict__1__rs1];
+        __Vtask_simple_tb__DOT__predict__1__b = vlSelfRef.simple_tb__DOT__model_regs
+            [__Vtask_simple_tb__DOT__predict__1__rs2];
+        __Vtask_simple_tb__DOT__predict__1__immediate 
+            = (((- (IData)((__Vtask_simple_tb__DOT__predict__1__instruction 
+                            >> 0x1fU))) << 0x0000000cU) 
+               | (__Vtask_simple_tb__DOT__predict__1__instruction 
+                  >> 0x14U));
+        vlSelfRef.simple_tb__DOT__is_load[(0x000000ffU 
+                                           & __Vtask_simple_tb__DOT__predict__1__i)] 
+            = (3U == (IData)(__Vtask_simple_tb__DOT__predict__1__opcode));
+        vlSelfRef.simple_tb__DOT__is_store[(0x000000ffU 
+                                            & __Vtask_simple_tb__DOT__predict__1__i)] 
+            = (0x23U == (IData)(__Vtask_simple_tb__DOT__predict__1__opcode));
+        vlSelfRef.simple_tb__DOT__is_mul[(0x000000ffU 
+                                          & __Vtask_simple_tb__DOT__predict__1__i)] 
+            = (((0x33U == (IData)(__Vtask_simple_tb__DOT__predict__1__opcode)) 
+                & (1U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct7))) 
+               & (3U >= (IData)(__Vtask_simple_tb__DOT__predict__1__funct3)));
+        __Vtask_simple_tb__DOT__predict__1__result = 0U;
+        if (vlSelfRef.simple_tb__DOT__is_mul[(0x000000ffU 
+                                              & __Vtask_simple_tb__DOT__predict__1__i)]) {
+            vlSelfRef.simple_tb__DOT__expected_muls 
+                = ((IData)(1U) + vlSelfRef.simple_tb__DOT__expected_muls);
+            __Vtask_simple_tb__DOT__predict__1__left 
+                = (((QData)((IData)((- (IData)((__Vtask_simple_tb__DOT__predict__1__a 
+                                                >> 0x1fU))))) 
+                    << 0x00000020U) | (QData)((IData)(__Vtask_simple_tb__DOT__predict__1__a)));
+            __Vtask_simple_tb__DOT__predict__1__right 
+                = (((QData)((IData)((- (IData)((__Vtask_simple_tb__DOT__predict__1__b 
+                                                >> 0x1fU))))) 
+                    << 0x00000020U) | (QData)((IData)(__Vtask_simple_tb__DOT__predict__1__b)));
+            if (VL_UNLIKELY(((4U & (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))))) {
+                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:121: Assertion failed in %m: Invalid multiply at word %0d\n",4, 'M',vlSymsp->name(),"simple_tb.predict", 'T',-9
+                             , '#',64,VL_TIME_UNITED_Q(1000)
+                             , '~',32,__Vtask_simple_tb__DOT__predict__1__i);
+                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 121, "", false);
+            } else if ((2U & (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))) {
+                if ((1U & (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))) {
+                    vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name = "mulhu"s;
+                    __Vtask_simple_tb__DOT__predict__1__left 
+                        = (QData)((IData)(__Vtask_simple_tb__DOT__predict__1__a));
+                } else {
+                    vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name = "mulhsu"s;
+                }
+                __Vtask_simple_tb__DOT__predict__1__right 
+                    = (QData)((IData)(__Vtask_simple_tb__DOT__predict__1__b));
+            } else {
+                vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name 
+                    = ((1U & (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))
+                        ? "mulh"s : "mul"s);
+            }
+            __Vtask_simple_tb__DOT__predict__1__product 
+                = VL_MULS_QQQ(64, __Vtask_simple_tb__DOT__predict__1__left, __Vtask_simple_tb__DOT__predict__1__right);
+            __Vtask_simple_tb__DOT__predict__1__result 
+                = ((0U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))
+                    ? (IData)(__Vtask_simple_tb__DOT__predict__1__product)
+                    : (IData)((__Vtask_simple_tb__DOT__predict__1__product 
+                               >> 0x20U)));
+            vlSelfRef.simple_tb__DOT__labels[(0x000000ffU 
+                                              & __Vtask_simple_tb__DOT__predict__1__i)] 
+                = VL_SFORMATF_N_NX("%s x%0d,x%0d,x%0d",4
+                                   , 'S',&(vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name)
+                                   , '#',5,(IData)(__Vtask_simple_tb__DOT__predict__1__rd)
+                                   , '#',5,__Vtask_simple_tb__DOT__predict__1__rs1
+                                   , '#',5,(IData)(__Vtask_simple_tb__DOT__predict__1__rs2)) ;
+        } else if ((((0x33U == (IData)(__Vtask_simple_tb__DOT__predict__1__opcode)) 
+                     & (1U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct7))) 
+                    & ((IData)(__Vtask_simple_tb__DOT__predict__1__funct3) 
+                       >> 2U))) {
+            if (VL_LIKELY(((4U & (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))))) {
+                vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name 
+                    = ((2U & (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))
+                        ? ((1U & (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))
+                            ? "remu"s : "rem"s) : (
+                                                   (1U 
+                                                    & (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))
+                                                    ? "divu"s
+                                                    : "div"s));
+            } else {
+                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:137: Assertion failed in %m: Invalid division instruction at word %0d\n",4, 'M',vlSymsp->name(),"simple_tb.predict", 'T',-9
+                             , '#',64,VL_TIME_UNITED_Q(1000)
+                             , '~',32,__Vtask_simple_tb__DOT__predict__1__i);
+                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 137, "", false);
+            }
+            if ((0U == __Vtask_simple_tb__DOT__predict__1__b)) {
+                __Vtask_simple_tb__DOT__predict__1__result 
+                    = ((2U & (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))
+                        ? __Vtask_simple_tb__DOT__predict__1__a
+                        : 0xffffffffU);
+            } else if ((((~ (IData)(__Vtask_simple_tb__DOT__predict__1__funct3)) 
+                         & (0x80000000U == __Vtask_simple_tb__DOT__predict__1__a)) 
+                        & (0xffffffffU == __Vtask_simple_tb__DOT__predict__1__b))) {
+                __Vtask_simple_tb__DOT__predict__1__result 
+                    = ((2U & (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))
+                        ? 0U : __Vtask_simple_tb__DOT__predict__1__a);
+            } else if (VL_LIKELY(((4U & (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))))) {
+                __Vtask_simple_tb__DOT__predict__1__result 
+                    = ((2U & (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))
+                        ? ((1U & (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))
+                            ? VL_MODDIV_III(32, __Vtask_simple_tb__DOT__predict__1__a, __Vtask_simple_tb__DOT__predict__1__b)
+                            : VL_MODDIVS_III(32, __Vtask_simple_tb__DOT__predict__1__a, __Vtask_simple_tb__DOT__predict__1__b))
+                        : ((1U & (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))
+                            ? VL_DIV_III(32, __Vtask_simple_tb__DOT__predict__1__a, __Vtask_simple_tb__DOT__predict__1__b)
+                            : VL_DIVS_III(32, __Vtask_simple_tb__DOT__predict__1__a, __Vtask_simple_tb__DOT__predict__1__b)));
+            } else {
+                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:149: Assertion failed in %m: Invalid division instruction at word %0d\n",4, 'M',vlSymsp->name(),"simple_tb.predict", 'T',-9
+                             , '#',64,VL_TIME_UNITED_Q(1000)
+                             , '~',32,__Vtask_simple_tb__DOT__predict__1__i);
+                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 149, "", false);
+            }
+            vlSelfRef.simple_tb__DOT__labels[(0x000000ffU 
+                                              & __Vtask_simple_tb__DOT__predict__1__i)] 
+                = VL_SFORMATF_N_NX("%s x%0d,x%0d,x%0d",4
+                                   , 'S',&(vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name)
+                                   , '#',5,(IData)(__Vtask_simple_tb__DOT__predict__1__rd)
+                                   , '#',5,__Vtask_simple_tb__DOT__predict__1__rs1
+                                   , '#',5,(IData)(__Vtask_simple_tb__DOT__predict__1__rs2)) ;
+        } else if ((vlSelfRef.simple_tb__DOT__is_load
+                    [(0x000000ffU & __Vtask_simple_tb__DOT__predict__1__i)] 
+                    | vlSelfRef.simple_tb__DOT__is_store
+                    [(0x000000ffU & __Vtask_simple_tb__DOT__predict__1__i)])) {
+            if (VL_UNLIKELY(((2U != (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))))) {
+                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:156: Assertion failed in %m: Only LW and SW are supported at word %0d\n",4, 'M',vlSymsp->name(),"simple_tb.predict", 'T',-9
+                             , '#',64,VL_TIME_UNITED_Q(1000)
+                             , '~',32,__Vtask_simple_tb__DOT__predict__1__i);
+                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 156, "", false);
+            }
+            if (vlSelfRef.simple_tb__DOT__is_store[
+                (0x000000ffU & __Vtask_simple_tb__DOT__predict__1__i)]) {
+                __Vtask_simple_tb__DOT__predict__1__immediate 
+                    = (((- (IData)((__Vtask_simple_tb__DOT__predict__1__instruction 
+                                    >> 0x1fU))) << 0x0000000cU) 
+                       | ((0x00000fe0U & (__Vtask_simple_tb__DOT__predict__1__instruction 
+                                          >> 0x00000014U)) 
+                          | (0x0000001fU & (__Vtask_simple_tb__DOT__predict__1__instruction 
+                                            >> 7U))));
+            }
+            vlSelfRef.simple_tb__DOT__address[(0x000000ffU 
+                                               & __Vtask_simple_tb__DOT__predict__1__i)] 
+                = (__Vtask_simple_tb__DOT__predict__1__a 
+                   + __Vtask_simple_tb__DOT__predict__1__immediate);
+            __Vtask_simple_tb__DOT__predict__1__memory_index 
+                = ((vlSelfRef.simple_tb__DOT__address
+                    [(0x000000ffU & __Vtask_simple_tb__DOT__predict__1__i)] 
+                    - (IData)(0x01000000U)) >> 2U);
+            if (VL_UNLIKELY((((0U != (3U & vlSelfRef.simple_tb__DOT__address
+                                      [(0x000000ffU 
+                                        & __Vtask_simple_tb__DOT__predict__1__i)])) 
+                              | VL_LTES_III(32, 0x00000100U, __Vtask_simple_tb__DOT__predict__1__memory_index))))) {
+                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:164: Assertion failed in %m: Invalid word address %08h at word %0d\n",5, 'M',vlSymsp->name(),"simple_tb.predict", 'T',-9
+                             , '#',64,VL_TIME_UNITED_Q(1000)
+                             , '#',32,vlSelfRef.simple_tb__DOT__address
+                             [(0x000000ffU & __Vtask_simple_tb__DOT__predict__1__i)]
+                             , '~',32,__Vtask_simple_tb__DOT__predict__1__i);
+                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 164, "", false);
+            }
+            if (vlSelfRef.simple_tb__DOT__is_store[
+                (0x000000ffU & __Vtask_simple_tb__DOT__predict__1__i)]) {
+                if (VL_UNLIKELY((VL_LTES_III(32, __Vtask_simple_tb__DOT__predict__1__memory_index, vlSelfRef.simple_tb__DOT__count)))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:168: Assertion failed in %m: Store overlaps program at word %0d\n",4, 'M',vlSymsp->name(),"simple_tb.predict", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '~',32,__Vtask_simple_tb__DOT__predict__1__i);
+                    VL_STOP_MT("../multiplication_tb/simple_tb.sv", 168, "", false);
+                }
+                vlSelfRef.simple_tb__DOT__model_mem[(0x000000ffU 
+                                                     & __Vtask_simple_tb__DOT__predict__1__memory_index)] 
+                    = __Vtask_simple_tb__DOT__predict__1__b;
+                __Vtask_simple_tb__DOT__predict__1__result 
+                    = __Vtask_simple_tb__DOT__predict__1__b;
+                vlSelfRef.simple_tb__DOT__labels[(0x000000ffU 
+                                                  & __Vtask_simple_tb__DOT__predict__1__i)] 
+                    = VL_SFORMATF_N_NX("sw x%0d,%0d(x%0d)",3
+                                       , '#',5,__Vtask_simple_tb__DOT__predict__1__rs2
+                                       , '~',32,__Vtask_simple_tb__DOT__predict__1__immediate
+                                       , '#',5,(IData)(__Vtask_simple_tb__DOT__predict__1__rs1)) ;
+            } else {
+                __Vtask_simple_tb__DOT__predict__1__result 
+                    = vlSelfRef.simple_tb__DOT__model_mem
+                    [(0x000000ffU & __Vtask_simple_tb__DOT__predict__1__memory_index)];
+                vlSelfRef.simple_tb__DOT__labels[(0x000000ffU 
+                                                  & __Vtask_simple_tb__DOT__predict__1__i)] 
+                    = VL_SFORMATF_N_NX("lw x%0d,%0d(x%0d)",3
+                                       , '#',5,__Vtask_simple_tb__DOT__predict__1__rd
+                                       , '~',32,__Vtask_simple_tb__DOT__predict__1__immediate
+                                       , '#',5,(IData)(__Vtask_simple_tb__DOT__predict__1__rs1)) ;
+            }
+        } else if (((0x37U == (IData)(__Vtask_simple_tb__DOT__predict__1__opcode)) 
+                    | (0x17U == (IData)(__Vtask_simple_tb__DOT__predict__1__opcode)))) {
+            vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name = "lui"s;
+            __Vtask_simple_tb__DOT__predict__1__result 
+                = (0xfffff000U & __Vtask_simple_tb__DOT__predict__1__instruction);
+            if ((0x17U == (IData)(__Vtask_simple_tb__DOT__predict__1__opcode))) {
+                vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name = "auipc"s;
+                __Vtask_simple_tb__DOT__predict__1__result 
+                    = ((IData)(0x01000000U) + (__Vtask_simple_tb__DOT__predict__1__result 
+                                               + (__Vtask_simple_tb__DOT__predict__1__i 
+                                                  << 2U)));
+            }
+            vlSelfRef.simple_tb__DOT__labels[(0x000000ffU 
+                                              & __Vtask_simple_tb__DOT__predict__1__i)] 
+                = VL_SFORMATF_N_NX("%s x%0d,0x%05h",3
+                                   , 'S',&(vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name)
+                                   , '#',5,(IData)(__Vtask_simple_tb__DOT__predict__1__rd)
+                                   , '#',20,(__Vtask_simple_tb__DOT__predict__1__instruction 
+                                             >> 0x0cU)) ;
+        } else if (VL_LIKELY((((0x33U == (IData)(__Vtask_simple_tb__DOT__predict__1__opcode)) 
+                               | (0x13U == (IData)(__Vtask_simple_tb__DOT__predict__1__opcode)))))) {
+            if ((((0x33U == (IData)(__Vtask_simple_tb__DOT__predict__1__opcode)) 
+                  | (1U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))) 
+                 | (5U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3)))) {
+                if (VL_UNLIKELY((((0U != (IData)(__Vtask_simple_tb__DOT__predict__1__funct7)) 
+                                  & (~ ((0x20U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct7)) 
+                                        & ((0U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3)) 
+                                           | (5U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))))))))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:195: Assertion failed in %m: Unsupported instruction %08h at word %0d\n",5, 'M',vlSymsp->name(),"simple_tb.predict", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '#',32,__Vtask_simple_tb__DOT__predict__1__instruction
+                                 , '~',32,__Vtask_simple_tb__DOT__predict__1__i);
+                    VL_STOP_MT("../multiplication_tb/simple_tb.sv", 195, "", false);
+                }
+            }
+            if ((0x13U == (IData)(__Vtask_simple_tb__DOT__predict__1__opcode))) {
+                if (((1U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3)) 
+                     | (5U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3)))) {
+                    __Vtask_simple_tb__DOT__predict__1__immediate 
+                        = (0x0000001fU & (__Vtask_simple_tb__DOT__predict__1__instruction 
+                                          >> 0x14U));
+                }
+                __Vtask_simple_tb__DOT__predict__1__b 
+                    = __Vtask_simple_tb__DOT__predict__1__immediate;
+            }
+            if (((((((((0U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3)) 
+                       | (1U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))) 
+                      | (2U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))) 
+                     | (3U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))) 
+                    | (4U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))) 
+                   | (5U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))) 
+                  | (6U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))) 
+                 | (7U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3)))) {
+                if ((0U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))) {
+                    if (((0x33U == (IData)(__Vtask_simple_tb__DOT__predict__1__opcode)) 
+                         & (0x20U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct7)))) {
+                        vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name = "sub"s;
+                        __Vtask_simple_tb__DOT__predict__1__result 
+                            = (__Vtask_simple_tb__DOT__predict__1__a 
+                               - __Vtask_simple_tb__DOT__predict__1__b);
+                    } else {
+                        vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name = "add"s;
+                        __Vtask_simple_tb__DOT__predict__1__result 
+                            = (__Vtask_simple_tb__DOT__predict__1__a 
+                               + __Vtask_simple_tb__DOT__predict__1__b);
+                    }
+                } else if ((1U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))) {
+                    vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name = "sll"s;
+                    __Vtask_simple_tb__DOT__predict__1__result 
+                        = (__Vtask_simple_tb__DOT__predict__1__a 
+                           << (0x0000001fU & __Vtask_simple_tb__DOT__predict__1__b));
+                } else if ((2U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))) {
+                    vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name = "slt"s;
+                    __Vtask_simple_tb__DOT__predict__1__result 
+                        = ((0xfffffffeU & __Vtask_simple_tb__DOT__predict__1__result) 
+                           | VL_LTS_III(32, __Vtask_simple_tb__DOT__predict__1__a, __Vtask_simple_tb__DOT__predict__1__b));
+                } else if ((3U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))) {
+                    vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name = "sltu"s;
+                    __Vtask_simple_tb__DOT__predict__1__result 
+                        = ((0xfffffffeU & __Vtask_simple_tb__DOT__predict__1__result) 
+                           | (__Vtask_simple_tb__DOT__predict__1__a 
+                              < __Vtask_simple_tb__DOT__predict__1__b));
+                } else if ((4U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))) {
+                    vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name = "xor"s;
+                    __Vtask_simple_tb__DOT__predict__1__result 
+                        = (__Vtask_simple_tb__DOT__predict__1__a 
+                           ^ __Vtask_simple_tb__DOT__predict__1__b);
+                } else if ((5U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))) {
+                    if ((0x20U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct7))) {
+                        vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name = "sra"s;
+                        __Vtask_simple_tb__DOT__predict__1__result 
+                            = VL_SHIFTRS_III(32,32,5, __Vtask_simple_tb__DOT__predict__1__a, 
+                                             (0x0000001fU 
+                                              & __Vtask_simple_tb__DOT__predict__1__b));
+                    } else {
+                        vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name = "srl"s;
+                        __Vtask_simple_tb__DOT__predict__1__result 
+                            = (__Vtask_simple_tb__DOT__predict__1__a 
+                               >> (0x0000001fU & __Vtask_simple_tb__DOT__predict__1__b));
+                    }
+                } else if ((6U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))) {
+                    vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name = "or"s;
+                    __Vtask_simple_tb__DOT__predict__1__result 
+                        = (__Vtask_simple_tb__DOT__predict__1__a 
+                           | __Vtask_simple_tb__DOT__predict__1__b);
+                } else {
+                    vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name = "and"s;
+                    __Vtask_simple_tb__DOT__predict__1__result 
+                        = (__Vtask_simple_tb__DOT__predict__1__a 
+                           & __Vtask_simple_tb__DOT__predict__1__b);
+                }
+            }
+            if ((0x13U == (IData)(__Vtask_simple_tb__DOT__predict__1__opcode))) {
+                vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name 
+                    = ((3U == (IData)(__Vtask_simple_tb__DOT__predict__1__funct3))
+                        ? "sltiu"s : VL_CONCATN_NNN(vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name, "i"s));
+                vlSelfRef.simple_tb__DOT__labels[(0x000000ffU 
+                                                  & __Vtask_simple_tb__DOT__predict__1__i)] 
+                    = VL_SFORMATF_N_NX("%s x%0d,x%0d,%0d",4
+                                       , 'S',&(vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name)
+                                       , '#',5,(IData)(__Vtask_simple_tb__DOT__predict__1__rd)
+                                       , '#',5,__Vtask_simple_tb__DOT__predict__1__rs1
+                                       , '~',32,__Vtask_simple_tb__DOT__predict__1__immediate) ;
+            } else {
+                vlSelfRef.simple_tb__DOT__labels[(0x000000ffU 
+                                                  & __Vtask_simple_tb__DOT__predict__1__i)] 
+                    = VL_SFORMATF_N_NX("%s x%0d,x%0d,x%0d",4
+                                       , 'S',&(vlSelfRef.__Vtask_simple_tb__DOT__predict__1__name)
+                                       , '#',5,(IData)(__Vtask_simple_tb__DOT__predict__1__rd)
+                                       , '#',5,__Vtask_simple_tb__DOT__predict__1__rs1
+                                       , '#',5,(IData)(__Vtask_simple_tb__DOT__predict__1__rs2)) ;
+            }
+        } else {
+            VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:251: Assertion failed in %m: Unsupported instruction %08h at word %0d\n",5, 'M',vlSymsp->name(),"simple_tb.predict", 'T',-9
+                         , '#',64,VL_TIME_UNITED_Q(1000)
+                         , '#',32,__Vtask_simple_tb__DOT__predict__1__instruction
+                         , '~',32,__Vtask_simple_tb__DOT__predict__1__i);
+            VL_STOP_MT("../multiplication_tb/simple_tb.sv", 251, "", false);
+        }
+        vlSelfRef.simple_tb__DOT__expected[(0x000000ffU 
+                                            & __Vtask_simple_tb__DOT__predict__1__i)] 
+            = __Vtask_simple_tb__DOT__predict__1__result;
+        if (((~ (IData)(vlSelfRef.simple_tb__DOT__is_store
+                        [(0x000000ffU & __Vtask_simple_tb__DOT__predict__1__i)])) 
+             & (0U != (IData)(__Vtask_simple_tb__DOT__predict__1__rd)))) {
+            vlSelfRef.simple_tb__DOT__model_regs[__Vtask_simple_tb__DOT__predict__1__rd] 
+                = __Vtask_simple_tb__DOT__predict__1__result;
+        }
+        simple_tb__DOT__unnamedblk9__DOT__unnamedblk10__DOT__i 
+            = ((IData)(1U) + simple_tb__DOT__unnamedblk9__DOT__unnamedblk10__DOT__i);
+    }
+    VL_WRITEF_NX("Loaded %s: %0d instructions, %0d multiplies\n",3
+                 , 'S',&(vlSelfRef.simple_tb__DOT__program_file)
+                 , '~',32,vlSelfRef.simple_tb__DOT__count
+                 , '~',32,vlSelfRef.simple_tb__DOT__expected_muls);
+    vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__next_mem = 0U;
+    Vsimple_tb___024root____VbeforeTrig_h552975d8__0(vlSelf, 
+                                                     "@(negedge simple_tb.clk)");
+    co_await vlSelfRef.__VtrigSched_h552975d8__0.trigger(0U, 
+                                                         nullptr, 
+                                                         "@(negedge simple_tb.clk)", 
+                                                         "../multiplication_tb/simple_tb.sv", 
+                                                         445);
+    vlSelfRef.simple_tb__DOT__reset = 0U;
+    while (VL_LTS_III(32, vlSelfRef.simple_tb__DOT__retired, vlSelfRef.simple_tb__DOT__count)) {
+        Vsimple_tb___024root____VbeforeTrig_h55297509__0(vlSelf, 
+                                                         "@(posedge simple_tb.clk)");
+        co_await vlSelfRef.__VtrigSched_h55297509__0.trigger(0U, 
+                                                             nullptr, 
+                                                             "@(posedge simple_tb.clk)", 
+                                                             "../multiplication_tb/simple_tb.sv", 
+                                                             450);
+        vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__writing_back 
+            = VL_LTS_III(32, vlSelfRef.simple_tb__DOT__retired, vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__next_mem);
+        vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__storing 
+            = vlSelfRef.simple_tb__DOT__hut__DOT__xm_memwren;
+        if (vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__writing_back) {
+            __Vtask_simple_tb__DOT__check_writeback__2__i 
+                = vlSelfRef.simple_tb__DOT__retired;
+            __Vtask_simple_tb__DOT__check_writeback__2__rd = 0;
+            __Vtask_simple_tb__DOT__check_writeback__2__rd 
+                = (0x0000001fU & (vlSelfRef.simple_tb__DOT__image
+                                  [(0x000000ffU & __Vtask_simple_tb__DOT__check_writeback__2__i)] 
+                                  >> 7U));
+            if (VL_UNLIKELY(((vlSelfRef.simple_tb__DOT__hut__DOT__mw_pc 
+                              != ((IData)(0x01000000U) 
+                                  + (__Vtask_simple_tb__DOT__check_writeback__2__i 
+                                     << 2U)))))) {
+                __Vtemp_1 = vlSelfRef.simple_tb__DOT__labels
+                    [(0x000000ffU & __Vtask_simple_tb__DOT__check_writeback__2__i)];
+                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:281: Assertion failed in %m: Wrong writeback PC for %s\n",4, 'M',vlSymsp->name(),"simple_tb.check_writeback", 'T',-9
+                             , '#',64,VL_TIME_UNITED_Q(1000)
+                             , 'S',&(__Vtemp_1));
+                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 281, "", false);
+            }
+            if (vlSelfRef.simple_tb__DOT__is_store[
+                (0x000000ffU & __Vtask_simple_tb__DOT__check_writeback__2__i)]) {
+                if (VL_UNLIKELY((vlSelfRef.simple_tb__DOT__hut__DOT__mw_regwren))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:285: Assertion failed in %m: Store tried to write a register\n",3, 'M',vlSymsp->name(),"simple_tb.check_writeback", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000));
+                    VL_STOP_MT("../multiplication_tb/simple_tb.sv", 285, "", false);
+                }
+            } else {
+                if (VL_UNLIKELY(((1U & ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_regwren)) 
+                                        | ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd) 
+                                           != (IData)(__Vtask_simple_tb__DOT__check_writeback__2__rd))))))) {
+                    __Vtemp_2 = vlSelfRef.simple_tb__DOT__labels
+                        [(0x000000ffU & __Vtask_simple_tb__DOT__check_writeback__2__i)];
+                    VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:288: Assertion failed in %m: Expected write to x%0d for %s\n",5, 'M',vlSymsp->name(),"simple_tb.check_writeback", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '#',5,(IData)(__Vtask_simple_tb__DOT__check_writeback__2__rd)
+                                 , 'S',&(__Vtemp_2));
+                    VL_STOP_MT("../multiplication_tb/simple_tb.sv", 288, "", false);
+                }
+                if (VL_UNLIKELY((((0U != (IData)(__Vtask_simple_tb__DOT__check_writeback__2__rd)) 
+                                  & (vlSelfRef.simple_tb__DOT__hut__DOT__wb_data 
+                                     != vlSelfRef.simple_tb__DOT__expected
+                                     [(0x000000ffU 
+                                       & __Vtask_simple_tb__DOT__check_writeback__2__i)]))))) {
+                    __Vtemp_3 = vlSelfRef.simple_tb__DOT__labels
+                        [(0x000000ffU & __Vtask_simple_tb__DOT__check_writeback__2__i)];
+                    VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:290: Assertion failed in %m: %s expected %08h, saw %08h\n",6, 'M',vlSymsp->name(),"simple_tb.check_writeback", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(__Vtemp_3)
+                                 , '#',32,vlSelfRef.simple_tb__DOT__expected
+                                 [(0x000000ffU & __Vtask_simple_tb__DOT__check_writeback__2__i)]
+                                 , '#',32,vlSelfRef.simple_tb__DOT__hut__DOT__wb_data);
+                    VL_STOP_MT("../multiplication_tb/simple_tb.sv", 290, "", false);
+                }
+            }
+        } else if (VL_UNLIKELY((((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_regwren) 
+                                 & (0U != (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd)))))) {
+            VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:455: Assertion failed in %m: Unexpected write to x%0d\n",4, 'M',vlSymsp->name(),"simple_tb.unnamedblk9", 'T',-9
+                         , '#',64,VL_TIME_UNITED_Q(1000)
+                         , '#',5,(IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd));
+            VL_STOP_MT("../multiplication_tb/simple_tb.sv", 455, "", false);
+        }
+        if ((((IData)(vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__storing) 
+              | (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__xm_memren)) 
+             | ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__xm_regwren) 
+                & ((0U != vlSelfRef.simple_tb__DOT__hut__DOT__xm_pc) 
+                   | (0U != (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__xm_rd)))))) {
+            if (VL_LTS_III(32, vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__next_mem, vlSelfRef.simple_tb__DOT__count)) {
+                __Vtask_simple_tb__DOT__check_memory__3__i 
+                    = vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__next_mem;
+                if (VL_UNLIKELY(((vlSelfRef.simple_tb__DOT__hut__DOT__xm_pc 
+                                  != ((IData)(0x01000000U) 
+                                      + (__Vtask_simple_tb__DOT__check_memory__3__i 
+                                         << 2U)))))) {
+                    __Vtemp_4 = vlSelfRef.simple_tb__DOT__labels
+                        [(0x000000ffU & __Vtask_simple_tb__DOT__check_memory__3__i)];
+                    VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:262: Assertion failed in %m: Wrong PC for %s: %08h\n",5, 'M',vlSymsp->name(),"simple_tb.check_memory", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(__Vtemp_4)
+                                 , '#',32,vlSelfRef.simple_tb__DOT__hut__DOT__xm_pc);
+                    VL_STOP_MT("../multiplication_tb/simple_tb.sv", 262, "", false);
+                }
+                if (VL_UNLIKELY(((((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__xm_memwren) 
+                                   != vlSelfRef.simple_tb__DOT__is_store
+                                   [(0x000000ffU & __Vtask_simple_tb__DOT__check_memory__3__i)]) 
+                                  | ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__xm_memren) 
+                                     != vlSelfRef.simple_tb__DOT__is_load
+                                     [(0x000000ffU 
+                                       & __Vtask_simple_tb__DOT__check_memory__3__i)]))))) {
+                    __Vtemp_5 = vlSelfRef.simple_tb__DOT__labels
+                        [(0x000000ffU & __Vtask_simple_tb__DOT__check_memory__3__i)];
+                    VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:264: Assertion failed in %m: Wrong memory enable for %s\n",4, 'M',vlSymsp->name(),"simple_tb.check_memory", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(__Vtemp_5));
+                    VL_STOP_MT("../multiplication_tb/simple_tb.sv", 264, "", false);
+                }
+                if (VL_UNLIKELY((((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__xm_regwren) 
+                                  != (1U & (~ (IData)(vlSelfRef.simple_tb__DOT__is_store
+                                                      [
+                                                      (0x000000ffU 
+                                                       & __Vtask_simple_tb__DOT__check_memory__3__i)]))))))) {
+                    __Vtemp_6 = vlSelfRef.simple_tb__DOT__labels
+                        [(0x000000ffU & __Vtask_simple_tb__DOT__check_memory__3__i)];
+                    VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:266: Assertion failed in %m: Wrong register write enable for %s\n",4, 'M',vlSymsp->name(),"simple_tb.check_memory", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , 'S',&(__Vtemp_6));
+                    VL_STOP_MT("../multiplication_tb/simple_tb.sv", 266, "", false);
+                }
+                if ((vlSelfRef.simple_tb__DOT__is_load
+                     [(0x000000ffU & __Vtask_simple_tb__DOT__check_memory__3__i)] 
+                     | vlSelfRef.simple_tb__DOT__is_store
+                     [(0x000000ffU & __Vtask_simple_tb__DOT__check_memory__3__i)])) {
+                    if (VL_UNLIKELY((((vlSelfRef.simple_tb__DOT__hut__DOT__xm_alu_res 
+                                       != vlSelfRef.simple_tb__DOT__address
+                                       [(0x000000ffU 
+                                         & __Vtask_simple_tb__DOT__check_memory__3__i)]) 
+                                      | (2U != (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__xm_funct3)))))) {
+                        __Vtemp_7 = vlSelfRef.simple_tb__DOT__labels
+                            [(0x000000ffU & __Vtask_simple_tb__DOT__check_memory__3__i)];
+                        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:270: Assertion failed in %m: Wrong address or width for %s\n",4, 'M',vlSymsp->name(),"simple_tb.check_memory", 'T',-9
+                                     , '#',64,VL_TIME_UNITED_Q(1000)
+                                     , 'S',&(__Vtemp_7));
+                        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 270, "", false);
+                    }
+                }
+                if (VL_UNLIKELY(((vlSelfRef.simple_tb__DOT__is_store
+                                  [(0x000000ffU & __Vtask_simple_tb__DOT__check_memory__3__i)] 
+                                  & (vlSelfRef.simple_tb__DOT__hut__DOT__xm_rs2data 
+                                     != vlSelfRef.simple_tb__DOT__expected
+                                     [(0x000000ffU 
+                                       & __Vtask_simple_tb__DOT__check_memory__3__i)]))))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:273: Assertion failed in %m: Expected store data %08h, saw %08h\n",5, 'M',vlSymsp->name(),"simple_tb.check_memory", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '#',32,vlSelfRef.simple_tb__DOT__expected
+                                 [(0x000000ffU & __Vtask_simple_tb__DOT__check_memory__3__i)]
+                                 , '#',32,vlSelfRef.simple_tb__DOT__hut__DOT__xm_rs2data);
+                    VL_STOP_MT("../multiplication_tb/simple_tb.sv", 273, "", false);
+                }
+                if (vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__storing) {
+                    vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__store_row 
+                        = vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__next_mem;
+                    vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__memory_index 
+                        = ((vlSelfRef.simple_tb__DOT__address
+                            [(0x000000ffU & vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__store_row)] 
+                            - (IData)(0x01000000U)) 
+                           >> 2U);
+                }
+                vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__next_mem 
+                    = ((IData)(1U) + vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__next_mem);
+            } else if (VL_UNLIKELY(((((IData)(vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__storing) 
+                                      | (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__xm_memren)) 
+                                     | (0U != (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__xm_rd)))))) {
+                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:468: Assertion failed in %m: Unexpected memory-stage operation after program\n",3, 'M',vlSymsp->name(),"simple_tb.unnamedblk9", 'T',-9
+                             , '#',64,VL_TIME_UNITED_Q(1000));
+                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 468, "", false);
+            }
+        }
         Vsimple_tb___024root____VbeforeTrig_h552975d8__0(vlSelf, 
                                                          "@(negedge simple_tb.clk)");
         co_await vlSelfRef.__VtrigSched_h552975d8__0.trigger(0U, 
                                                              nullptr, 
                                                              "@(negedge simple_tb.clk)", 
                                                              "../multiplication_tb/simple_tb.sv", 
-                                                             93);
-        simple_tb__DOT__unnamedblk1__DOT__unnamedblk1_1__DOT____Vrepeat0 
-            = (simple_tb__DOT__unnamedblk1__DOT__unnamedblk1_1__DOT____Vrepeat0 
-               - (IData)(1U));
-    }
-    vlSelfRef.simple_tb__DOT__reset = 0U;
-    __Vtask_simple_tb__DOT__expect_write__0__value = 0xfffffffdU;
-    __Vtask_simple_tb__DOT__expect_write__0__rd = 0x0aU;
-    do {
-        Vsimple_tb___024root____VbeforeTrig_h55297509__0(vlSelf, 
-                                                         "@(posedge simple_tb.clk)");
-        co_await vlSelfRef.__VtrigSched_h55297509__0.trigger(0U, 
-                                                             nullptr, 
-                                                             "@(posedge simple_tb.clk)", 
-                                                             "../multiplication_tb/simple_tb.sv", 
-                                                             77);
-    } while ((1U & (~ ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_regwren) 
-                       & (0U != (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd))))));
-    if (VL_UNLIKELY(((((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd) 
-                       != (IData)(__Vtask_simple_tb__DOT__expect_write__0__rd)) 
-                      | (vlSelfRef.simple_tb__DOT__hut__DOT__wb_data 
-                         != __Vtask_simple_tb__DOT__expect_write__0__value))))) {
-        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:79: Assertion failed in %m: Expected x%0d=%08h, saw x%0d=%08h\n",7, 'M',vlSymsp->name(),"simple_tb.expect_write", 'T',-9
-                     , '#',64,VL_TIME_UNITED_Q(1000)
-                     , '#',5,(IData)(__Vtask_simple_tb__DOT__expect_write__0__rd)
-                     , '#',32,__Vtask_simple_tb__DOT__expect_write__0__value
-                     , '#',5,(IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd)
-                     , '#',32,vlSelfRef.simple_tb__DOT__hut__DOT__wb_data);
-        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 79, "", false);
-    }
-    Vsimple_tb___024root____VbeforeTrig_h552975d8__0(vlSelf, 
-                                                     "@(negedge simple_tb.clk)");
-    co_await vlSelfRef.__VtrigSched_h552975d8__0.trigger(0U, 
-                                                         nullptr, 
-                                                         "@(negedge simple_tb.clk)", 
-                                                         "../multiplication_tb/simple_tb.sv", 
-                                                         80);
-    if (VL_UNLIKELY(((vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x
-                      [__Vtask_simple_tb__DOT__expect_write__0__rd] 
-                      != __Vtask_simple_tb__DOT__expect_write__0__value)))) {
-        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:82: Assertion failed in %m: Register x%0d did not capture %08h\n",5, 'M',vlSymsp->name(),"simple_tb.expect_write", 'T',-9
-                     , '#',64,VL_TIME_UNITED_Q(1000)
-                     , '#',5,(IData)(__Vtask_simple_tb__DOT__expect_write__0__rd)
-                     , '#',32,__Vtask_simple_tb__DOT__expect_write__0__value);
-        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 82, "", false);
-    }
-    vlSelfRef.simple_tb__DOT__retired = ((IData)(1U) 
-                                         + vlSelfRef.simple_tb__DOT__retired);
-    VL_WRITEF_NX("PASS x%0d = %08h\n",2, '#',5,__Vtask_simple_tb__DOT__expect_write__0__rd
-                 , '#',32,__Vtask_simple_tb__DOT__expect_write__0__value);
-    __Vtask_simple_tb__DOT__expect_write__1__value = 0xfffffffbU;
-    __Vtask_simple_tb__DOT__expect_write__1__rd = 0x0bU;
-    do {
-        Vsimple_tb___024root____VbeforeTrig_h55297509__0(vlSelf, 
-                                                         "@(posedge simple_tb.clk)");
-        co_await vlSelfRef.__VtrigSched_h55297509__0.trigger(0U, 
-                                                             nullptr, 
-                                                             "@(posedge simple_tb.clk)", 
-                                                             "../multiplication_tb/simple_tb.sv", 
-                                                             77);
-    } while ((1U & (~ ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_regwren) 
-                       & (0U != (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd))))));
-    if (VL_UNLIKELY(((((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd) 
-                       != (IData)(__Vtask_simple_tb__DOT__expect_write__1__rd)) 
-                      | (vlSelfRef.simple_tb__DOT__hut__DOT__wb_data 
-                         != __Vtask_simple_tb__DOT__expect_write__1__value))))) {
-        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:79: Assertion failed in %m: Expected x%0d=%08h, saw x%0d=%08h\n",7, 'M',vlSymsp->name(),"simple_tb.expect_write", 'T',-9
-                     , '#',64,VL_TIME_UNITED_Q(1000)
-                     , '#',5,(IData)(__Vtask_simple_tb__DOT__expect_write__1__rd)
-                     , '#',32,__Vtask_simple_tb__DOT__expect_write__1__value
-                     , '#',5,(IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd)
-                     , '#',32,vlSelfRef.simple_tb__DOT__hut__DOT__wb_data);
-        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 79, "", false);
-    }
-    Vsimple_tb___024root____VbeforeTrig_h552975d8__0(vlSelf, 
-                                                     "@(negedge simple_tb.clk)");
-    co_await vlSelfRef.__VtrigSched_h552975d8__0.trigger(0U, 
-                                                         nullptr, 
-                                                         "@(negedge simple_tb.clk)", 
-                                                         "../multiplication_tb/simple_tb.sv", 
-                                                         80);
-    if (VL_UNLIKELY(((vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x
-                      [__Vtask_simple_tb__DOT__expect_write__1__rd] 
-                      != __Vtask_simple_tb__DOT__expect_write__1__value)))) {
-        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:82: Assertion failed in %m: Register x%0d did not capture %08h\n",5, 'M',vlSymsp->name(),"simple_tb.expect_write", 'T',-9
-                     , '#',64,VL_TIME_UNITED_Q(1000)
-                     , '#',5,(IData)(__Vtask_simple_tb__DOT__expect_write__1__rd)
-                     , '#',32,__Vtask_simple_tb__DOT__expect_write__1__value);
-        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 82, "", false);
-    }
-    vlSelfRef.simple_tb__DOT__retired = ((IData)(1U) 
-                                         + vlSelfRef.simple_tb__DOT__retired);
-    VL_WRITEF_NX("PASS x%0d = %08h\n",2, '#',5,__Vtask_simple_tb__DOT__expect_write__1__rd
-                 , '#',32,__Vtask_simple_tb__DOT__expect_write__1__value);
-    __Vtask_simple_tb__DOT__expect_write__2__value = 0x0000000fU;
-    __Vtask_simple_tb__DOT__expect_write__2__rd = 3U;
-    do {
-        Vsimple_tb___024root____VbeforeTrig_h55297509__0(vlSelf, 
-                                                         "@(posedge simple_tb.clk)");
-        co_await vlSelfRef.__VtrigSched_h55297509__0.trigger(0U, 
-                                                             nullptr, 
-                                                             "@(posedge simple_tb.clk)", 
-                                                             "../multiplication_tb/simple_tb.sv", 
-                                                             77);
-    } while ((1U & (~ ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_regwren) 
-                       & (0U != (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd))))));
-    if (VL_UNLIKELY(((((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd) 
-                       != (IData)(__Vtask_simple_tb__DOT__expect_write__2__rd)) 
-                      | (vlSelfRef.simple_tb__DOT__hut__DOT__wb_data 
-                         != __Vtask_simple_tb__DOT__expect_write__2__value))))) {
-        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:79: Assertion failed in %m: Expected x%0d=%08h, saw x%0d=%08h\n",7, 'M',vlSymsp->name(),"simple_tb.expect_write", 'T',-9
-                     , '#',64,VL_TIME_UNITED_Q(1000)
-                     , '#',5,(IData)(__Vtask_simple_tb__DOT__expect_write__2__rd)
-                     , '#',32,__Vtask_simple_tb__DOT__expect_write__2__value
-                     , '#',5,(IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd)
-                     , '#',32,vlSelfRef.simple_tb__DOT__hut__DOT__wb_data);
-        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 79, "", false);
-    }
-    Vsimple_tb___024root____VbeforeTrig_h552975d8__0(vlSelf, 
-                                                     "@(negedge simple_tb.clk)");
-    co_await vlSelfRef.__VtrigSched_h552975d8__0.trigger(0U, 
-                                                         nullptr, 
-                                                         "@(negedge simple_tb.clk)", 
-                                                         "../multiplication_tb/simple_tb.sv", 
-                                                         80);
-    if (VL_UNLIKELY(((vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x
-                      [__Vtask_simple_tb__DOT__expect_write__2__rd] 
-                      != __Vtask_simple_tb__DOT__expect_write__2__value)))) {
-        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:82: Assertion failed in %m: Register x%0d did not capture %08h\n",5, 'M',vlSymsp->name(),"simple_tb.expect_write", 'T',-9
-                     , '#',64,VL_TIME_UNITED_Q(1000)
-                     , '#',5,(IData)(__Vtask_simple_tb__DOT__expect_write__2__rd)
-                     , '#',32,__Vtask_simple_tb__DOT__expect_write__2__value);
-        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 82, "", false);
-    }
-    vlSelfRef.simple_tb__DOT__retired = ((IData)(1U) 
-                                         + vlSelfRef.simple_tb__DOT__retired);
-    VL_WRITEF_NX("PASS x%0d = %08h\n",2, '#',5,__Vtask_simple_tb__DOT__expect_write__2__rd
-                 , '#',32,__Vtask_simple_tb__DOT__expect_write__2__value);
-    __Vtask_simple_tb__DOT__expect_write__3__value = 0x00000010U;
-    __Vtask_simple_tb__DOT__expect_write__3__rd = 7U;
-    do {
-        Vsimple_tb___024root____VbeforeTrig_h55297509__0(vlSelf, 
-                                                         "@(posedge simple_tb.clk)");
-        co_await vlSelfRef.__VtrigSched_h55297509__0.trigger(0U, 
-                                                             nullptr, 
-                                                             "@(posedge simple_tb.clk)", 
-                                                             "../multiplication_tb/simple_tb.sv", 
-                                                             77);
-    } while ((1U & (~ ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_regwren) 
-                       & (0U != (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd))))));
-    if (VL_UNLIKELY(((((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd) 
-                       != (IData)(__Vtask_simple_tb__DOT__expect_write__3__rd)) 
-                      | (vlSelfRef.simple_tb__DOT__hut__DOT__wb_data 
-                         != __Vtask_simple_tb__DOT__expect_write__3__value))))) {
-        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:79: Assertion failed in %m: Expected x%0d=%08h, saw x%0d=%08h\n",7, 'M',vlSymsp->name(),"simple_tb.expect_write", 'T',-9
-                     , '#',64,VL_TIME_UNITED_Q(1000)
-                     , '#',5,(IData)(__Vtask_simple_tb__DOT__expect_write__3__rd)
-                     , '#',32,__Vtask_simple_tb__DOT__expect_write__3__value
-                     , '#',5,(IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd)
-                     , '#',32,vlSelfRef.simple_tb__DOT__hut__DOT__wb_data);
-        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 79, "", false);
-    }
-    Vsimple_tb___024root____VbeforeTrig_h552975d8__0(vlSelf, 
-                                                     "@(negedge simple_tb.clk)");
-    co_await vlSelfRef.__VtrigSched_h552975d8__0.trigger(0U, 
-                                                         nullptr, 
-                                                         "@(negedge simple_tb.clk)", 
-                                                         "../multiplication_tb/simple_tb.sv", 
-                                                         80);
-    if (VL_UNLIKELY(((vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x
-                      [__Vtask_simple_tb__DOT__expect_write__3__rd] 
-                      != __Vtask_simple_tb__DOT__expect_write__3__value)))) {
-        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:82: Assertion failed in %m: Register x%0d did not capture %08h\n",5, 'M',vlSymsp->name(),"simple_tb.expect_write", 'T',-9
-                     , '#',64,VL_TIME_UNITED_Q(1000)
-                     , '#',5,(IData)(__Vtask_simple_tb__DOT__expect_write__3__rd)
-                     , '#',32,__Vtask_simple_tb__DOT__expect_write__3__value);
-        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 82, "", false);
-    }
-    vlSelfRef.simple_tb__DOT__retired = ((IData)(1U) 
-                                         + vlSelfRef.simple_tb__DOT__retired);
-    VL_WRITEF_NX("PASS x%0d = %08h\n",2, '#',5,__Vtask_simple_tb__DOT__expect_write__3__rd
-                 , '#',32,__Vtask_simple_tb__DOT__expect_write__3__value);
-    __Vtask_simple_tb__DOT__expect_write__4__value = 0U;
-    __Vtask_simple_tb__DOT__expect_write__4__rd = 4U;
-    do {
-        Vsimple_tb___024root____VbeforeTrig_h55297509__0(vlSelf, 
-                                                         "@(posedge simple_tb.clk)");
-        co_await vlSelfRef.__VtrigSched_h55297509__0.trigger(0U, 
-                                                             nullptr, 
-                                                             "@(posedge simple_tb.clk)", 
-                                                             "../multiplication_tb/simple_tb.sv", 
-                                                             77);
-    } while ((1U & (~ ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_regwren) 
-                       & (0U != (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd))))));
-    if (VL_UNLIKELY(((((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd) 
-                       != (IData)(__Vtask_simple_tb__DOT__expect_write__4__rd)) 
-                      | (vlSelfRef.simple_tb__DOT__hut__DOT__wb_data 
-                         != __Vtask_simple_tb__DOT__expect_write__4__value))))) {
-        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:79: Assertion failed in %m: Expected x%0d=%08h, saw x%0d=%08h\n",7, 'M',vlSymsp->name(),"simple_tb.expect_write", 'T',-9
-                     , '#',64,VL_TIME_UNITED_Q(1000)
-                     , '#',5,(IData)(__Vtask_simple_tb__DOT__expect_write__4__rd)
-                     , '#',32,__Vtask_simple_tb__DOT__expect_write__4__value
-                     , '#',5,(IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd)
-                     , '#',32,vlSelfRef.simple_tb__DOT__hut__DOT__wb_data);
-        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 79, "", false);
-    }
-    Vsimple_tb___024root____VbeforeTrig_h552975d8__0(vlSelf, 
-                                                     "@(negedge simple_tb.clk)");
-    co_await vlSelfRef.__VtrigSched_h552975d8__0.trigger(0U, 
-                                                         nullptr, 
-                                                         "@(negedge simple_tb.clk)", 
-                                                         "../multiplication_tb/simple_tb.sv", 
-                                                         80);
-    if (VL_UNLIKELY(((vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x
-                      [__Vtask_simple_tb__DOT__expect_write__4__rd] 
-                      != __Vtask_simple_tb__DOT__expect_write__4__value)))) {
-        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:82: Assertion failed in %m: Register x%0d did not capture %08h\n",5, 'M',vlSymsp->name(),"simple_tb.expect_write", 'T',-9
-                     , '#',64,VL_TIME_UNITED_Q(1000)
-                     , '#',5,(IData)(__Vtask_simple_tb__DOT__expect_write__4__rd)
-                     , '#',32,__Vtask_simple_tb__DOT__expect_write__4__value);
-        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 82, "", false);
-    }
-    vlSelfRef.simple_tb__DOT__retired = ((IData)(1U) 
-                                         + vlSelfRef.simple_tb__DOT__retired);
-    VL_WRITEF_NX("PASS x%0d = %08h\n",2, '#',5,__Vtask_simple_tb__DOT__expect_write__4__rd
-                 , '#',32,__Vtask_simple_tb__DOT__expect_write__4__value);
-    __Vtask_simple_tb__DOT__expect_write__5__value = 0xfffffffdU;
-    __Vtask_simple_tb__DOT__expect_write__5__rd = 5U;
-    do {
-        Vsimple_tb___024root____VbeforeTrig_h55297509__0(vlSelf, 
-                                                         "@(posedge simple_tb.clk)");
-        co_await vlSelfRef.__VtrigSched_h55297509__0.trigger(0U, 
-                                                             nullptr, 
-                                                             "@(posedge simple_tb.clk)", 
-                                                             "../multiplication_tb/simple_tb.sv", 
-                                                             77);
-    } while ((1U & (~ ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_regwren) 
-                       & (0U != (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd))))));
-    if (VL_UNLIKELY(((((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd) 
-                       != (IData)(__Vtask_simple_tb__DOT__expect_write__5__rd)) 
-                      | (vlSelfRef.simple_tb__DOT__hut__DOT__wb_data 
-                         != __Vtask_simple_tb__DOT__expect_write__5__value))))) {
-        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:79: Assertion failed in %m: Expected x%0d=%08h, saw x%0d=%08h\n",7, 'M',vlSymsp->name(),"simple_tb.expect_write", 'T',-9
-                     , '#',64,VL_TIME_UNITED_Q(1000)
-                     , '#',5,(IData)(__Vtask_simple_tb__DOT__expect_write__5__rd)
-                     , '#',32,__Vtask_simple_tb__DOT__expect_write__5__value
-                     , '#',5,(IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd)
-                     , '#',32,vlSelfRef.simple_tb__DOT__hut__DOT__wb_data);
-        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 79, "", false);
-    }
-    Vsimple_tb___024root____VbeforeTrig_h552975d8__0(vlSelf, 
-                                                     "@(negedge simple_tb.clk)");
-    co_await vlSelfRef.__VtrigSched_h552975d8__0.trigger(0U, 
-                                                         nullptr, 
-                                                         "@(negedge simple_tb.clk)", 
-                                                         "../multiplication_tb/simple_tb.sv", 
-                                                         80);
-    if (VL_UNLIKELY(((vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x
-                      [__Vtask_simple_tb__DOT__expect_write__5__rd] 
-                      != __Vtask_simple_tb__DOT__expect_write__5__value)))) {
-        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:82: Assertion failed in %m: Register x%0d did not capture %08h\n",5, 'M',vlSymsp->name(),"simple_tb.expect_write", 'T',-9
-                     , '#',64,VL_TIME_UNITED_Q(1000)
-                     , '#',5,(IData)(__Vtask_simple_tb__DOT__expect_write__5__rd)
-                     , '#',32,__Vtask_simple_tb__DOT__expect_write__5__value);
-        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 82, "", false);
-    }
-    vlSelfRef.simple_tb__DOT__retired = ((IData)(1U) 
-                                         + vlSelfRef.simple_tb__DOT__retired);
-    VL_WRITEF_NX("PASS x%0d = %08h\n",2, '#',5,__Vtask_simple_tb__DOT__expect_write__5__rd
-                 , '#',32,__Vtask_simple_tb__DOT__expect_write__5__value);
-    __Vtask_simple_tb__DOT__expect_write__6__value = 0xfffffff8U;
-    __Vtask_simple_tb__DOT__expect_write__6__rd = 6U;
-    do {
-        Vsimple_tb___024root____VbeforeTrig_h55297509__0(vlSelf, 
-                                                         "@(posedge simple_tb.clk)");
-        co_await vlSelfRef.__VtrigSched_h55297509__0.trigger(0U, 
-                                                             nullptr, 
-                                                             "@(posedge simple_tb.clk)", 
-                                                             "../multiplication_tb/simple_tb.sv", 
-                                                             77);
-    } while ((1U & (~ ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_regwren) 
-                       & (0U != (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd))))));
-    if (VL_UNLIKELY(((((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd) 
-                       != (IData)(__Vtask_simple_tb__DOT__expect_write__6__rd)) 
-                      | (vlSelfRef.simple_tb__DOT__hut__DOT__wb_data 
-                         != __Vtask_simple_tb__DOT__expect_write__6__value))))) {
-        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:79: Assertion failed in %m: Expected x%0d=%08h, saw x%0d=%08h\n",7, 'M',vlSymsp->name(),"simple_tb.expect_write", 'T',-9
-                     , '#',64,VL_TIME_UNITED_Q(1000)
-                     , '#',5,(IData)(__Vtask_simple_tb__DOT__expect_write__6__rd)
-                     , '#',32,__Vtask_simple_tb__DOT__expect_write__6__value
-                     , '#',5,(IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd)
-                     , '#',32,vlSelfRef.simple_tb__DOT__hut__DOT__wb_data);
-        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 79, "", false);
-    }
-    Vsimple_tb___024root____VbeforeTrig_h552975d8__0(vlSelf, 
-                                                     "@(negedge simple_tb.clk)");
-    co_await vlSelfRef.__VtrigSched_h552975d8__0.trigger(0U, 
-                                                         nullptr, 
-                                                         "@(negedge simple_tb.clk)", 
-                                                         "../multiplication_tb/simple_tb.sv", 
-                                                         80);
-    if (VL_UNLIKELY(((vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x
-                      [__Vtask_simple_tb__DOT__expect_write__6__rd] 
-                      != __Vtask_simple_tb__DOT__expect_write__6__value)))) {
-        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:82: Assertion failed in %m: Register x%0d did not capture %08h\n",5, 'M',vlSymsp->name(),"simple_tb.expect_write", 'T',-9
-                     , '#',64,VL_TIME_UNITED_Q(1000)
-                     , '#',5,(IData)(__Vtask_simple_tb__DOT__expect_write__6__rd)
-                     , '#',32,__Vtask_simple_tb__DOT__expect_write__6__value);
-        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 82, "", false);
-    }
-    vlSelfRef.simple_tb__DOT__retired = ((IData)(1U) 
-                                         + vlSelfRef.simple_tb__DOT__retired);
-    VL_WRITEF_NX("PASS x%0d = %08h\n",2, '#',5,__Vtask_simple_tb__DOT__expect_write__6__rd
-                 , '#',32,__Vtask_simple_tb__DOT__expect_write__6__value);
-    vlSelfRef.simple_tb__DOT__measure_metrics = 0U;
-    simple_tb__DOT__unnamedblk1__DOT__unnamedblk1_2__DOT____Vrepeat1 = 4U;
-    while (VL_LTS_III(32, 0U, simple_tb__DOT__unnamedblk1__DOT__unnamedblk1_2__DOT____Vrepeat1)) {
-        Vsimple_tb___024root____VbeforeTrig_h55297509__0(vlSelf, 
-                                                         "@(posedge simple_tb.clk)");
-        co_await vlSelfRef.__VtrigSched_h55297509__0.trigger(0U, 
-                                                             nullptr, 
-                                                             "@(posedge simple_tb.clk)", 
-                                                             "../multiplication_tb/simple_tb.sv", 
-                                                             106);
-        if (VL_UNLIKELY((((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_regwren) 
-                          & (0U != (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd)))))) {
-            VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:108: Assertion failed in %m: Unexpected extra write to x%0d\n",4, 'M',vlSymsp->name(),"simple_tb.unnamedblk1.unnamedblk1_2", 'T',-9
-                         , '#',64,VL_TIME_UNITED_Q(1000)
-                         , '#',5,(IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd));
-            VL_STOP_MT("../multiplication_tb/simple_tb.sv", 108, "", false);
+                                                             471);
+        if (vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__storing) {
+            if (VL_UNLIKELY(((vlSelfRef.simple_tb__DOT__hut__DOT__memory1__DOT__ram__DOT__main_memory
+                              [(0x000000ffU & vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__memory_index)] 
+                              != vlSelfRef.simple_tb__DOT__expected
+                              [(0x000000ffU & vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__store_row)])))) {
+                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:474: Assertion failed in %m: Store failed at %08h\n",4, 'M',vlSymsp->name(),"simple_tb.unnamedblk9", 'T',-9
+                             , '#',64,VL_TIME_UNITED_Q(1000)
+                             , '#',32,vlSelfRef.simple_tb__DOT__address
+                             [(0x000000ffU & vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__store_row)]);
+                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 474, "", false);
+            }
         }
-        simple_tb__DOT__unnamedblk1__DOT__unnamedblk1_2__DOT____Vrepeat1 
-            = (simple_tb__DOT__unnamedblk1__DOT__unnamedblk1_2__DOT____Vrepeat1 
+        if (VL_UNLIKELY(((0U != vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[0U])))) {
+            VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:477: Assertion failed in %m: x0 changed\n",3, 'M',vlSymsp->name(),"simple_tb.unnamedblk9", 'T',-9
+                         , '#',64,VL_TIME_UNITED_Q(1000));
+            VL_STOP_MT("../multiplication_tb/simple_tb.sv", 477, "", false);
+        }
+        if (vlSelfRef.simple_tb__DOT__unnamedblk9__DOT__writing_back) {
+            __Vtask_simple_tb__DOT__check_register__4__i 
+                = vlSelfRef.simple_tb__DOT__retired;
+            __Vtask_simple_tb__DOT__check_register__4__rd = 0;
+            __Vtask_simple_tb__DOT__check_register__4__rd 
+                = (0x0000001fU & (vlSelfRef.simple_tb__DOT__image
+                                  [(0x000000ffU & __Vtask_simple_tb__DOT__check_register__4__i)] 
+                                  >> 7U));
+            if (VL_UNLIKELY((vlSelfRef.simple_tb__DOT__is_store
+                             [(0x000000ffU & __Vtask_simple_tb__DOT__check_register__4__i)]))) {
+                __Vtemp_8 = vlSelfRef.simple_tb__DOT__labels
+                    [(0x000000ffU & __Vtask_simple_tb__DOT__check_register__4__i)];
+                VL_WRITEF_NX("PASS %-24s memory[%08h] = %08h\n",3
+                             , 'S',&(__Vtemp_8), '#',32,vlSelfRef.simple_tb__DOT__address
+                             [(0x000000ffU & __Vtask_simple_tb__DOT__check_register__4__i)]
+                             , '#',32,vlSelfRef.simple_tb__DOT__expected
+                             [(0x000000ffU & __Vtask_simple_tb__DOT__check_register__4__i)]);
+            } else if ((0U == (IData)(__Vtask_simple_tb__DOT__check_register__4__rd))) {
+                __Vtemp_9 = vlSelfRef.simple_tb__DOT__labels
+                    [(0x000000ffU & __Vtask_simple_tb__DOT__check_register__4__i)];
+                VL_WRITEF_NX("PASS %-24s x0 stayed zero\n",1
+                             , 'S',&(__Vtemp_9));
+            } else {
+                if (VL_UNLIKELY(((vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x
+                                  [__Vtask_simple_tb__DOT__check_register__4__rd] 
+                                  != vlSelfRef.simple_tb__DOT__expected
+                                  [(0x000000ffU & __Vtask_simple_tb__DOT__check_register__4__i)])))) {
+                    VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:304: Assertion failed in %m: Register x%0d failed to capture %08h\n",5, 'M',vlSymsp->name(),"simple_tb.check_register", 'T',-9
+                                 , '#',64,VL_TIME_UNITED_Q(1000)
+                                 , '#',5,(IData)(__Vtask_simple_tb__DOT__check_register__4__rd)
+                                 , '#',32,vlSelfRef.simple_tb__DOT__expected
+                                 [(0x000000ffU & __Vtask_simple_tb__DOT__check_register__4__i)]);
+                    VL_STOP_MT("../multiplication_tb/simple_tb.sv", 304, "", false);
+                }
+                __Vtemp_10 = vlSelfRef.simple_tb__DOT__labels
+                    [(0x000000ffU & __Vtask_simple_tb__DOT__check_register__4__i)];
+                VL_WRITEF_NX("PASS %-24s x%0d = %08h\n",3
+                             , 'S',&(__Vtemp_10), '#',5,(IData)(__Vtask_simple_tb__DOT__check_register__4__rd)
+                             , '#',32,vlSelfRef.simple_tb__DOT__expected
+                             [(0x000000ffU & __Vtask_simple_tb__DOT__check_register__4__i)]);
+            }
+            vlSelfRef.simple_tb__DOT__retired = ((IData)(1U) 
+                                                 + vlSelfRef.simple_tb__DOT__retired);
+        }
+    }
+    vlSelfRef.simple_tb__DOT__measure_metrics = 0U;
+    simple_tb__DOT__unnamedblk9__DOT__unnamedblk1_1__DOT____Vrepeat0 = 4U;
+    while (VL_LTS_III(32, 0U, simple_tb__DOT__unnamedblk9__DOT__unnamedblk1_1__DOT____Vrepeat0)) {
+        Vsimple_tb___024root____VbeforeTrig_h55297509__0(vlSelf, 
+                                                         "@(posedge simple_tb.clk)");
+        co_await vlSelfRef.__VtrigSched_h55297509__0.trigger(0U, 
+                                                             nullptr, 
+                                                             "@(posedge simple_tb.clk)", 
+                                                             "../multiplication_tb/simple_tb.sv", 
+                                                             486);
+        if (VL_UNLIKELY((((((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_regwren) 
+                            & (0U != (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd))) 
+                           | (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__xm_memwren)) 
+                          | (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__xm_memren))))) {
+            VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:488: Assertion failed in %m: Unexpected side effect after program\n",3, 'M',vlSymsp->name(),"simple_tb.unnamedblk9.unnamedblk1_1", 'T',-9
+                         , '#',64,VL_TIME_UNITED_Q(1000));
+            VL_STOP_MT("../multiplication_tb/simple_tb.sv", 488, "", false);
+        }
+        simple_tb__DOT__unnamedblk9__DOT__unnamedblk1_1__DOT____Vrepeat0 
+            = (simple_tb__DOT__unnamedblk9__DOT__unnamedblk1_1__DOT____Vrepeat0 
                - (IData)(1U));
     }
     Vsimple_tb___024root____VbeforeTrig_h552975d8__0(vlSelf, 
@@ -421,63 +847,131 @@ VlCoroutine Vsimple_tb___024root___eval_initial__TOP__Vtiming__0(Vsimple_tb___02
                                                          nullptr, 
                                                          "@(negedge simple_tb.clk)", 
                                                          "../multiplication_tb/simple_tb.sv", 
-                                                         110);
-    if (VL_UNLIKELY((((4U != vlSelfRef.simple_tb__DOT__starts) 
-                      | (4U != vlSelfRef.simple_tb__DOT__completions))))) {
-        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:112: Assertion failed in %m: Expected 4 starts and 4 completions, saw %0d and %0d\n",5, 'M',vlSymsp->name(),"simple_tb.unnamedblk1", 'T',-9
+                                                         490);
+    if (VL_UNLIKELY((((vlSelfRef.simple_tb__DOT__starts 
+                       != vlSelfRef.simple_tb__DOT__expected_muls) 
+                      | (vlSelfRef.simple_tb__DOT__completions 
+                         != vlSelfRef.simple_tb__DOT__expected_muls))))) {
+        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:492: Assertion failed in %m: Expected %0d multiplies, saw %0d starts and %0d completions\n",6, 'M',vlSymsp->name(),"simple_tb.unnamedblk9", 'T',-9
                      , '#',64,VL_TIME_UNITED_Q(1000)
+                     , '~',32,vlSelfRef.simple_tb__DOT__expected_muls
                      , '~',32,vlSelfRef.simple_tb__DOT__starts
                      , '~',32,vlSelfRef.simple_tb__DOT__completions);
-        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 112, "", false);
+        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 492, "", false);
     }
-    if (VL_UNLIKELY(((8U != vlSelfRef.simple_tb__DOT__mul_wait_cycles)))) {
-        VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:114: Assertion failed in %m: Expected 8 multiply wait cycles, saw %0d\n",4, 'M',vlSymsp->name(),"simple_tb.unnamedblk1", 'T',-9
-                     , '#',64,VL_TIME_UNITED_Q(1000)
-                     , '~',32,vlSelfRef.simple_tb__DOT__mul_wait_cycles);
-        VL_STOP_MT("../multiplication_tb/simple_tb.sv", 114, "", false);
+    __Vtask_simple_tb__DOT__print_pipeline__5__last = 0U;
+    vlSelfRef.__Vtask_simple_tb__DOT__print_pipeline__5__cells = ""s;
+    vlSelfRef.__Vtask_simple_tb__DOT__print_pipeline__5__blank = ""s;
+    vlSelfRef.__Vtask_simple_tb__DOT__print_pipeline__5__divider = ""s;
+    VL_WRITEF_NX("\nF Fetch   D Decode   X Execute   M Memory   W Writeback   * Held\n",0);
+    __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__first = 0U;
+    __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__first = 1U;
+    while (VL_LTES_III(32, __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__first, vlSelfRef.simple_tb__DOT__total_cycles)) {
+        __Vtask_simple_tb__DOT__print_pipeline__5__last 
+            = ((IData)(0x0000000bU) + __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__first);
+        if (VL_GTS_III(32, __Vtask_simple_tb__DOT__print_pipeline__5__last, vlSelfRef.simple_tb__DOT__total_cycles)) {
+            __Vtask_simple_tb__DOT__print_pipeline__5__last 
+                = vlSelfRef.simple_tb__DOT__total_cycles;
+        }
+        VL_WRITEF_NX("\nInstruction / cycle      |",0);
+        vlSelfRef.__Vtask_simple_tb__DOT__print_pipeline__5__blank = ""s;
+        vlSelfRef.__Vtask_simple_tb__DOT__print_pipeline__5__divider = "-------------------------+"s;
+        __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__unnamedblk7__DOT__cycle = 0U;
+        __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__unnamedblk7__DOT__cycle 
+            = __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__first;
+        while (VL_LTES_III(32, __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__unnamedblk7__DOT__cycle, __Vtask_simple_tb__DOT__print_pipeline__5__last)) {
+            VL_WRITEF_NX("%4d",1, '~',32,__Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__unnamedblk7__DOT__cycle);
+            vlSelfRef.__Vtask_simple_tb__DOT__print_pipeline__5__blank 
+                = VL_CONCATN_NNN(vlSelfRef.__Vtask_simple_tb__DOT__print_pipeline__5__blank, "    "s);
+            vlSelfRef.__Vtask_simple_tb__DOT__print_pipeline__5__divider 
+                = VL_CONCATN_NNN(vlSelfRef.__Vtask_simple_tb__DOT__print_pipeline__5__divider, "----"s);
+            __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__unnamedblk7__DOT__cycle 
+                = ((IData)(1U) + __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__unnamedblk7__DOT__cycle);
+        }
+        VL_WRITEF_NX("\n%s\n",1, 'S',&(vlSelfRef.__Vtask_simple_tb__DOT__print_pipeline__5__divider));
+        __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__unnamedblk8__DOT__i = 0U;
+        __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__unnamedblk8__DOT__i = 0U;
+        while (VL_LTS_III(32, __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__unnamedblk8__DOT__i, vlSelfRef.simple_tb__DOT__count)) {
+            vlSelfRef.__Vtask_simple_tb__DOT__print_pipeline__5__cells 
+                = VL_SUBSTR_N(vlSelfRef.simple_tb__DOT__stage_rows
+                              [(0x000000ffU & __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__unnamedblk8__DOT__i)],
+                              VL_MULS_III(32, (IData)(4U), 
+                                          (__Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__first 
+                                           - (IData)(1U))),
+                              (VL_MULS_III(32, (IData)(4U), __Vtask_simple_tb__DOT__print_pipeline__5__last) 
+                               - (IData)(1U)));
+            if (VL_UNLIKELY(((vlSelfRef.__Vtask_simple_tb__DOT__print_pipeline__5__cells 
+                              != vlSelfRef.__Vtask_simple_tb__DOT__print_pipeline__5__blank)))) {
+                __Vtemp_11 = vlSelfRef.simple_tb__DOT__labels
+                    [(0x000000ffU & __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__unnamedblk8__DOT__i)];
+                VL_WRITEF_NX("%-24s |%s\n",2, 'S',&(__Vtemp_11)
+                             , 'S',&(vlSelfRef.__Vtask_simple_tb__DOT__print_pipeline__5__cells));
+            }
+            __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__unnamedblk8__DOT__i 
+                = ((IData)(1U) + __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__unnamedblk8__DOT__i);
+        }
+        __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__first 
+            = ((IData)(0x0000000cU) + __Vtask_simple_tb__DOT__print_pipeline__5__unnamedblk6__DOT__first);
     }
-    __Vtask_simple_tb__DOT__print_metrics__7__cpi = 0.0;
-    __Vtask_simple_tb__DOT__print_metrics__7__cpi = 0.0;
+    VL_WRITEF_NX("\n",0);
+    __Vtask_simple_tb__DOT__print_metrics__6__cpi = 0.0;
+    __Vtask_simple_tb__DOT__print_metrics__6__cpi = 0.0;
     if (VL_LTS_III(32, 0U, vlSelfRef.simple_tb__DOT__retired)) {
-        __Vtask_simple_tb__DOT__print_metrics__7__cpi 
+        __Vtask_simple_tb__DOT__print_metrics__6__cpi 
             = (VL_ISTOR_D_I(32, vlSelfRef.simple_tb__DOT__total_cycles) 
                / VL_ISTOR_D_I(32, vlSelfRef.simple_tb__DOT__retired));
     }
-    VL_WRITEF_NX("\n=== PIPELINE PERFORMANCE METRICS ===\nTotal cycles          : %0d\nStall cycles          : %0d\nSquashes (flush cycles): %0d\nBenchmark instructions: %0d\nFinal CPI             : %0.2f\n\nTEST PASSED: four multiply variants and dependent ADDI\n",5
+    VL_WRITEF_NX("\n=== PIPELINE PERFORMANCE METRICS ===\nTotal cycles          : %0d\nStall cycles          : %0d\nSquashes (flush cycles): %0d\nBenchmark instructions: %0d\nMultiply starts / done : %0d / %0d\nMultiply wait cycles   : %0d\nFinal CPI             : %0.2f\n\nTEST PASSED: %s\n",9
                  , '~',32,vlSelfRef.simple_tb__DOT__total_cycles
                  , '~',32,vlSelfRef.simple_tb__DOT__stalls
                  , '~',32,vlSelfRef.simple_tb__DOT__squashes
                  , '~',32,vlSelfRef.simple_tb__DOT__retired
-                 , 'D',__Vtask_simple_tb__DOT__print_metrics__7__cpi);
-    VL_FINISH_MT("../multiplication_tb/simple_tb.sv", 117, "");
+                 , '~',32,vlSelfRef.simple_tb__DOT__starts
+                 , '~',32,vlSelfRef.simple_tb__DOT__completions
+                 , '~',32,vlSelfRef.simple_tb__DOT__mul_wait_cycles
+                 , 'D',__Vtask_simple_tb__DOT__print_metrics__6__cpi
+                 , 'S',&(vlSelfRef.simple_tb__DOT__program_file));
+    VL_FINISH_MT("../multiplication_tb/simple_tb.sv", 497, "");
     co_return;
 }
+
+void Vsimple_tb___024root____VbeforeTrig_h8bd945ee__0(Vsimple_tb___024root* vlSelf, const char* __VeventDescription);
 
 VlCoroutine Vsimple_tb___024root___eval_initial__TOP__Vtiming__1(Vsimple_tb___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vsimple_tb___024root___eval_initial__TOP__Vtiming__1\n"); );
     Vsimple_tb__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Locals
-    IData/*31:0*/ simple_tb__DOT__unnamedblk1_3__DOT____Vrepeat2;
-    simple_tb__DOT__unnamedblk1_3__DOT____Vrepeat2 = 0;
+    IData/*31:0*/ simple_tb__DOT__unnamedblk1_2__DOT____Vrepeat1;
+    simple_tb__DOT__unnamedblk1_2__DOT____Vrepeat1 = 0;
     // Body
-    simple_tb__DOT__unnamedblk1_3__DOT____Vrepeat2 = 0x00000064U;
-    while (VL_LTS_III(32, 0U, simple_tb__DOT__unnamedblk1_3__DOT____Vrepeat2)) {
+    while (vlSelfRef.simple_tb__DOT__reset) {
+        Vsimple_tb___024root____VbeforeTrig_h8bd945ee__0(vlSelf, 
+                                                         "@( (~ simple_tb.reset))");
+        co_await vlSelfRef.__VtrigSched_h8bd945ee__0.trigger(1U, 
+                                                             nullptr, 
+                                                             "@( (~ simple_tb.reset))", 
+                                                             "../multiplication_tb/simple_tb.sv", 
+                                                             501);
+    }
+    simple_tb__DOT__unnamedblk1_2__DOT____Vrepeat1 
+        = ((IData)(0x00000032U) + VL_MULS_III(32, (IData)(0x00000028U), vlSelfRef.simple_tb__DOT__count));
+    while (VL_LTS_III(32, 0U, simple_tb__DOT__unnamedblk1_2__DOT____Vrepeat1)) {
         Vsimple_tb___024root____VbeforeTrig_h55297509__0(vlSelf, 
                                                          "@(posedge simple_tb.clk)");
         co_await vlSelfRef.__VtrigSched_h55297509__0.trigger(0U, 
                                                              nullptr, 
                                                              "@(posedge simple_tb.clk)", 
                                                              "../multiplication_tb/simple_tb.sv", 
-                                                             121);
-        simple_tb__DOT__unnamedblk1_3__DOT____Vrepeat2 
-            = (simple_tb__DOT__unnamedblk1_3__DOT____Vrepeat2 
+                                                             502);
+        simple_tb__DOT__unnamedblk1_2__DOT____Vrepeat1 
+            = (simple_tb__DOT__unnamedblk1_2__DOT____Vrepeat1 
                - (IData)(1U));
     }
-    VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:122: Assertion failed in %m: Timed out: starts=%0d completions=%0d\n",5, 'M',vlSymsp->name(),"simple_tb", 'T',-9
-                 , '#',64,VL_TIME_UNITED_Q(1000), '~',32,vlSelfRef.simple_tb__DOT__starts
-                 , '~',32,vlSelfRef.simple_tb__DOT__completions);
-    VL_STOP_MT("../multiplication_tb/simple_tb.sv", 122, "", false);
+    VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:503: Assertion failed in %m: Timeout after %0d/%0d instructions\n",5, 'M',vlSymsp->name(),"simple_tb", 'T',-9
+                 , '#',64,VL_TIME_UNITED_Q(1000), '~',32,vlSelfRef.simple_tb__DOT__retired
+                 , '~',32,vlSelfRef.simple_tb__DOT__count);
+    VL_STOP_MT("../multiplication_tb/simple_tb.sv", 503, "", false);
     co_return;
 }
 
@@ -516,133 +1010,141 @@ void Vsimple_tb___024root___nba_sequent__TOP__0(Vsimple_tb___024root* vlSelf) {
     Vsimple_tb__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Locals
+    QData/*63:0*/ simple_tb__DOT__hut__DOT__multiplication1__DOT__full_product;
+    simple_tb__DOT__hut__DOT__multiplication1__DOT__full_product = 0;
+    CData/*0:0*/ __Vdly__simple_tb__DOT__mem_bubble;
+    __Vdly__simple_tb__DOT__mem_bubble = 0;
+    CData/*0:0*/ __Vdly__simple_tb__DOT__wb_bubble;
+    __Vdly__simple_tb__DOT__wb_bubble = 0;
+    IData/*31:0*/ __Vdly__simple_tb__DOT__hut__DOT__div1__DOT__qd_reg;
+    __Vdly__simple_tb__DOT__hut__DOT__div1__DOT__qd_reg = 0;
     CData/*0:0*/ __Vdly__simple_tb__DOT__hut__DOT__mul_busy_o;
     __Vdly__simple_tb__DOT__hut__DOT__mul_busy_o = 0;
+    std::string __Vtemp_1;
+    std::string __Vtemp_2;
     // Body
+    vlSelfRef.__Vdly__simple_tb__DOT__hut__DOT__div1__DOT__iter 
+        = vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__iter;
+    __Vdly__simple_tb__DOT__hut__DOT__div1__DOT__qd_reg 
+        = vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__qd_reg;
     __Vdly__simple_tb__DOT__hut__DOT__mul_busy_o = vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy_o;
     vlSelfRef.__VdlySet__simple_tb__DOT__hut__DOT__memory1__DOT__ram__DOT__main_memory__v0 = 0U;
     vlSelfRef.__VdlySet__simple_tb__DOT__hut__DOT__memory1__DOT__ram__DOT__main_memory__v1 = 0U;
     vlSelfRef.__VdlySet__simple_tb__DOT__hut__DOT__memory1__DOT__ram__DOT__main_memory__v2 = 0U;
     vlSelfRef.__VdlySet__simple_tb__DOT__hut__DOT__memory1__DOT__ram__DOT__main_memory__v3 = 0U;
+    __Vdly__simple_tb__DOT__mem_bubble = vlSelfRef.simple_tb__DOT__mem_bubble;
+    __Vdly__simple_tb__DOT__wb_bubble = vlSelfRef.simple_tb__DOT__wb_bubble;
     vlSelfRef.__VdlySet__simple_tb__DOT__hut__DOT__register_file1__DOT__x__v0 = 0U;
     vlSelfRef.__VdlySet__simple_tb__DOT__hut__DOT__register_file1__DOT__x__v33 = 0U;
-    if (((~ (IData)(vlSelfRef.simple_tb__DOT__reset)) 
-         & (IData)(vlSelfRef.simple_tb__DOT__measure_metrics))) {
-        vlSelfRef.simple_tb__DOT__total_cycles = ((IData)(1U) 
-                                                  + vlSelfRef.simple_tb__DOT__total_cycles);
-        if (vlSelfRef.simple_tb__DOT__hut__DOT__flush) {
-            vlSelfRef.simple_tb__DOT__squashes = ((IData)(1U) 
-                                                  + vlSelfRef.simple_tb__DOT__squashes);
-        }
-        if ((1U & (~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__flush)))) {
-            if (vlSelfRef.simple_tb__DOT__hut__DOT__stall) {
-                vlSelfRef.simple_tb__DOT__stalls = 
-                    ((IData)(1U) + vlSelfRef.simple_tb__DOT__stalls);
+    if ((0U == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__state))) {
+        if (vlSelfRef.simple_tb__DOT__hut__DOT__div_start) {
+            if ((0U != vlSelfRef.simple_tb__DOT__hut__DOT__bypass_rs2_data)) {
+                vlSelfRef.__Vdly__simple_tb__DOT__hut__DOT__div1__DOT__iter = 0U;
             }
         }
+    } else if ((1U == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__state))) {
+        vlSelfRef.__Vdly__simple_tb__DOT__hut__DOT__div1__DOT__iter 
+            = (0x0000000fU & ((IData)(1U) + (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__iter)));
     }
     if ((1U & (~ (IData)(vlSelfRef.simple_tb__DOT__reset)))) {
+        if (vlSelfRef.simple_tb__DOT__measure_metrics) {
+            vlSelfRef.simple_tb__DOT__total_cycles 
+                = ((IData)(1U) + vlSelfRef.simple_tb__DOT__total_cycles);
+            if (vlSelfRef.simple_tb__DOT__hut__DOT__flush) {
+                vlSelfRef.simple_tb__DOT__squashes 
+                    = ((IData)(1U) + vlSelfRef.simple_tb__DOT__squashes);
+            }
+            if ((1U & (~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__flush)))) {
+                if (vlSelfRef.simple_tb__DOT__hut__DOT__stall) {
+                    vlSelfRef.simple_tb__DOT__stalls 
+                        = ((IData)(1U) + vlSelfRef.simple_tb__DOT__stalls);
+                }
+            }
+        }
         if (vlSelfRef.simple_tb__DOT__hut__DOT__mul_start) {
-            if (VL_UNLIKELY(((1U & ((((VL_LTES_III(32, 4U, vlSelfRef.simple_tb__DOT__starts) 
-                                       | (vlSelfRef.simple_tb__DOT__starts 
-                                          != vlSelfRef.simple_tb__DOT__completions)) 
-                                      | (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_done)) 
-                                     | (~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_mul_en))) 
-                                    | ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3) 
-                                       != (7U & vlSelfRef.simple_tb__DOT__starts))))))) {
-                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:59: Assertion failed in %m: Unexpected multiply launch: launch=%0d funct3=%b\n",5, 'M',vlSymsp->name(),"simple_tb", 'T',-9
+            if (VL_UNLIKELY(((1U & ((((0xffffffffU 
+                                       != vlSelfRef.simple_tb__DOT__active_mul) 
+                                      | (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy_o)) 
+                                     | (IData)(vlSelfRef.simple_tb__DOT__dx_empty)) 
+                                    | (~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_mul_en))))))) {
+                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:397: Assertion failed in %m: Unexpected multiply launch at %08h\n",4, 'M',vlSymsp->name(),"simple_tb", 'T',-9
                              , '#',64,VL_TIME_UNITED_Q(1000)
-                             , '~',32,vlSelfRef.simple_tb__DOT__starts
-                             , '#',3,(IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3));
-                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 59, "", false);
+                             , '#',32,vlSelfRef.simple_tb__DOT__hut__DOT__dx_pc);
+                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 397, "", false);
             }
             vlSelfRef.simple_tb__DOT__starts = ((IData)(1U) 
                                                 + vlSelfRef.simple_tb__DOT__starts);
-        }
-        if (((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_mul_en) 
-             & (~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_done)))) {
-            vlSelfRef.simple_tb__DOT__mul_wait_cycles 
-                = ((IData)(1U) + vlSelfRef.simple_tb__DOT__mul_wait_cycles);
-            if (VL_UNLIKELY(((3U != ((8U & ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__stall)) 
-                                            << 3U)) 
-                                     | ((4U & ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__stall)) 
-                                               << 2U)) 
-                                        | (3U & (- (IData)((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy)))))))))) {
-                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:65: Assertion failed in %m: Expected PC and F/D to stop, D/X to hold, and X/M to bubble\n",3, 'M',vlSymsp->name(),"simple_tb", 'T',-9
-                             , '#',64,VL_TIME_UNITED_Q(1000));
-                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 65, "", false);
+            vlSelfRef.simple_tb__DOT__active_mul = 
+                ((vlSelfRef.simple_tb__DOT__hut__DOT__dx_pc 
+                  - (IData)(0x01000000U)) >> 2U);
+            if (VL_UNLIKELY(((1U & (VL_GTES_III(32, vlSelfRef.simple_tb__DOT__active_mul, vlSelfRef.simple_tb__DOT__count) 
+                                    | (~ (IData)(vlSelfRef.simple_tb__DOT__is_mul
+                                                 [(0x000000ffU 
+                                                   & vlSelfRef.simple_tb__DOT__active_mul)]))))))) {
+                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:402: Assertion failed in %m: Expected a multiply at %08h\n",4, 'M',vlSymsp->name(),"simple_tb", 'T',-9
+                             , '#',64,VL_TIME_UNITED_Q(1000)
+                             , '#',32,vlSelfRef.simple_tb__DOT__hut__DOT__dx_pc);
+                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 402, "", false);
+            }
+            if (VL_UNLIKELY((((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3) 
+                              != (7U & (vlSelfRef.simple_tb__DOT__image
+                                        [(0x000000ffU 
+                                          & vlSelfRef.simple_tb__DOT__active_mul)] 
+                                        >> 0x0cU)))))) {
+                __Vtemp_1 = vlSelfRef.simple_tb__DOT__labels
+                    [(0x000000ffU & vlSelfRef.simple_tb__DOT__active_mul)];
+                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:404: Assertion failed in %m: Wrong multiply variant for %s\n",4, 'M',vlSymsp->name(),"simple_tb", 'T',-9
+                             , '#',64,VL_TIME_UNITED_Q(1000)
+                             , 'S',&(__Vtemp_1));
+                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 404, "", false);
             }
         }
-        if (vlSelfRef.simple_tb__DOT__hut__DOT__mul_done) {
-            if (VL_UNLIKELY(((1U & (((vlSelfRef.simple_tb__DOT__starts 
-                                      != ((IData)(1U) 
-                                          + vlSelfRef.simple_tb__DOT__completions)) 
-                                     | (~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_mul_en))) 
-                                    | (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy)))))) {
-                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:69: Assertion failed in %m: Unexpected multiply completion or result blocked at X/M\n",3, 'M',vlSymsp->name(),"simple_tb", 'T',-9
+        if (((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_mul_en) 
+             & (~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy_o)))) {
+            vlSelfRef.simple_tb__DOT__mul_wait_cycles 
+                = ((IData)(1U) + vlSelfRef.simple_tb__DOT__mul_wait_cycles);
+            if (VL_UNLIKELY(((1U & (~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__stall)))))) {
+                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:411: Assertion failed in %m: Fetch or decode advanced during multiply\n",3, 'M',vlSymsp->name(),"simple_tb", 'T',-9
                              , '#',64,VL_TIME_UNITED_Q(1000));
-                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 69, "", false);
+                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 411, "", false);
+            }
+            if (VL_UNLIKELY(((1U & (~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_hold)))))) {
+                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:413: Assertion failed in %m: Expected D/X to hold and X/M to bubble\n",3, 'M',vlSymsp->name(),"simple_tb", 'T',-9
+                             , '#',64,VL_TIME_UNITED_Q(1000));
+                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 413, "", false);
+            }
+        }
+        if (vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy_o) {
+            if (VL_UNLIKELY(((1U & (((0xffffffffU == vlSelfRef.simple_tb__DOT__active_mul) 
+                                     | (~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_mul_en))) 
+                                    | (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_hold)))))) {
+                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:418: Assertion failed in %m: Unexpected multiply completion\n",3, 'M',vlSymsp->name(),"simple_tb", 'T',-9
+                             , '#',64,VL_TIME_UNITED_Q(1000));
+                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 418, "", false);
             }
             vlSelfRef.simple_tb__DOT__completions = 
                 ((IData)(1U) + vlSelfRef.simple_tb__DOT__completions);
-        }
-    }
-    if (vlSelfRef.simple_tb__DOT__reset) {
-        vlSelfRef.__VdlySet__simple_tb__DOT__hut__DOT__register_file1__DOT__x__v0 = 1U;
-        vlSelfRef.simple_tb__DOT__hut__DOT__fetch1__DOT__pc = 0x01000000U;
-        vlSelfRef.simple_tb__DOT__hut__DOT__xm_rs2data = 0U;
-        vlSelfRef.simple_tb__DOT__hut__DOT__mw_data = 0U;
-        vlSelfRef.simple_tb__DOT__hut__DOT__xm_funct3 = 0U;
-        vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__op_mul = 0U;
-        vlSelfRef.simple_tb__DOT__hut__DOT__mw_alu_res = 0U;
-        vlSelfRef.simple_tb__DOT__hut__DOT__mw_wbsel = 0U;
-        vlSelfRef.simple_tb__DOT__hut__DOT__mw_imm = 0U;
-        vlSelfRef.simple_tb__DOT__hut__DOT__mw_pc = 0U;
-        vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__product_q = 0ULL;
-        __Vdly__simple_tb__DOT__hut__DOT__mul_busy_o = 0U;
-        vlSelfRef.simple_tb__DOT__hut__DOT__mul_done = 0U;
-    } else {
-        if (((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_regwren) 
-             & (0U != (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd)))) {
-            vlSelfRef.__VdlyVal__simple_tb__DOT__hut__DOT__register_file1__DOT__x__v33 
-                = vlSelfRef.simple_tb__DOT__hut__DOT__wb_data;
-            vlSelfRef.__VdlyDim0__simple_tb__DOT__hut__DOT__register_file1__DOT__x__v33 
-                = vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd;
-            vlSelfRef.__VdlySet__simple_tb__DOT__hut__DOT__register_file1__DOT__x__v33 = 1U;
-        }
-        if ((1U & (~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__stall)))) {
-            vlSelfRef.simple_tb__DOT__hut__DOT__fetch1__DOT__pc 
-                = ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__flush)
-                    ? vlSelfRef.simple_tb__DOT__hut__DOT__f_pc
-                    : ((IData)(4U) + vlSelfRef.simple_tb__DOT__hut__DOT__f_pc));
-        }
-        vlSelfRef.simple_tb__DOT__hut__DOT__xm_rs2data 
-            = vlSelfRef.simple_tb__DOT__hut__DOT__bypass_rs2_data;
-        vlSelfRef.simple_tb__DOT__hut__DOT__mw_data 
-            = vlSelfRef.simple_tb__DOT__hut__DOT__m_data_o;
-        vlSelfRef.simple_tb__DOT__hut__DOT__xm_funct3 
-            = vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3;
-        if (((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_start) 
-             & (~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy_o)))) {
-            vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__op_mul 
-                = vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3;
-        }
-        vlSelfRef.simple_tb__DOT__hut__DOT__mw_alu_res 
-            = vlSelfRef.simple_tb__DOT__hut__DOT__xm_alu_res;
-        vlSelfRef.simple_tb__DOT__hut__DOT__mw_wbsel 
-            = vlSelfRef.simple_tb__DOT__hut__DOT__xm_wbsel;
-        vlSelfRef.simple_tb__DOT__hut__DOT__mw_imm 
-            = vlSelfRef.simple_tb__DOT__hut__DOT__xm_imm;
-        vlSelfRef.simple_tb__DOT__hut__DOT__mw_pc = vlSelfRef.simple_tb__DOT__hut__DOT__xm_pc;
-        vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__product_q 
-            = VL_MULS_QQQ(64, VL_EXTENDS_QQ(64,33, vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__rs1_q), 
-                          VL_EXTENDS_QQ(64,33, vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__rs2_q));
-        vlSelfRef.simple_tb__DOT__hut__DOT__mul_done = 0U;
-        if (vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy_o) {
-            __Vdly__simple_tb__DOT__hut__DOT__mul_busy_o = 0U;
-            vlSelfRef.simple_tb__DOT__hut__DOT__mul_done = 1U;
-        } else if (vlSelfRef.simple_tb__DOT__hut__DOT__mul_start) {
-            __Vdly__simple_tb__DOT__hut__DOT__mul_busy_o = 1U;
+            if (VL_UNLIKELY(((vlSelfRef.simple_tb__DOT__hut__DOT__dx_pc 
+                              != ((IData)(0x01000000U) 
+                                  + (vlSelfRef.simple_tb__DOT__active_mul 
+                                     << 2U)))))) {
+                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:420: Assertion failed in %m: Multiply PC changed while waiting\n",3, 'M',vlSymsp->name(),"simple_tb", 'T',-9
+                             , '#',64,VL_TIME_UNITED_Q(1000));
+                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 420, "", false);
+            }
+            if (VL_UNLIKELY(((vlSelfRef.simple_tb__DOT__hut__DOT__mul_result 
+                              != vlSelfRef.simple_tb__DOT__expected
+                              [(0x000000ffU & vlSelfRef.simple_tb__DOT__active_mul)])))) {
+                __Vtemp_2 = vlSelfRef.simple_tb__DOT__labels
+                    [(0x000000ffU & vlSelfRef.simple_tb__DOT__active_mul)];
+                VL_WRITEF_NX("[%0t] %%Fatal: simple_tb.sv:422: Assertion failed in %m: %s expected %08h, saw %08h\n",6, 'M',vlSymsp->name(),"simple_tb", 'T',-9
+                             , '#',64,VL_TIME_UNITED_Q(1000)
+                             , 'S',&(__Vtemp_2), '#',32,vlSelfRef.simple_tb__DOT__expected
+                             [(0x000000ffU & vlSelfRef.simple_tb__DOT__active_mul)]
+                             , '#',32,vlSelfRef.simple_tb__DOT__hut__DOT__mul_result);
+                VL_STOP_MT("../multiplication_tb/simple_tb.sv", 422, "", false);
+            }
+            vlSelfRef.simple_tb__DOT__active_mul = 0xffffffffU;
         }
     }
     if (vlSelfRef.simple_tb__DOT__hut__DOT__xm_memwren) {
@@ -687,20 +1189,176 @@ void Vsimple_tb___024root___nba_sequent__TOP__0(Vsimple_tb___024root* vlSelf) {
         }
     }
     if (vlSelfRef.simple_tb__DOT__reset) {
+        __Vdly__simple_tb__DOT__mem_bubble = 1U;
+        __Vdly__simple_tb__DOT__wb_bubble = 1U;
+    } else if (vlSelfRef.simple_tb__DOT__measure_metrics) {
+        vlSelfRef.simple_tb__DOT__unnamedblk4__DOT__i = 0U;
+        while (VL_LTS_III(32, vlSelfRef.simple_tb__DOT__unnamedblk4__DOT__i, vlSelfRef.simple_tb__DOT__count)) {
+            vlSelfRef.simple_tb__DOT__unnamedblk4__DOT__unnamedblk5__DOT__pc 
+                = ((IData)(0x01000000U) + (vlSelfRef.simple_tb__DOT__unnamedblk4__DOT__i 
+                                           << 2U));
+            vlSelfRef.simple_tb__DOT__unnamedblk4__DOT__unnamedblk5__DOT__stage 
+                = (((~ (IData)(vlSelfRef.simple_tb__DOT__wb_bubble)) 
+                    & (vlSelfRef.simple_tb__DOT__hut__DOT__mw_pc 
+                       == vlSelfRef.simple_tb__DOT__unnamedblk4__DOT__unnamedblk5__DOT__pc))
+                    ? "  W"s : (((~ (IData)(vlSelfRef.simple_tb__DOT__mem_bubble)) 
+                                 & (vlSelfRef.simple_tb__DOT__hut__DOT__xm_pc 
+                                    == vlSelfRef.simple_tb__DOT__unnamedblk4__DOT__unnamedblk5__DOT__pc))
+                                 ? "  M"s : (((~ (IData)(vlSelfRef.simple_tb__DOT__dx_empty)) 
+                                              & (vlSelfRef.simple_tb__DOT__hut__DOT__dx_pc 
+                                                 == vlSelfRef.simple_tb__DOT__unnamedblk4__DOT__unnamedblk5__DOT__pc))
+                                              ? VL_CVT_PACK_STR_NI(
+                                                                   ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_hold)
+                                                                     ? 0x0020582aU
+                                                                     : 0x00202058U))
+                                              : ((vlSelfRef.simple_tb__DOT__hut__DOT__d_pc 
+                                                  == vlSelfRef.simple_tb__DOT__unnamedblk4__DOT__unnamedblk5__DOT__pc)
+                                                  ? 
+                                                 VL_CVT_PACK_STR_NI(
+                                                                    ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__stall)
+                                                                      ? 0x0020442aU
+                                                                      : 0x00202044U))
+                                                  : 
+                                                 ((vlSelfRef.simple_tb__DOT__hut__DOT__pc 
+                                                   == vlSelfRef.simple_tb__DOT__unnamedblk4__DOT__unnamedblk5__DOT__pc)
+                                                   ? 
+                                                  VL_CVT_PACK_STR_NI(
+                                                                     ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__stall)
+                                                                       ? 0x0020462aU
+                                                                       : 0x00202046U))
+                                                   : "   "s)))));
+            vlSelfRef.simple_tb__DOT__stage_rows[(0x000000ffU 
+                                                  & vlSelfRef.simple_tb__DOT__unnamedblk4__DOT__i)] 
+                = VL_CONCATN_NNN(VL_CONCATN_NNN(vlSelfRef.simple_tb__DOT__stage_rows
+                                                [(0x000000ffU 
+                                                  & vlSelfRef.simple_tb__DOT__unnamedblk4__DOT__i)], " "s), vlSelfRef.simple_tb__DOT__unnamedblk4__DOT__unnamedblk5__DOT__stage);
+            vlSelfRef.simple_tb__DOT__unnamedblk4__DOT__i 
+                = ((IData)(1U) + vlSelfRef.simple_tb__DOT__unnamedblk4__DOT__i);
+        }
+        __Vdly__simple_tb__DOT__wb_bubble = vlSelfRef.simple_tb__DOT__mem_bubble;
+        __Vdly__simple_tb__DOT__mem_bubble = ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_hold) 
+                                              | (IData)(vlSelfRef.simple_tb__DOT__dx_empty));
+    }
+    if ((1U & (~ (IData)(vlSelfRef.simple_tb__DOT__reset)))) {
+        if (vlSelfRef.simple_tb__DOT__measure_metrics) {
+            if ((1U & (~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_hold)))) {
+                vlSelfRef.simple_tb__DOT__dx_empty 
+                    = ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_bubble) 
+                       | (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__flush));
+            }
+        }
+    }
+    if ((0U == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__state))) {
+        if (vlSelfRef.simple_tb__DOT__hut__DOT__div_start) {
+            if ((0U != vlSelfRef.simple_tb__DOT__hut__DOT__bypass_rs2_data)) {
+                vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__div3_reg 
+                    = (0x00000003ffffffffULL & ((QData)((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__divisor_mag)) 
+                                                + ((QData)((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__divisor_mag)) 
+                                                   << 1U)));
+                vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__divisor_reg 
+                    = vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__divisor_mag;
+                vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__quo_neg 
+                    = ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__dvd_neg) 
+                       ^ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__dvs_neg));
+                vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__rem_neg 
+                    = vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__dvd_neg;
+                vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__part_rem = 0U;
+            }
+            if ((0U == vlSelfRef.simple_tb__DOT__hut__DOT__bypass_rs2_data)) {
+                vlSelfRef.simple_tb__DOT__hut__DOT__div_quo = 0xffffffffU;
+                vlSelfRef.simple_tb__DOT__hut__DOT__div_rem 
+                    = vlSelfRef.simple_tb__DOT__hut__DOT__bypass_rs1_data;
+            } else {
+                __Vdly__simple_tb__DOT__hut__DOT__div1__DOT__qd_reg 
+                    = ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__dvd_neg)
+                        ? (- vlSelfRef.simple_tb__DOT__hut__DOT__bypass_rs1_data)
+                        : vlSelfRef.simple_tb__DOT__hut__DOT__bypass_rs1_data);
+            }
+        }
+    } else {
+        if ((1U != (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__state))) {
+            if ((2U == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__state))) {
+                vlSelfRef.simple_tb__DOT__hut__DOT__div_rem 
+                    = ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__rem_neg)
+                        ? (- vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__part_rem)
+                        : vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__part_rem);
+            }
+        }
+        if ((1U == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__state))) {
+            __Vdly__simple_tb__DOT__hut__DOT__div1__DOT__qd_reg 
+                = ((vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__qd_reg 
+                    << 2U) | ((2U & ((~ (IData)((vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__s2 
+                                                 >> 0x00000022U))) 
+                                     << 1U)) | (1U 
+                                                & (~ 
+                                                   ((IData)(
+                                                            (vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__s3 
+                                                             >> 0x00000022U)) 
+                                                    & ((~ (IData)(
+                                                                  (vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__s2 
+                                                                   >> 0x00000022U))) 
+                                                       | (IData)(
+                                                                 (vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__s1 
+                                                                  >> 0x00000022U))))))));
+            vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__part_rem 
+                = ((1U & (IData)((vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__s3 
+                                  >> 0x00000022U)))
+                    ? ((1U & (IData)((vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__s2 
+                                      >> 0x00000022U)))
+                        ? ((1U & (IData)((vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__s1 
+                                          >> 0x00000022U)))
+                            ? (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_1)
+                            : (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__s1))
+                        : (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__s2))
+                    : (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__s3));
+        } else if ((2U == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__state))) {
+            vlSelfRef.simple_tb__DOT__hut__DOT__div_quo 
+                = ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__quo_neg)
+                    ? (- vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__qd_reg)
+                    : vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__qd_reg);
+        }
+    }
+    if (vlSelfRef.simple_tb__DOT__reset) {
+        vlSelfRef.__VdlySet__simple_tb__DOT__hut__DOT__register_file1__DOT__x__v0 = 1U;
+        vlSelfRef.simple_tb__DOT__hut__DOT__fetch1__DOT__pc = 0x01000000U;
+        vlSelfRef.simple_tb__DOT__hut__DOT__xm_rs2data = 0U;
+        vlSelfRef.simple_tb__DOT__hut__DOT__mw_data = 0U;
+        vlSelfRef.simple_tb__DOT__hut__DOT__xm_funct3 = 0U;
+        vlSelfRef.simple_tb__DOT__hut__DOT__mw_alu_res = 0U;
+        vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__rs1_q = 0ULL;
+        vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__rs2_q = 0ULL;
+        vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__op_mul = 0U;
+        __Vdly__simple_tb__DOT__hut__DOT__mul_busy_o = 0U;
+        vlSelfRef.simple_tb__DOT__hut__DOT__mw_wbsel = 0U;
+        vlSelfRef.simple_tb__DOT__hut__DOT__mw_imm = 0U;
+        vlSelfRef.simple_tb__DOT__hut__DOT__mw_pc = 0U;
         vlSelfRef.simple_tb__DOT__hut__DOT__xm_alu_res = 0U;
         vlSelfRef.simple_tb__DOT__hut__DOT__xm_wbsel = 0U;
         vlSelfRef.simple_tb__DOT__hut__DOT__xm_imm = 0U;
         vlSelfRef.simple_tb__DOT__hut__DOT__xm_pc = 0U;
-        vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__rs1_q = 0ULL;
-        vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__rs2_q = 0ULL;
     } else {
-        vlSelfRef.simple_tb__DOT__hut__DOT__xm_alu_res 
-            = vlSelfRef.simple_tb__DOT__hut__DOT__e_res;
-        vlSelfRef.simple_tb__DOT__hut__DOT__xm_wbsel 
-            = vlSelfRef.simple_tb__DOT__hut__DOT__dx_wbsel;
-        vlSelfRef.simple_tb__DOT__hut__DOT__xm_imm 
-            = vlSelfRef.simple_tb__DOT__hut__DOT__dx_imm;
-        vlSelfRef.simple_tb__DOT__hut__DOT__xm_pc = vlSelfRef.simple_tb__DOT__hut__DOT__dx_pc;
+        if (((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_regwren) 
+             & (0U != (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd)))) {
+            vlSelfRef.__VdlyVal__simple_tb__DOT__hut__DOT__register_file1__DOT__x__v33 
+                = vlSelfRef.simple_tb__DOT__hut__DOT__wb_data;
+            vlSelfRef.__VdlyDim0__simple_tb__DOT__hut__DOT__register_file1__DOT__x__v33 
+                = vlSelfRef.simple_tb__DOT__hut__DOT__mw_rd;
+            vlSelfRef.__VdlySet__simple_tb__DOT__hut__DOT__register_file1__DOT__x__v33 = 1U;
+        }
+        if ((1U & (~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__stall)))) {
+            vlSelfRef.simple_tb__DOT__hut__DOT__fetch1__DOT__pc 
+                = ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__flush)
+                    ? vlSelfRef.simple_tb__DOT__hut__DOT__f_pc
+                    : ((IData)(4U) + vlSelfRef.simple_tb__DOT__hut__DOT__f_pc));
+        }
+        vlSelfRef.simple_tb__DOT__hut__DOT__xm_rs2data 
+            = vlSelfRef.simple_tb__DOT__hut__DOT__bypass_rs2_data;
+        vlSelfRef.simple_tb__DOT__hut__DOT__mw_data 
+            = vlSelfRef.simple_tb__DOT__hut__DOT__m_data_o;
+        vlSelfRef.simple_tb__DOT__hut__DOT__xm_funct3 
+            = vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3;
+        vlSelfRef.simple_tb__DOT__hut__DOT__mw_alu_res 
+            = vlSelfRef.simple_tb__DOT__hut__DOT__xm_alu_res;
         if (((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_start) 
              & (~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy_o)))) {
             vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__rs1_q 
@@ -718,26 +1376,65 @@ void Vsimple_tb___024root___nba_sequent__TOP__0(Vsimple_tb___024root* vlSelf) {
                                         ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3) 
                                          << 1U))))) 
                     << 0x00000020U) | (QData)((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__bypass_rs2_data)));
+            vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__op_mul 
+                = vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3;
+            __Vdly__simple_tb__DOT__hut__DOT__mul_busy_o = 1U;
+        } else {
+            __Vdly__simple_tb__DOT__hut__DOT__mul_busy_o = 0U;
         }
+        vlSelfRef.simple_tb__DOT__hut__DOT__mw_wbsel 
+            = vlSelfRef.simple_tb__DOT__hut__DOT__xm_wbsel;
+        vlSelfRef.simple_tb__DOT__hut__DOT__mw_imm 
+            = vlSelfRef.simple_tb__DOT__hut__DOT__xm_imm;
+        vlSelfRef.simple_tb__DOT__hut__DOT__mw_pc = vlSelfRef.simple_tb__DOT__hut__DOT__xm_pc;
+        vlSelfRef.simple_tb__DOT__hut__DOT__xm_alu_res 
+            = vlSelfRef.simple_tb__DOT__hut__DOT__e_res;
+        vlSelfRef.simple_tb__DOT__hut__DOT__xm_wbsel 
+            = vlSelfRef.simple_tb__DOT__hut__DOT__dx_wbsel;
+        vlSelfRef.simple_tb__DOT__hut__DOT__xm_imm 
+            = vlSelfRef.simple_tb__DOT__hut__DOT__dx_imm;
+        vlSelfRef.simple_tb__DOT__hut__DOT__xm_pc = vlSelfRef.simple_tb__DOT__hut__DOT__dx_pc;
     }
     vlSelfRef.simple_tb__DOT__hut__DOT__xm_memren = 
         ((1U & (~ (IData)(vlSelfRef.simple_tb__DOT__reset))) 
-         && ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy)) 
+         && ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_hold)) 
              & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_memren)));
+    vlSelfRef.simple_tb__DOT__mem_bubble = __Vdly__simple_tb__DOT__mem_bubble;
+    vlSelfRef.simple_tb__DOT__wb_bubble = __Vdly__simple_tb__DOT__wb_bubble;
+    vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__qd_reg 
+        = __Vdly__simple_tb__DOT__hut__DOT__div1__DOT__qd_reg;
+    vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy_o 
+        = __Vdly__simple_tb__DOT__hut__DOT__mul_busy_o;
     vlSelfRef.simple_tb__DOT__hut__DOT__xm_memwren 
         = ((1U & (~ (IData)(vlSelfRef.simple_tb__DOT__reset))) 
-           && ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy)) 
+           && ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_hold)) 
                & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_memwren)));
     vlSelfRef.simple_tb__DOT__hut__DOT__mw_regwren 
         = ((1U & (~ (IData)(vlSelfRef.simple_tb__DOT__reset))) 
            && (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__xm_regwren));
-    vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy_o 
-        = __Vdly__simple_tb__DOT__hut__DOT__mul_busy_o;
+    simple_tb__DOT__hut__DOT__multiplication1__DOT__full_product 
+        = VL_MULS_QQQ(64, VL_EXTENDS_QQ(64,33, vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__rs1_q), 
+                      VL_EXTENDS_QQ(64,33, vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__rs2_q));
+    vlSelfRef.simple_tb__DOT__hut__DOT__mul_result 
+        = (((2U & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__op_mul))
+             ? (IData)((simple_tb__DOT__hut__DOT__multiplication1__DOT__full_product 
+                        >> 0x00000020U)) : ((1U & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__op_mul))
+                                             ? (IData)(
+                                                       (simple_tb__DOT__hut__DOT__multiplication1__DOT__full_product 
+                                                        >> 0x00000020U))
+                                             : (IData)(simple_tb__DOT__hut__DOT__multiplication1__DOT__full_product))) 
+           & (- (IData)((1U & (~ ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__op_mul) 
+                                  >> 2U))))));
     vlSelfRef.simple_tb__DOT__hut__DOT__memory1__DOT__con_to_mem_data = 0U;
     vlSelfRef.simple_tb__DOT__hut__DOT__xm_regwren 
         = ((1U & (~ (IData)(vlSelfRef.simple_tb__DOT__reset))) 
-           && ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy)) 
+           && ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_hold)) 
                & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_regwren)));
+    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_1 = (((QData)((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__part_rem)) 
+                                                 << 2U) 
+                                                | (QData)((IData)(
+                                                                  (vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__qd_reg 
+                                                                   >> 0x0000001eU))));
     vlSelfRef.simple_tb__DOT__hut__DOT__memory1__DOT__con_to_mem_bytelane = 0U;
     if (vlSelfRef.simple_tb__DOT__hut__DOT__xm_memwren) {
         if ((0U == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__xm_funct3))) {
@@ -770,6 +1467,16 @@ void Vsimple_tb___024root___nba_sequent__TOP__0(Vsimple_tb___024root* vlSelf) {
                                   (3U & vlSelfRef.simple_tb__DOT__hut__DOT__xm_alu_res)));
         }
     }
+    vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__s1 
+        = (0x00000007ffffffffULL & (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_1 
+                                    - (QData)((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__divisor_reg))));
+    vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__s2 
+        = (0x00000007ffffffffULL & (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_1 
+                                    - ((QData)((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__divisor_reg)) 
+                                       << 1U)));
+    vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__s3 
+        = (0x00000007ffffffffULL & (vlSelfRef.__VdfgRegularize_h6e95ff9d_0_1 
+                                    - vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__div3_reg));
     vlSelfRef.simple_tb__DOT__hut__DOT__xm_bypass_data 
         = ((0U == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__xm_wbsel))
             ? vlSelfRef.simple_tb__DOT__hut__DOT__xm_alu_res
@@ -783,9 +1490,17 @@ void Vsimple_tb___024root___nba_sequent__TOP__1(Vsimple_tb___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vsimple_tb___024root___nba_sequent__TOP__1\n"); );
     Vsimple_tb__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
+    // Locals
+    CData/*1:0*/ __Vdly__simple_tb__DOT__hut__DOT__div1__DOT__state;
+    __Vdly__simple_tb__DOT__hut__DOT__div1__DOT__state = 0;
     // Body
+    __Vdly__simple_tb__DOT__hut__DOT__div1__DOT__state 
+        = vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__state;
     if (vlSelfRef.simple_tb__DOT__reset) {
         vlSelfRef.simple_tb__DOT__hut__DOT__dx_alusel = 0U;
+        __Vdly__simple_tb__DOT__hut__DOT__div1__DOT__state = 0U;
+        vlSelfRef.simple_tb__DOT__hut__DOT__div_busy_o = 0U;
+        vlSelfRef.simple_tb__DOT__hut__DOT__div_done = 0U;
         vlSelfRef.simple_tb__DOT__hut__DOT__dx_rs1sel = 0U;
         vlSelfRef.simple_tb__DOT__hut__DOT__dx_immsel = 0U;
         vlSelfRef.simple_tb__DOT__hut__DOT__dx_rs1 = 0U;
@@ -797,15 +1512,15 @@ void Vsimple_tb___024root___nba_sequent__TOP__1(Vsimple_tb___024root* vlSelf) {
         vlSelfRef.simple_tb__DOT__hut__DOT__dx_rs2data = 0U;
         vlSelfRef.simple_tb__DOT__hut__DOT__dx_mul_en = 0U;
         vlSelfRef.simple_tb__DOT__hut__DOT__dx_memren = 0U;
+        vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3 = 0U;
         vlSelfRef.simple_tb__DOT__hut__DOT__dx_memwren = 0U;
         vlSelfRef.simple_tb__DOT__hut__DOT__dx_wbsel = 0U;
         vlSelfRef.simple_tb__DOT__hut__DOT__dx_imm = 0U;
         vlSelfRef.simple_tb__DOT__hut__DOT__dx_pc = 0U;
-        vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3 = 0U;
         vlSelfRef.simple_tb__DOT__hut__DOT__dx_regwren = 0U;
         vlSelfRef.simple_tb__DOT__hut__DOT__d_pc = 0U;
     } else {
-        if ((1U & ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy)) 
+        if ((1U & ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_hold)) 
                    | (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__flush)))) {
             if (((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__flush) 
                  | (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_bubble))) {
@@ -816,10 +1531,10 @@ void Vsimple_tb___024root___nba_sequent__TOP__1(Vsimple_tb___024root* vlSelf) {
                 vlSelfRef.simple_tb__DOT__hut__DOT__dx_opcode = 0U;
                 vlSelfRef.simple_tb__DOT__hut__DOT__dx_rs1data = 0U;
                 vlSelfRef.simple_tb__DOT__hut__DOT__dx_rs2data = 0U;
+                vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3 = 0U;
                 vlSelfRef.simple_tb__DOT__hut__DOT__dx_wbsel = 0U;
                 vlSelfRef.simple_tb__DOT__hut__DOT__dx_imm = 0U;
                 vlSelfRef.simple_tb__DOT__hut__DOT__dx_pc = 0U;
-                vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3 = 0U;
             } else {
                 vlSelfRef.simple_tb__DOT__hut__DOT__dx_alusel 
                     = vlSelfRef.simple_tb__DOT__hut__DOT__c_alusel;
@@ -846,15 +1561,15 @@ void Vsimple_tb___024root___nba_sequent__TOP__1(Vsimple_tb___024root* vlSelf) {
                         ? vlSelfRef.simple_tb__DOT__hut__DOT__wb_data
                         : vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x
                        [vlSelfRef.simple_tb__DOT__hut__DOT__d_rs2]);
+                vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3 
+                    = (7U & (vlSelfRef.simple_tb__DOT__hut__DOT__d_insn 
+                             >> 0x0000000cU));
                 vlSelfRef.simple_tb__DOT__hut__DOT__dx_wbsel 
                     = vlSelfRef.simple_tb__DOT__hut__DOT__c_wbsel;
                 vlSelfRef.simple_tb__DOT__hut__DOT__dx_imm 
                     = vlSelfRef.simple_tb__DOT__hut__DOT__d_imm;
                 vlSelfRef.simple_tb__DOT__hut__DOT__dx_pc 
                     = vlSelfRef.simple_tb__DOT__hut__DOT__d_pc;
-                vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3 
-                    = (7U & (vlSelfRef.simple_tb__DOT__hut__DOT__d_insn 
-                             >> 0x0000000cU));
             }
             vlSelfRef.simple_tb__DOT__hut__DOT__dx_rs1sel 
                 = ((~ ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__flush) 
@@ -863,7 +1578,7 @@ void Vsimple_tb___024root___nba_sequent__TOP__1(Vsimple_tb___024root* vlSelf) {
             vlSelfRef.simple_tb__DOT__hut__DOT__dx_immsel 
                 = (1U & ((~ ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__flush) 
                              | (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_bubble))) 
-                         & (~ (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_7))));
+                         & (~ (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_8))));
             vlSelfRef.simple_tb__DOT__hut__DOT__dx_pcsel 
                 = ((~ ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__flush) 
                        | (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_bubble))) 
@@ -886,6 +1601,27 @@ void Vsimple_tb___024root___nba_sequent__TOP__1(Vsimple_tb___024root* vlSelf) {
                        | (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_bubble))) 
                    & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__c_regwren));
         }
+        vlSelfRef.simple_tb__DOT__hut__DOT__div_done = 0U;
+        if ((0U == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__state))) {
+            if (vlSelfRef.simple_tb__DOT__hut__DOT__div_start) {
+                if ((0U == vlSelfRef.simple_tb__DOT__hut__DOT__bypass_rs2_data)) {
+                    vlSelfRef.simple_tb__DOT__hut__DOT__div_done = 1U;
+                } else {
+                    vlSelfRef.simple_tb__DOT__hut__DOT__div_busy_o = 1U;
+                    __Vdly__simple_tb__DOT__hut__DOT__div1__DOT__state = 1U;
+                }
+            }
+        } else if ((1U == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__state))) {
+            if ((0x0fU == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__iter))) {
+                __Vdly__simple_tb__DOT__hut__DOT__div1__DOT__state = 2U;
+            }
+        } else {
+            if ((2U == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__state))) {
+                vlSelfRef.simple_tb__DOT__hut__DOT__div_busy_o = 0U;
+                vlSelfRef.simple_tb__DOT__hut__DOT__div_done = 1U;
+            }
+            __Vdly__simple_tb__DOT__hut__DOT__div1__DOT__state = 0U;
+        }
         if (vlSelfRef.simple_tb__DOT__hut__DOT__flush) {
             vlSelfRef.simple_tb__DOT__hut__DOT__d_pc = 0U;
         } else if ((1U & (~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__stall)))) {
@@ -893,10 +1629,20 @@ void Vsimple_tb___024root___nba_sequent__TOP__1(Vsimple_tb___024root* vlSelf) {
                 = vlSelfRef.simple_tb__DOT__hut__DOT__pc;
         }
     }
-    vlSelfRef.simple_tb__DOT__hut__DOT__dx_is_muldiv 
-        = ((0x33U == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_opcode)) 
-           & ((~ ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3) 
-                  >> 2U)) & (1U == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct7))));
+    vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__state 
+        = __Vdly__simple_tb__DOT__hut__DOT__div1__DOT__state;
+    vlSelfRef.simple_tb__DOT__hut__DOT__dx_is_m = (
+                                                   (0x33U 
+                                                    == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_opcode)) 
+                                                   & (1U 
+                                                      == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct7)));
+    vlSelfRef.simple_tb__DOT__hut__DOT__dx_is_div = 
+        (((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3) 
+          >> 2U) & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_is_m));
+    vlSelfRef.simple_tb__DOT__hut__DOT__div_start = 
+        ((~ ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div_busy_o) 
+             | (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div_done))) 
+         & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_is_div));
 }
 
 void Vsimple_tb___024root___nba_sequent__TOP__2(Vsimple_tb___024root* vlSelf) {
@@ -904,6 +1650,8 @@ void Vsimple_tb___024root___nba_sequent__TOP__2(Vsimple_tb___024root* vlSelf) {
     Vsimple_tb__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
+    vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__iter 
+        = vlSelfRef.__Vdly__simple_tb__DOT__hut__DOT__div1__DOT__iter;
     if (vlSelfRef.__VdlySet__simple_tb__DOT__hut__DOT__register_file1__DOT__x__v0) {
         vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[0U] = 0U;
         vlSelfRef.simple_tb__DOT__hut__DOT__register_file1__DOT__x[1U] = 0U;
@@ -984,9 +1732,9 @@ void Vsimple_tb___024root___nba_comb__TOP__0(Vsimple_tb___024root* vlSelf) {
     simple_tb__DOT__hut__DOT__bypass_rs2_sel = 0;
     // Body
     vlSelfRef.simple_tb__DOT__hut__DOT__mul_start = 
-        ((~ ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy_o) 
-             | (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_done))) 
-         & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_is_muldiv));
+        ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy_o)) 
+         & ((~ ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3) 
+                >> 2U)) & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_is_m)));
     simple_tb__DOT__hut__DOT__bypass_rs1_sel = ((((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_rs1) 
                                                   == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__xm_rd)) 
                                                  & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__bypass1__DOT__xm_open))
@@ -1019,34 +1767,36 @@ void Vsimple_tb___024root___nba_comb__TOP__0(Vsimple_tb___024root* vlSelf) {
             : ((2U == (IData)(simple_tb__DOT__hut__DOT__bypass_rs2_sel))
                 ? vlSelfRef.simple_tb__DOT__hut__DOT__wb_data
                 : vlSelfRef.simple_tb__DOT__hut__DOT__dx_rs2data));
+    vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__dvd_neg 
+        = ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3)) 
+           & (vlSelfRef.simple_tb__DOT__hut__DOT__bypass_rs1_data 
+              >> 0x0000001fU));
     vlSelfRef.simple_tb__DOT__hut__DOT__alu_A = ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_rs1sel)
                                                   ? vlSelfRef.simple_tb__DOT__hut__DOT__dx_pc
                                                   : vlSelfRef.simple_tb__DOT__hut__DOT__bypass_rs1_data);
+    vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__dvs_neg 
+        = ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3)) 
+           & (vlSelfRef.simple_tb__DOT__hut__DOT__bypass_rs2_data 
+              >> 0x0000001fU));
     vlSelfRef.simple_tb__DOT__hut__DOT__alu_B = ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_immsel)
                                                   ? vlSelfRef.simple_tb__DOT__hut__DOT__dx_imm
                                                   : vlSelfRef.simple_tb__DOT__hut__DOT__bypass_rs2_data);
-    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_4 = (vlSelfRef.simple_tb__DOT__hut__DOT__alu_A 
+    vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__divisor_mag 
+        = ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div1__DOT__dvs_neg)
+            ? (- vlSelfRef.simple_tb__DOT__hut__DOT__bypass_rs2_data)
+            : vlSelfRef.simple_tb__DOT__hut__DOT__bypass_rs2_data);
+    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_5 = (vlSelfRef.simple_tb__DOT__hut__DOT__alu_A 
                                                 < vlSelfRef.simple_tb__DOT__hut__DOT__alu_B);
-    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_5 = VL_LTS_III(32, vlSelfRef.simple_tb__DOT__hut__DOT__alu_A, vlSelfRef.simple_tb__DOT__hut__DOT__alu_B);
-    vlSelfRef.simple_tb__DOT__hut__DOT__e_res = ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_is_muldiv)
+    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_6 = VL_LTS_III(32, vlSelfRef.simple_tb__DOT__hut__DOT__alu_A, vlSelfRef.simple_tb__DOT__hut__DOT__alu_B);
+    vlSelfRef.simple_tb__DOT__hut__DOT__e_res = ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_is_m)
                                                   ? 
-                                                 (((2U 
-                                                    & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__op_mul))
-                                                    ? (IData)(
-                                                              (vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__product_q 
-                                                               >> 0x00000020U))
-                                                    : 
-                                                   ((1U 
-                                                     & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__op_mul))
-                                                     ? (IData)(
-                                                               (vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__product_q 
-                                                                >> 0x00000020U))
-                                                     : (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__product_q))) 
-                                                  & (- (IData)(
-                                                               (1U 
-                                                                & (~ 
-                                                                   ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__multiplication1__DOT__op_mul) 
-                                                                    >> 2U))))))
+                                                 ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_is_div)
+                                                   ? 
+                                                  ((2U 
+                                                    & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3))
+                                                    ? vlSelfRef.simple_tb__DOT__hut__DOT__div_rem
+                                                    : vlSelfRef.simple_tb__DOT__hut__DOT__div_quo)
+                                                   : vlSelfRef.simple_tb__DOT__hut__DOT__mul_result)
                                                   : 
                                                  ((0x63U 
                                                    == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_opcode))
@@ -1066,10 +1816,10 @@ void Vsimple_tb___024root___nba_comb__TOP__0(Vsimple_tb___024root* vlSelf) {
                                                          & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_alusel))
                                                          ? 
                                                         (1U 
-                                                         & (- (IData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_4))))
+                                                         & (- (IData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_5))))
                                                          : 
                                                         (1U 
-                                                         & (- (IData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_5))))) 
+                                                         & (- (IData)((IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_6))))) 
                                                        & (- (IData)(
                                                                     (1U 
                                                                      & (~ 
@@ -1132,16 +1882,16 @@ void Vsimple_tb___024root___nba_sequent__TOP__3(Vsimple_tb___024root* vlSelf) {
     Vsimple_tb__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Locals
-    IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_3;
-    __VdfgRegularize_h6e95ff9d_0_3 = 0;
-    IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_12;
-    __VdfgRegularize_h6e95ff9d_0_12 = 0;
+    IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_4;
+    __VdfgRegularize_h6e95ff9d_0_4 = 0;
+    IData/*31:0*/ __VdfgRegularize_h6e95ff9d_0_13;
+    __VdfgRegularize_h6e95ff9d_0_13 = 0;
     // Body
     if (vlSelfRef.simple_tb__DOT__reset) {
         vlSelfRef.simple_tb__DOT__hut__DOT__dx_rd = 0U;
         vlSelfRef.simple_tb__DOT__hut__DOT__d_insn = 0x00000013U;
     } else {
-        if ((1U & ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy)) 
+        if ((1U & ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_hold)) 
                    | (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__flush)))) {
             vlSelfRef.simple_tb__DOT__hut__DOT__dx_rd 
                 = (((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__flush) 
@@ -1201,7 +1951,7 @@ void Vsimple_tb___024root___nba_sequent__TOP__3(Vsimple_tb___024root* vlSelf) {
     vlSelfRef.simple_tb__DOT__hut__DOT__c_regwren = 0U;
     vlSelfRef.simple_tb__DOT__hut__DOT__c_wbsel = 0U;
     vlSelfRef.simple_tb__DOT__hut__DOT__c_alusel = 0x0fU;
-    __VdfgRegularize_h6e95ff9d_0_3 = ((((- (IData)(
+    __VdfgRegularize_h6e95ff9d_0_4 = ((((- (IData)(
                                                    (vlSelfRef.simple_tb__DOT__hut__DOT__d_insn 
                                                     >> 0x0000001fU))) 
                                         << 0x0000000cU) 
@@ -1212,7 +1962,7 @@ void Vsimple_tb___024root___nba_sequent__TOP__3(Vsimple_tb___024root* vlSelf) {
                                                     == 
                                                     (3U 
                                                      & vlSelfRef.simple_tb__DOT__hut__DOT__d_insn)))));
-    __VdfgRegularize_h6e95ff9d_0_12 = (0xfffff000U 
+    __VdfgRegularize_h6e95ff9d_0_13 = (0xfffff000U 
                                        & (vlSelfRef.simple_tb__DOT__hut__DOT__d_insn 
                                           & (- (IData)(
                                                        (3U 
@@ -1327,7 +2077,7 @@ void Vsimple_tb___024root___nba_sequent__TOP__3(Vsimple_tb___024root* vlSelf) {
                                                   : 
                                                  ((4U 
                                                    & vlSelfRef.simple_tb__DOT__hut__DOT__d_insn)
-                                                   ? __VdfgRegularize_h6e95ff9d_0_3
+                                                   ? __VdfgRegularize_h6e95ff9d_0_4
                                                    : 
                                                   ((((- (IData)(
                                                                 (vlSelfRef.simple_tb__DOT__hut__DOT__d_insn 
@@ -1387,7 +2137,7 @@ void Vsimple_tb___024root___nba_sequent__TOP__3(Vsimple_tb___024root* vlSelf) {
                             if ((1U == (vlSelfRef.simple_tb__DOT__hut__DOT__d_insn 
                                         >> 0x00000019U))) {
                                 if ((0x00004000U & vlSelfRef.simple_tb__DOT__hut__DOT__d_insn)) {
-                                    vlSelfRef.simple_tb__DOT__hut__DOT__c_regwren = 0U;
+                                    vlSelfRef.simple_tb__DOT__hut__DOT__c_regwren = 1U;
                                 }
                             }
                         }
@@ -1412,12 +2162,8 @@ void Vsimple_tb___024root___nba_sequent__TOP__3(Vsimple_tb___024root* vlSelf) {
                     vlSelfRef.simple_tb__DOT__hut__DOT__c_wbsel = 0U;
                     if ((2U & vlSelfRef.simple_tb__DOT__hut__DOT__d_insn)) {
                         if ((1U & vlSelfRef.simple_tb__DOT__hut__DOT__d_insn)) {
-                            if ((1U == (vlSelfRef.simple_tb__DOT__hut__DOT__d_insn 
+                            if ((1U != (vlSelfRef.simple_tb__DOT__hut__DOT__d_insn 
                                         >> 0x00000019U))) {
-                                if ((0x00004000U & vlSelfRef.simple_tb__DOT__hut__DOT__d_insn)) {
-                                    vlSelfRef.simple_tb__DOT__hut__DOT__c_alusel = 0x0fU;
-                                }
-                            } else {
                                 vlSelfRef.simple_tb__DOT__hut__DOT__c_alusel 
                                     = ((0x00004000U 
                                         & vlSelfRef.simple_tb__DOT__hut__DOT__d_insn)
@@ -1464,7 +2210,7 @@ void Vsimple_tb___024root___nba_sequent__TOP__3(Vsimple_tb___024root* vlSelf) {
                 vlSelfRef.simple_tb__DOT__hut__DOT__d_imm 
                     = ((- (IData)((IData)((4U == (0x0000000cU 
                                                   & vlSelfRef.simple_tb__DOT__hut__DOT__d_insn))))) 
-                       & __VdfgRegularize_h6e95ff9d_0_12);
+                       & __VdfgRegularize_h6e95ff9d_0_13);
             } else {
                 if ((1U & (~ (vlSelfRef.simple_tb__DOT__hut__DOT__d_insn 
                               >> 3U)))) {
@@ -1557,8 +2303,8 @@ void Vsimple_tb___024root___nba_sequent__TOP__3(Vsimple_tb___024root* vlSelf) {
             }
             vlSelfRef.simple_tb__DOT__hut__DOT__d_imm 
                 = (((4U & vlSelfRef.simple_tb__DOT__hut__DOT__d_insn)
-                     ? __VdfgRegularize_h6e95ff9d_0_12
-                     : __VdfgRegularize_h6e95ff9d_0_3) 
+                     ? __VdfgRegularize_h6e95ff9d_0_13
+                     : __VdfgRegularize_h6e95ff9d_0_4) 
                    & (- (IData)((1U & (~ (vlSelfRef.simple_tb__DOT__hut__DOT__d_insn 
                                           >> 3U))))));
         } else {
@@ -1592,7 +2338,7 @@ void Vsimple_tb___024root___nba_sequent__TOP__3(Vsimple_tb___024root* vlSelf) {
                 vlSelfRef.simple_tb__DOT__hut__DOT__c_alusel = 0x0fU;
             }
             vlSelfRef.simple_tb__DOT__hut__DOT__d_imm 
-                = (__VdfgRegularize_h6e95ff9d_0_3 & 
+                = (__VdfgRegularize_h6e95ff9d_0_4 & 
                    ((- (IData)((1U & (~ (vlSelfRef.simple_tb__DOT__hut__DOT__d_insn 
                                          >> 3U))))) 
                     & (- (IData)((1U & (~ (vlSelfRef.simple_tb__DOT__hut__DOT__d_insn 
@@ -1615,7 +2361,7 @@ void Vsimple_tb___024root___nba_sequent__TOP__3(Vsimple_tb___024root* vlSelf) {
                                                                         != 
                                                                         (0x0000007fU 
                                                                          & vlSelfRef.simple_tb__DOT__hut__DOT__d_insn))))))));
-    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_7 = ((0x33U 
+    vlSelfRef.__VdfgRegularize_h6e95ff9d_0_8 = ((0x33U 
                                                  == 
                                                  (0x0000007fU 
                                                   & vlSelfRef.simple_tb__DOT__hut__DOT__d_insn)) 
@@ -1631,7 +2377,7 @@ void Vsimple_tb___024root___nba_sequent__TOP__3(Vsimple_tb___024root* vlSelf) {
                                                                    == 
                                                                    (0x0000007fU 
                                                                     & vlSelfRef.simple_tb__DOT__hut__DOT__d_insn)) 
-                                                                  | (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_7))))));
+                                                                  | (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_8))))));
     vlSelfRef.simple_tb__DOT__hut__DOT__load_hazard 
         = ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_memren) 
            & ((0U != (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_rd)) 
@@ -1664,9 +2410,11 @@ void Vsimple_tb___024root___eval_nba(Vsimple_tb___024root* vlSelf) {
     if ((3ULL & vlSelfRef.__VnbaTriggered[0U])) {
         {
             // Inlined CFunc: _nba_comb__TOP__1
-            vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy 
-                = ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_done)) 
-                   & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_is_muldiv));
+            vlSelfRef.simple_tb__DOT__hut__DOT__dx_hold 
+                = ((~ ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_is_div)
+                        ? (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__div_done)
+                        : (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy_o))) 
+                   & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_is_m));
             vlSelfRef.simple_tb__DOT__hut__DOT__flush 
                 = ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_pcsel) 
                    | ((0x63U == (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_opcode)) 
@@ -1675,10 +2423,10 @@ void Vsimple_tb___024root___eval_nba(Vsimple_tb___024root* vlSelf) {
                               ? ((1U & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3))
                                   ? (vlSelfRef.simple_tb__DOT__hut__DOT__alu_A 
                                      >= vlSelfRef.simple_tb__DOT__hut__DOT__alu_B)
-                                  : (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_4))
+                                  : (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_5))
                               : ((1U & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3))
                                   ? VL_GTES_III(32, vlSelfRef.simple_tb__DOT__hut__DOT__alu_A, vlSelfRef.simple_tb__DOT__hut__DOT__alu_B)
-                                  : (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_5)))
+                                  : (IData)(vlSelfRef.__VdfgRegularize_h6e95ff9d_0_6)))
                           : ((~ ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3) 
                                  >> 1U)) & ((1U & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_funct3))
                                              ? (vlSelfRef.simple_tb__DOT__hut__DOT__alu_A 
@@ -1686,10 +2434,10 @@ void Vsimple_tb___024root___eval_nba(Vsimple_tb___024root* vlSelf) {
                                              : (vlSelfRef.simple_tb__DOT__hut__DOT__alu_A 
                                                 == vlSelfRef.simple_tb__DOT__hut__DOT__alu_B))))));
             vlSelfRef.simple_tb__DOT__hut__DOT__dx_bubble 
-                = ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy)) 
+                = ((~ (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_hold)) 
                    & (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__load_hazard));
             vlSelfRef.simple_tb__DOT__hut__DOT__stall 
-                = ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__mul_busy) 
+                = ((IData)(vlSelfRef.simple_tb__DOT__hut__DOT__dx_hold) 
                    | (IData)(vlSelfRef.simple_tb__DOT__hut__DOT__load_hazard));
         }
     }
@@ -1802,6 +2550,9 @@ void Vsimple_tb___024root___timing_ready(Vsimple_tb___024root* vlSelf) {
     if ((1ULL & vlSelfRef.__VactTriggered[0U])) {
         vlSelfRef.__VtrigSched_h55297509__0.ready("@(posedge simple_tb.clk)");
     }
+    if ((8ULL & vlSelfRef.__VactTriggered[0U])) {
+        vlSelfRef.__VtrigSched_h8bd945ee__0.ready("@( (~ simple_tb.reset))");
+    }
 }
 
 void Vsimple_tb___024root___timing_resume(Vsimple_tb___024root* vlSelf) {
@@ -1813,9 +2564,12 @@ void Vsimple_tb___024root___timing_resume(Vsimple_tb___024root* vlSelf) {
                                                           "@(negedge simple_tb.clk)");
     vlSelfRef.__VtrigSched_h55297509__0.moveToResumeQueue(
                                                           "@(posedge simple_tb.clk)");
+    vlSelfRef.__VtrigSched_h8bd945ee__0.moveToResumeQueue(
+                                                          "@( (~ simple_tb.reset))");
     vlSelfRef.__VtrigSched_h552975d8__0.resume("@(negedge simple_tb.clk)");
     vlSelfRef.__VtrigSched_h55297509__0.resume("@(posedge simple_tb.clk)");
-    if ((8ULL & vlSelfRef.__VactTriggered[0U])) {
+    vlSelfRef.__VtrigSched_h8bd945ee__0.resume("@( (~ simple_tb.reset))");
+    if ((0x0000000000000010ULL & vlSelfRef.__VactTriggered[0U])) {
         vlSelfRef.__VdlySched.resume();
     }
 }
@@ -1845,21 +2599,29 @@ bool Vsimple_tb___024root___eval_phase__act(Vsimple_tb___024root* vlSelf) {
     // Body
     {
         // Inlined CFunc: _eval_triggers_vec__act
+        CData/*0:0*/ __Vinline_0__eval_triggers_vec__act___Vtrigprevexpr_h1bedf5cb__0;
+        __Vinline_0__eval_triggers_vec__act___Vtrigprevexpr_h1bedf5cb__0 = 0;
+        __Vinline_0__eval_triggers_vec__act___Vtrigprevexpr_h1bedf5cb__0 
+            = (1U & (~ (IData)(vlSelfRef.simple_tb__DOT__reset)));
         vlSelfRef.__VactTriggered[0U] = (QData)((IData)(
-                                                        (((vlSelfRef.__VdlySched.awaitingCurrentTime() 
-                                                           << 3U) 
-                                                          | (((~ (IData)(vlSelfRef.simple_tb__DOT__clk)) 
-                                                              & (IData)(vlSelfRef.__Vtrigprevexpr___TOP__simple_tb__DOT__clk__0)) 
-                                                             << 2U)) 
-                                                         | ((((IData)(vlSelfRef.simple_tb__DOT__reset) 
-                                                              & (~ (IData)(vlSelfRef.__Vtrigprevexpr___TOP__simple_tb__DOT__reset__0))) 
-                                                             << 1U) 
-                                                            | ((IData)(vlSelfRef.simple_tb__DOT__clk) 
-                                                               & (~ (IData)(vlSelfRef.__Vtrigprevexpr___TOP__simple_tb__DOT__clk__0)))))));
+                                                        ((vlSelfRef.__VdlySched.awaitingCurrentTime() 
+                                                          << 4U) 
+                                                         | ((((__Vinline_0__eval_triggers_vec__act___Vtrigprevexpr_h1bedf5cb__0 
+                                                               != (IData)(vlSelfRef.__Vtrigprevexpr_h1bedf5cb__1)) 
+                                                              << 3U) 
+                                                             | (((~ (IData)(vlSelfRef.simple_tb__DOT__clk)) 
+                                                                 & (IData)(vlSelfRef.__Vtrigprevexpr___TOP__simple_tb__DOT__clk__0)) 
+                                                                << 2U)) 
+                                                            | ((((IData)(vlSelfRef.simple_tb__DOT__reset) 
+                                                                 & (~ (IData)(vlSelfRef.__Vtrigprevexpr___TOP__simple_tb__DOT__reset__0))) 
+                                                                << 1U) 
+                                                               | ((IData)(vlSelfRef.simple_tb__DOT__clk) 
+                                                                  & (~ (IData)(vlSelfRef.__Vtrigprevexpr___TOP__simple_tb__DOT__clk__0))))))));
         vlSelfRef.__Vtrigprevexpr___TOP__simple_tb__DOT__clk__0 
             = vlSelfRef.simple_tb__DOT__clk;
         vlSelfRef.__Vtrigprevexpr___TOP__simple_tb__DOT__reset__0 
             = vlSelfRef.simple_tb__DOT__reset;
+        vlSelfRef.__Vtrigprevexpr_h1bedf5cb__1 = __Vinline_0__eval_triggers_vec__act___Vtrigprevexpr_h1bedf5cb__0;
     }
     Vsimple_tb___024root___timing_ready(vlSelf);
     Vsimple_tb___024root___trigger_orInto__act_vec_vec(vlSelfRef.__VactTriggered, vlSelfRef.__VactTriggeredAcc);
@@ -2039,19 +2801,8 @@ void Vsimple_tb___024root____VbeforeTrig_h552975d8__0(Vsimple_tb___024root* vlSe
         vlSelfRef.__VtrigSched_h55297509__0.ready(__VeventDescription);
         vlSelfRef.__VtrigSched_h55297509__0.ready(__VeventDescription);
         vlSelfRef.__VtrigSched_h55297509__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h55297509__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h55297509__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h55297509__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h55297509__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h55297509__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h55297509__0.ready(__VeventDescription);
     }
     if ((4ULL & __VTmp[0U])) {
-        vlSelfRef.__VtrigSched_h552975d8__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h552975d8__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h552975d8__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h552975d8__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h552975d8__0.ready(__VeventDescription);
         vlSelfRef.__VtrigSched_h552975d8__0.ready(__VeventDescription);
         vlSelfRef.__VtrigSched_h552975d8__0.ready(__VeventDescription);
         vlSelfRef.__VtrigSched_h552975d8__0.ready(__VeventDescription);
@@ -2078,23 +2829,33 @@ void Vsimple_tb___024root____VbeforeTrig_h55297509__0(Vsimple_tb___024root* vlSe
         vlSelfRef.__VtrigSched_h55297509__0.ready(__VeventDescription);
         vlSelfRef.__VtrigSched_h55297509__0.ready(__VeventDescription);
         vlSelfRef.__VtrigSched_h55297509__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h55297509__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h55297509__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h55297509__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h55297509__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h55297509__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h55297509__0.ready(__VeventDescription);
     }
     if ((4ULL & __VTmp[0U])) {
         vlSelfRef.__VtrigSched_h552975d8__0.ready(__VeventDescription);
         vlSelfRef.__VtrigSched_h552975d8__0.ready(__VeventDescription);
         vlSelfRef.__VtrigSched_h552975d8__0.ready(__VeventDescription);
         vlSelfRef.__VtrigSched_h552975d8__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h552975d8__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h552975d8__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h552975d8__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h552975d8__0.ready(__VeventDescription);
-        vlSelfRef.__VtrigSched_h552975d8__0.ready(__VeventDescription);
+    }
+    vlSelfRef.__VactTriggeredAcc[0U] = (vlSelfRef.__VactTriggeredAcc[0U] 
+                                        | __VTmp[0U]);
+}
+
+void Vsimple_tb___024root____VbeforeTrig_h8bd945ee__0(Vsimple_tb___024root* vlSelf, const char* __VeventDescription) {
+    VL_DEBUG_IF(VL_DBG_MSGF("+    Vsimple_tb___024root____VbeforeTrig_h8bd945ee__0\n"); );
+    Vsimple_tb__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
+    auto& vlSelfRef = std::ref(*vlSelf).get();
+    // Locals
+    VlUnpacked<QData/*63:0*/, 1> __VTmp;
+    CData/*0:0*/ __Vtrigprevexpr_h1bedf5cb__0;
+    __Vtrigprevexpr_h1bedf5cb__0 = 0;
+    // Body
+    __Vtrigprevexpr_h1bedf5cb__0 = (1U & (~ (IData)(vlSelfRef.simple_tb__DOT__reset)));
+    __VTmp[0U] = (QData)((IData)((((IData)(__Vtrigprevexpr_h1bedf5cb__0) 
+                                   != (IData)(vlSelfRef.__Vtrigprevexpr_h1bedf5cb__1)) 
+                                  << 3U)));
+    vlSelfRef.__Vtrigprevexpr_h1bedf5cb__1 = __Vtrigprevexpr_h1bedf5cb__0;
+    if ((8ULL & __VTmp[0U])) {
+        vlSelfRef.__VtrigSched_h8bd945ee__0.ready(__VeventDescription);
     }
     vlSelfRef.__VactTriggeredAcc[0U] = (vlSelfRef.__VactTriggeredAcc[0U] 
                                         | __VTmp[0U]);
