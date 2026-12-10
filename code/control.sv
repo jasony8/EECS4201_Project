@@ -102,6 +102,11 @@ always_comb begin
             mul_en_o = 1'b1;
             mul_op_o = `F3_MULHU;
           end
+          // This block for DIV, DIVU, REM, and REMU.
+          3'b100, 3'b101, 3'b110, 3'b111: begin
+            regwren_o = 1'b1;
+            mul_en_o  = 1'b0;
+          end
           default: begin
             mul_en_o = 1'b0;      // Default to no multiplication operation for unsupported funct3 values
             regwren_o = 1'b0;     // Disable register write for unsupported M-extension instructions

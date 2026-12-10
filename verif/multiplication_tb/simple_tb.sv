@@ -128,6 +128,29 @@ module simple_tb;
                 result = product[63:32];
             labels[i] = $sformatf("%s x%0d,x%0d,x%0d", name, rd, rs1, rs2);
 
+        end else if (opcode == 7'h33 && funct7 == 7'h01 && funct3[2]) begin
+            case (funct3)
+                3'b100: name = "div";
+                3'b101: name = "divu";
+                3'b110: name = "rem";
+                3'b111: name = "remu";
+                default: $fatal(1, "Invalid division instruction at word %0d", i);
+            endcase
+            if (b == 0)
+                result = funct3[1] ? a : 32'hffff_ffff;
+            else if (!funct3[0] && a == 32'h8000_0000 && b == 32'hffff_ffff)
+                result = funct3[1] ? 0 : a;
+            else begin
+                case (funct3)
+                    3'b100: result = $signed(a) / $signed(b);
+                    3'b101: result = a / b;
+                    3'b110: result = $signed(a) % $signed(b);
+                    3'b111: result = a % b;
+                    default: $fatal(1, "Invalid division instruction at word %0d", i);
+                endcase
+            end
+            labels[i] = $sformatf("%s x%0d,x%0d,x%0d", name, rd, rs1, rs2);
+
         end else if (is_load[i] || is_store[i]) begin
             if (funct3 != 3'b010)
                 $fatal(1, "Only LW and SW are supported at word %0d", i);
@@ -480,6 +503,7 @@ module simple_tb;
         $fatal(1, "Timeout after %0d/%0d instructions", retired, count);
     end
 endmodule
+
 
 
 
