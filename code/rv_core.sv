@@ -305,7 +305,7 @@ module rv_core #(
     assign md_result = dx_is_div ? (dx_funct3[1] ? div_rem : div_quo) : mul_result;
     assign e_res = dx_is_muldiv ? md_result : alu_res;
 
-    multiplication #(
+    iterative_multiplication #(
         .DWIDTH(DWIDTH)
     ) multiplication1 (
         .clk(clk),
