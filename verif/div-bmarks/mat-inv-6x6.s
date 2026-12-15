@@ -190,7 +190,6 @@ _start:
     jal x0, .Lswap_loop
 
 # normalize row (dividing)
-
 .Lnormalize:
     # load pivot matrix[k][k]
     mul x10, x6, x24
@@ -225,7 +224,6 @@ _start:
     jal x0, .Lnormalize_loop
 
 # eliminate other rows
-
 .Leliminate_init:
     addi x8, x0, 0
 
@@ -279,8 +277,8 @@ _start:
     addi x8, x8, 1
     jal x0, .Leliminate_rows
 
-# next pivot
 
+# next pivot
 .Lnext_pivot:
     addi x6, x6, 1
     jal x0, .Lpivot_loop
