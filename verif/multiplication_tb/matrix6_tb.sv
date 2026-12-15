@@ -1,9 +1,16 @@
+/*
+ * Matrix 6x6 multiplication testbench
+ *
+ *
+ */
+
 `timescale 1ns/1ps
 
-module matrix_tb;
+module matrix6_tb;
     logic clk = 0;
     logic reset = 1;
     always #5 clk = ~clk;
+
     rv_core hut (.clk(clk), .reset(reset), .busy());
 
     localparam logic [31:0] BASE = 32'h0100_0000;
@@ -86,3 +93,4 @@ module matrix_tb;
         end
     end
 endmodule
+

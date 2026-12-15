@@ -1,4 +1,3 @@
-//More of a Read-after-Write (RAW) test. 
 00300093  // addi x1, x0, 3
 00500113  // addi x2, x0, 5
 022081b3  // mul  x3, x1, x2

@@ -299,14 +299,13 @@ module rv_core #(
 
     assign mul_start = dx_is_mul && !mul_busy_o && !mul_done;
     assign div_start = dx_is_div && !div_busy_o && !div_done;
-    
     assign md_done = dx_is_div ? div_done : mul_done;
     assign mul_busy = dx_is_muldiv && !md_done;
 
     assign md_result = dx_is_div ? (dx_funct3[1] ? div_rem : div_quo) : mul_result;
     assign e_res = dx_is_muldiv ? md_result : alu_res;
 
-    multiplication #(
+    iterative_multiplication #(
         .DWIDTH(DWIDTH)
     ) multiplication1 (
         .clk(clk),
