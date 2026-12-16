@@ -202,3 +202,11 @@ mat-inv-6x6-softdiv            2026-12-10 03:42:13  PASS     35630        2877  
 base-div                       2026-12-10 04:17:36  PASS     368          310      0          6.81  
 mat-inv-6x6-softdiv            2026-12-15 17:17:44  PASS     35630        2877     5432       1.63  
 mat-inv-6x6-softdiv            2026-12-15 18:02:24  FAIL     N/A          N/A      N/A        N/A   
+div-ops                        2026-12-16 09:57:33  PASS     83           72       0          11.86 
+mat-inv-6x6                    2026-12-16 10:02:05  FAIL     N/A          N/A      N/A        N/A   
+mat-inv-6x6                    2026-12-16 10:03:16  FAIL     N/A          N/A      N/A        N/A   
+mat-inv-6x6                    2026-12-16 10:04:01  FAIL     N/A          N/A      N/A        N/A   
+mat-inv                        2026-12-16 10:16:36  PASS     919          855      0          15.32 
+min-max                        2026-12-16 10:18:08  PASS     313          255      7          7.83  
+mat-inv-6x6                    2026-12-16 10:20:08  FAIL     N/A          N/A      N/A        N/A   
+mat-inv                        2026-12-16 10:22:51  PASS     919          855      0          15.32 
