@@ -18,8 +18,14 @@ module vector_multiply_tb;
     logic signed [31:0] vector_b [0:VECTOR_LENGTH-1];
     logic signed [31:0] products [0:VECTOR_LENGTH-1];
     logic signed [63:0] dot_product;
+    bit benchmark_active = 0;
+    int benchmark_cycles = 0;
+    time benchmark_start, benchmark_end;
 
     always #5 clk = ~clk;
+    always @(posedge clk)
+        if (benchmark_active)
+            benchmark_cycles++;
 
     iterative_multiplication #(.DWIDTH(32)) dut (
         .clk(clk),
@@ -77,6 +83,8 @@ module vector_multiply_tb;
 
         $display("Element-wise vector multiplication (signed 32-bit)");
         $display(" index |       A |       B |   A[i] * B[i]");
+        benchmark_start = $time;
+        benchmark_active = 1;
         for (int i = 0; i < VECTOR_LENGTH; i++) begin
             logic signed [31:0] expected_product;
 
@@ -91,10 +99,14 @@ module vector_multiply_tb;
                      i, vector_a[i], vector_b[i], products[i]);
         end
 
+        benchmark_active = 0;
+        benchmark_end = $time;
         if (dot_product !== -64'sd11)
             $fatal(1, "Dot product mismatch: expected -11, got %0d", dot_product);
 
         $display("Dot product: %0d", dot_product);
+        $display("Benchmark latency: %0d cycles (%0d ns)",
+                 benchmark_cycles, benchmark_end - benchmark_start);
         $display("TEST PASSED");
         $finish;
     end
