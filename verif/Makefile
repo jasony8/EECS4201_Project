@@ -24,7 +24,8 @@ endif
 TEST_DIR  ?= 
 TEST      ?=
 MEM_FILE  := $(if $(TEST),$(TEST_DIR)/$(TEST).x,$(TEST_DIR)/default.x)
-FULL_PATH := $(TESTS_BASE_DIR)/$(MEM_FILE)
+TEST_ROOT := $(if $(filter div-bmarks,$(TEST_DIR)),$(VERIF_DIR),$(TESTS_BASE_DIR))
+FULL_PATH := $(TEST_ROOT)/$(MEM_FILE)
 MEM_NAME  := $(basename $(notdir $(MEM_FILE)))
 
 # Find ALL subdirectories inside verif/tests/
@@ -51,6 +52,9 @@ ifeq ($(findstring insn-bmarks,$(TEST_DIR)),insn-bmarks)
     TB_SRC := $(VERIF_DIR)/rv_official_tb.sv
     TOP_MODULE := rv_official_tb
 else ifeq ($(findstring pipeline_tests,$(TEST_DIR)),pipeline_tests)
+    TB_SRC := $(VERIF_DIR)/pipeline_tb.sv
+    TOP_MODULE := pipeline_tb
+else ifeq ($(TEST_DIR),div-bmarks)
     TB_SRC := $(VERIF_DIR)/pipeline_tb.sv
     TOP_MODULE := pipeline_tb
 else
@@ -130,7 +134,7 @@ else
 	printf "Test Directory: %-30s Date: %s\n" "$(TEST_DIR)" "$$(date '+%Y-%m-%d %H:%M:%S')" >> "$$LOG_FILE"; \
 	printf "%-30s %-20s %-8s %-12s %-8s %-10s %-6s\n" "Test Name:" "Date/Time:" "Result:" "Cycles:" "Stalls:" "Squashed:" "CPI:" >> "$$LOG_FILE"; \
 	printf "%s\n" "---------------------------------------------------------------------------------------------------" >> "$$LOG_FILE"; \
-	for xfile in $(TESTS_BASE_DIR)/$(TEST_DIR)/*.x; do \
+	for xfile in $(TEST_ROOT)/$(TEST_DIR)/*.x; do \
 		[ -e "$$xfile" ] || continue; \
 		name=$$(basename $${xfile%.x}); \
 		echo ""; \
@@ -161,10 +165,10 @@ compare-mat-inv compare-mat-inv-6x6:
 		label=$$1; test_name=$$2; \
 		obj_dir="$$tmp_dir/$$label/obj"; run_dir="$$tmp_dir/$$label/run"; \
 		mkdir -p "$$run_dir"; \
-		if ! $(MAKE) --no-print-directory compile-tb TEST_DIR=pipeline_tests TEST=$$test_name OBJ_DIR="$$obj_dir" SIM_DIR="$$tmp_dir/sim" QUIET_BUILD=1 > "$$tmp_dir/$$label.build.log" 2>&1; then \
+		if ! $(MAKE) --no-print-directory compile-tb TEST_DIR=div-bmarks TEST=$$test_name OBJ_DIR="$$obj_dir" SIM_DIR="$$tmp_dir/sim" QUIET_BUILD=1 > "$$tmp_dir/$$label.build.log" 2>&1; then \
 			cat "$$tmp_dir/$$label.build.log"; return 1; \
 		fi; \
-		if ! (cd "$$run_dir" && "$$obj_dir/Vtop_tb" "+MEM_PATH=$(TESTS_BASE_DIR)/pipeline_tests/$$test_name.x" "+TEST_CASE=$$test_name") > "$$tmp_dir/$$label.log" 2>&1; then \
+		if ! (cd "$$run_dir" && "$$obj_dir/Vtop_tb" "+MEM_PATH=$(VERIF_DIR)/div-bmarks/$$test_name.x" "+TEST_CASE=$$test_name") > "$$tmp_dir/$$label.log" 2>&1; then \
 			cat "$$tmp_dir/$$label.log"; return 1; \
 		fi; \
 		if ! grep -qi "TEST PASSED" "$$tmp_dir/$$label.log"; then \
@@ -255,8 +259,8 @@ help:
 	@echo "Supported Commands:"
 	@echo "  make sim-all                                   (Sweeps ALL subdirectories in verif/tests/)"
 	@echo "  make run-all                                   (Alias for make sim-all if TEST_DIR is omitted)"
-	@echo "  make sim TEST_DIR=<folder_name>                (Runs ALL .x files in tests/<folder_name>/)"
-	@echo "  make sim TEST_DIR=<folder_name> TEST=<name>    (Runs tests/<folder_name>/<name>.x)"
+	@echo "  make sim TEST_DIR=<folder_name>                (Runs ALL .x files in tests/<folder_name>/; div-bmarks is also supported)"
+	@echo "  make sim TEST_DIR=<folder_name> TEST=<name>    (Runs one .x file; e.g. TEST_DIR=div-bmarks TEST=mat-inv)"
 	@echo "  make compare-mat-inv                           (Compares 3x3 hardware and software DIV)"
 	@echo "  make compare-mat-inv-6x6                       (Compares 6x6 hardware and software DIV)"
 	@echo "  make clean                                     (Deletes obj_dir, Sim, results, and wave outputs)"

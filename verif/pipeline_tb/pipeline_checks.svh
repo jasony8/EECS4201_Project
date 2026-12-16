@@ -146,6 +146,47 @@ task automatic check_mat_inv;
 
 endtask
 
+task automatic check_min_max;
+
+    $display("");
+    $display("===========================================");
+    $display("          MIN-MAX NORMALIZATION CHECK");
+    $display("===========================================");
+
+    expect_reg(21, 32'd10);
+    expect_reg(22, 32'd50);
+    expect_reg(11, 32'd0);
+    expect_reg(12, 32'd25);
+    expect_reg(13, 32'd50);
+    expect_reg(14, 32'd75);
+    expect_reg(15, 32'd100);
+
+    require_event("Divider-induced pipeline stall", stall_events);
+
+    $display(
+        "Inputs: %0d, %0d, %0d, %0d, %0d",
+        dut.register_file1.x[8],
+        dut.register_file1.x[9],
+        dut.register_file1.x[18],
+        dut.register_file1.x[19],
+        dut.register_file1.x[20]
+    );
+    $display(
+        "Minimum: %0d, Maximum: %0d",
+        dut.register_file1.x[21],
+        dut.register_file1.x[22]
+    );
+    $display(
+        "Normalized: %0d%%, %0d%%, %0d%%, %0d%%, %0d%%",
+        dut.register_file1.x[11],
+        dut.register_file1.x[12],
+        dut.register_file1.x[13],
+        dut.register_file1.x[14],
+        dut.register_file1.x[15]
+    );
+
+endtask
+
 task automatic check_mat_inv_6x6;
 
     int signed expected_inverse [0:5][0:5];
@@ -533,6 +574,8 @@ task automatic check_selected_test;
         check_base_div();
     end else if (test_case == "mat-inv" || test_case == "mat-inv-softdiv") begin
         check_mat_inv();
+    end else if (test_case == "min-max") begin
+        check_min_max();
     end else if (
         test_case == "mat-inv-6x6" ||
         test_case == "mat-inv-6x6-softdiv"
