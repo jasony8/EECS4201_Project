@@ -38,11 +38,15 @@ module vector_benchmark_tb;
             end else if (completion_delay == 1) begin
                 if (hut.register_file1.x[1] !== 32'd1)
                     $fatal(1, "Vector benchmark failed result validation");
-                if (hut.register_file1.x[12] !== 32'hffff_fff5)
-                    $fatal(1, "Expected dot product -11, got %0d",
-                           $signed(hut.register_file1.x[12]));
+                if (hut.register_file1.x[12] !== 32'h7fff_fffb)
+                    $fatal(1, "Expected matrix row 0 result 0x7ffffffb, got 0x%08h",
+                           hut.register_file1.x[12]);
+                if (hut.register_file1.x[13] !== 32'h5555_5555)
+                    $fatal(1, "Expected matrix row 1 result 0x55555555, got 0x%08h",
+                           hut.register_file1.x[13]);
 
-                $display("Vector dot product: %0d", $signed(hut.register_file1.x[12]));
+                $display("Matrix-vector results: 0x%08h, 0x%08h",
+                         hut.register_file1.x[12], hut.register_file1.x[13]);
                 $display("Vector benchmark latency: %0d cycles (%0d ns)",
                          benchmark_cycles, benchmark_cycles * 2);
                 $display("VECTOR BENCHMARK PASSED");

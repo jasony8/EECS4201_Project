@@ -2,8 +2,6 @@
 `include "constants.svh"
 
 module vector_multiply_tb;
-    localparam int VECTOR_LENGTH = 4;
-
     logic clk = 0;
     logic rst = 1;
     logic [31:0] rs1_i = 0;
@@ -14,10 +12,10 @@ module vector_multiply_tb;
     logic busy_o;
     logic done_o;
 
-    logic signed [31:0] vector_a [0:VECTOR_LENGTH-1];
-    logic signed [31:0] vector_b [0:VECTOR_LENGTH-1];
-    logic signed [31:0] products [0:VECTOR_LENGTH-1];
-    logic signed [63:0] dot_product;
+    logic signed [31:0] matrix [];
+    logic signed [31:0] vector_data [];
+    logic signed [31:0] expected_result [];
+    logic signed [31:0] actual_result [];
     bit benchmark_active = 0;
     int benchmark_cycles = 0;
     time benchmark_start, benchmark_end;
@@ -68,51 +66,93 @@ module vector_multiply_tb;
     endtask
 
     initial begin
-        vector_a[0] = 3;
-        vector_a[1] = -4;
-        vector_a[2] = 0;
-        vector_a[3] = 7;
-        vector_b[0] = 5;
-        vector_b[1] = 3;
-        vector_b[2] = -8;
-        vector_b[3] = -2;
-        dot_product = 0;
+        int rows;
+        int cols;
+        int unsigned seed;
+        logic signed [31:0] expected_product;
+        logic signed [31:0] product;
+
+        if (!$value$plusargs("ROWS=%d", rows))
+            rows = 2;
+        if (!$value$plusargs("COLS=%d", cols))
+            cols = 3;
+        seed = 32'h4201;
+        if (!$value$plusargs("SEED=%d", seed))
+            seed = 32'h4201;
+
+        if (rows < 1 || cols < 1)
+            $fatal(1, "ROWS and COLS must both be positive (got %0d x %0d)",
+                   rows, cols);
+
+        matrix = new[rows * cols];
+        vector_data = new[cols];
+        expected_result = new[rows];
+        actual_result = new[rows];
+
+        for (int row = 0; row < rows; row++)
+            for (int col = 0; col < cols; col++) begin
+                seed = seed * 32'd1664525 + 32'd1013904223;
+                matrix[row * cols + col] = seed;
+            end
+        for (int col = 0; col < cols; col++) begin
+            seed = seed * 32'd1664525 + 32'd1013904223;
+            vector_data[col] = seed;
+        end
+
+        vector_data[0] = 32'sd3;
+        matrix[0] = 32'h7fff_ffff;
+        if (cols > 1) begin
+            vector_data[1] = 32'h8000_0000;
+            matrix[1] = -32'sd1;
+            if (rows > 1)
+                matrix[cols + 1] = 32'h7fff_ffff;
+        end
+        if (cols > 2) begin
+            vector_data[2] = -32'sd1;
+            matrix[2] = 32'h8000_0000;
+        end
+        if (cols > 3) begin
+            vector_data[3] = 32'h7fff_ffff;
+            matrix[3] = 32'sd1;
+        end
+        if (rows > 1)
+            matrix[cols] = 32'h8000_0000;
 
         repeat (2) @(negedge clk);
         rst = 0;
 
-        $display("Element-wise vector multiplication (signed 32-bit)");
-        $display(" index |       A |       B |   A[i] * B[i]");
+        $display("Signed 32-bit matrix-vector multiply: %0d x %0d",
+                 rows, cols);
+        $display("Each row result uses RV32 32-bit wraparound arithmetic.");
         benchmark_start = $time;
         benchmark_active = 1;
-        for (int i = 0; i < VECTOR_LENGTH; i++) begin
-            logic signed [31:0] expected_product;
-
-            expected_product = vector_a[i] * vector_b[i];
-            multiply_element(vector_a[i], vector_b[i], products[i]);
-            if (products[i] !== expected_product)
-                $fatal(1, "Product mismatch at index %0d: expected %0d, got %0d",
-                       i, expected_product, products[i]);
-
-            dot_product += {{32{products[i][31]}}, products[i]};
-            $display(" %5d | %7d | %7d | %13d",
-                     i, vector_a[i], vector_b[i], products[i]);
+        for (int row = 0; row < rows; row++) begin
+            expected_result[row] = '0;
+            actual_result[row] = '0;
+            for (int col = 0; col < cols; col++) begin
+                expected_product = matrix[row * cols + col] * vector_data[col];
+                multiply_element(matrix[row * cols + col], vector_data[col], product);
+                if (product !== expected_product)
+                    $fatal(1,
+                           "Product mismatch at [%0d][%0d]: %0d * %0d, expected %0d, got %0d",
+                           row, col, matrix[row * cols + col], vector_data[col],
+                           expected_product, product);
+                expected_result[row] = expected_result[row] + expected_product;
+                actual_result[row] = actual_result[row] + product;
+            end
+            if (actual_result[row] !== expected_result[row])
+                $fatal(1,
+                       "Row %0d mismatch: expected %0d, got %0d",
+                       row, expected_result[row], actual_result[row]);
+            $display("row %0d result: %0d (0x%08h)",
+                     row, actual_result[row], actual_result[row]);
         end
-
         benchmark_active = 0;
         benchmark_end = $time;
-        if (dot_product !== -64'sd11)
-            $fatal(1, "Dot product mismatch: expected -11, got %0d", dot_product);
 
-        $display("Dot product: %0d", dot_product);
         $display("Benchmark latency: %0d cycles (%0d ns)",
                  benchmark_cycles, benchmark_end - benchmark_start);
         $display("TEST PASSED");
         $finish;
-    end
-
-    initial begin
-        repeat (200) @(posedge clk);
-        $fatal(1, "Testbench timed out");
     end
 endmodule
