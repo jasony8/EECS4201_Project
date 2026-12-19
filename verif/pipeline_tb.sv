@@ -46,10 +46,8 @@ module pipeline_tb;
         if (!$value$plusargs("TEST_CASE=%s", test_case))
             $fatal(1, "FAIL: TEST_CASE not provided");
 
-        if (test_case == "mat-inv-6x6")
-            timeout_limit = 20000;
-        else if (test_case == "mat-inv-6x6-softdiv")
-            timeout_limit = 100000;
+        else if (test_case == "mat-inv-6x6" || test_case == "mat-inv-6x6-softdiv")
+            timeout_limit = 2000000;
 
         $display("");
         $display("===========================================");

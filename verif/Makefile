@@ -165,10 +165,10 @@ compare-mat-inv compare-mat-inv-6x6:
 		label=$$1; test_name=$$2; \
 		obj_dir="$$tmp_dir/$$label/obj"; run_dir="$$tmp_dir/$$label/run"; \
 		mkdir -p "$$run_dir"; \
-		if ! $(MAKE) --no-print-directory compile-tb TEST_DIR=div-bmarks TEST=$$test_name OBJ_DIR="$$obj_dir" SIM_DIR="$$tmp_dir/sim" QUIET_BUILD=1 > "$$tmp_dir/$$label.build.log" 2>&1; then \
+		if ! $(MAKE) --no-print-directory compile-tb TEST_DIR=pipeline_tests TEST=$$test_name OBJ_DIR="$$obj_dir" SIM_DIR="$$tmp_dir/sim" QUIET_BUILD=1 > "$$tmp_dir/$$label.build.log" 2>&1; then \
 			cat "$$tmp_dir/$$label.build.log"; return 1; \
 		fi; \
-		if ! (cd "$$run_dir" && "$$obj_dir/Vtop_tb" "+MEM_PATH=$(VERIF_DIR)/div-bmarks/$$test_name.x" "+TEST_CASE=$$test_name") > "$$tmp_dir/$$label.log" 2>&1; then \
+		if ! (cd "$$run_dir" && "$$obj_dir/Vtop_tb" "+MEM_PATH=$(TESTS_BASE_DIR)/pipeline_tests/$$test_name.x" "+TEST_CASE=$$test_name") > "$$tmp_dir/$$label.log" 2>&1; then \
 			cat "$$tmp_dir/$$label.log"; return 1; \
 		fi; \
 		if ! grep -qi "TEST PASSED" "$$tmp_dir/$$label.log"; then \
@@ -180,20 +180,25 @@ compare-mat-inv compare-mat-inv-6x6:
 	read_metric() { \
 		sed -n "s/.*$$2[[:space:]]*:[[:space:]]*\\([0-9.]*\\).*/\\1/p" "$$1" | tail -n 1; \
 	}; \
+	get_cycles() { \
+		c=$$(read_metric "$$1" "Total Latency"); \
+		[ -n "$$c" ] || c=$$(read_metric "$$1" "Total Cycles"); \
+		echo "$${c:-0}"; \
+	}; \
 	printf "\n%-22s %10s %10s %12s %10s %8s %8s\n" "Benchmark" "Instructions" "Cycles" "Latency (ns)" "Stalls" "Squashes" "CPI"; \
 	for label in hardware software; do \
 		log="$$tmp_dir/$$label.log"; \
-		if [ "$$label" = hardware ]; then test_name=$(COMPARE_HW_TEST); display="Hardware DIV"; else test_name=$(COMPARE_SW_TEST); display="Software DIV"; fi; \
+		if [ "$$label" = hardware ]; then display="Hardware DIV"; else display="Software DIV"; fi; \
 		instructions=$$(read_metric "$$log" "Executed Instructions"); \
-		cycles=$$(read_metric "$$log" "Total Latency"); \
-		latency_ns=$$((cycles * 2)); \
+		cycles=$$(get_cycles "$$log"); \
+		latency_ns=$$(( $${cycles%%.*} * 2 )); \
 		stalls=$$(read_metric "$$log" "Stalls"); \
 		squashes=$$(read_metric "$$log" "Squashes"); \
-		cpi=$$(sed -n 's/.*Final CPI[[:space:]]*:[[:space:]]*\\([0-9.]*\\).*/\\1/p' "$$log" | tail -n 1); \
+		cpi=$$(read_metric "$$log" "Final CPI"); \
 		printf "%-22s %10s %10s %12s %10s %8s %8s\n" "$$display" "$$instructions" "$$cycles" "$$latency_ns" "$$stalls" "$$squashes" "$$cpi"; \
 	done; \
-	hardware_cycles=$$(read_metric "$$tmp_dir/hardware.log" "Total Latency"); \
-	software_cycles=$$(read_metric "$$tmp_dir/software.log" "Total Latency"); \
+	hardware_cycles=$$(get_cycles "$$tmp_dir/hardware.log"); \
+	software_cycles=$$(get_cycles "$$tmp_dir/software.log"); \
 	awk -v hw="$$hardware_cycles" -v sw="$$software_cycles" 'BEGIN { if (hw > 0) printf "Software-divider run took %.2fx the hardware-divider latency\n\n", sw / hw; }'
 
 sim-all:
